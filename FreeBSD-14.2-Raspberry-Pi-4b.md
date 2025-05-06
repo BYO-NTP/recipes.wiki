@@ -6,9 +6,6 @@ xzcat FreeBSD-14.2-RELEASE-arm64-aarch64-RPI.img.xz | sudo dd of=/dev/disk4 stat
 ```
 Once the image is written to the SD card, boot your Pi 4b onto it.
 
-
-***
-
 ## CONFIGURE
 
 ### remote login
