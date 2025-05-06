@@ -1,0 +1,53 @@
+##  build a silent u-boot
+
+### On FreeBSD 14.2
+
+Building u-boot can be done on any FreeBSD host. If /usr/ports is empty, populate it with these commands:
+
+```sh
+pkg install -y git-lite
+git clone --depth=1 https://github.com/freebsd/freebsd-ports.git /usr/ports/
+```
+
+#### Build u-boot
+
+Save a bunch of time and install the build tools from packages. Then patch the u-boot port and build the silent u-boot.
+
+```sh
+pkg install -y gsed swig dtc bison u-boot-tools gcc gmake aarch64-none-elf-gcc e2fsprogs-libuuid
+cd /usr/ports/sysutils/u-boot-rpi4
+
+cat > files/patch-board-rpi.env <<EOF
+--- board/raspberrypi/rpi/rpi.env.orig	2025-04-29 21:55:55.789451000 -0700
++++ board/raspberrypi/rpi/rpi.env	2025-04-29 21:56:15.202324000 -0700
+@@ -3,6 +3,8 @@
+ /* environment for Raspberry Pi boards */
+ 
+ dhcpuboot=usb start; dhcp u-boot.uimg; bootm
++bootdelay=-2
++silent=1
+ 
+ /* Environment */
+ stdin=serial,usbkbd
+EOF
+
+patch -u <<EOPATCH
+--- files/rpi4_fragment
++++ files/rpi4_fragment
+@@ -1,2 +1,7 @@
+ CONFIG_ENV_FAT_DEVICE_AND_PART="1:1"
+ CONFIG_RPI_EFI_NR_SPIN_PAGES=2
++CONFIG_BOOTDELAY=-2
++CONFIG_SILENT_CONSOLE=y
++CONFIG_SYS_DEVICE_NULLDEV=y
++CONFIG_SILENT_CONSOLE_UPDATE_ON_SET=y
++CONFIG_SILENT_U_BOOT_ONLY=y
+EOPATCH
+
+make install clean
+cp /usr/local/share/u-boot/u-boot-rpi4/u-boot.bin /boot/efi/
+```
+
+## References
+
+- [u-boot disable serial console](https://raspberrypi.stackexchange.com/questions/116074/how-can-i-disable-the-serial-console-on-distributions-that-use-u-boot)
