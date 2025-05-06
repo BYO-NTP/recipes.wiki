@@ -28,7 +28,7 @@ rmuser -y freebsd
 ### Update FreeBSD
 
 ```sh
-hostname pi4.example.com
+hostname pi4.example.com  # customize this!
 sed -i -e "/^hostname/ s/generic/$(hostname)/" /etc/rc.conf
 echo "
 Welcome to $(hostname)!
