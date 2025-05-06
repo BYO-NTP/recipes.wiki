@@ -9,8 +9,9 @@ Once the image is written to the SD card, boot your Pi 4b onto it.
 
 ***
 
+## CONFIGURE
 
-## CONFIGURE remote login
+### remote login
 
 Set up root user w/ssh key access and disable password logins.
 
@@ -27,9 +28,7 @@ ssh root@pi4
 rmuser -y freebsd
 ```
 
-***
-
-## UPDATE FreeBSD
+### localize
 
 ```sh
 hostname pi4.example.com  # customize this!
@@ -41,6 +40,11 @@ service motd onestart
 
 ntpdate pool.ntp.org
 test -e /etc/localtime || tzsetup
+```
+
+## UPDATE FreeBSD
+
+```sh
 freebsd-update fetch install
 ```
 
