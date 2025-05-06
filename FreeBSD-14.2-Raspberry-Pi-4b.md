@@ -1,10 +1,13 @@
-## INSTALL FreeBSD to a SD card
+## INSTALL
+
+Write FreeBSD to a SD card.
 
 ```sh
 fetch https://download.freebsd.org/releases/arm64/aarch64/ISO-IMAGES/14.2/FreeBSD-14.2-RELEASE-arm64-aarch64-RPI.img.xz
 xzcat FreeBSD-14.2-RELEASE-arm64-aarch64-RPI.img.xz | sudo dd of=/dev/disk4 status=progress
 ```
-Once the image is written to the SD card, boot your Pi 4b onto it.
+
+Insert the SD card into the Pi 4b and boot onto it.
 
 ## CONFIGURE
 
