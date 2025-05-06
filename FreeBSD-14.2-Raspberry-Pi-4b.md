@@ -1,6 +1,4 @@
-## INSTALL
-
-### save FreeBSD to a SD card
+## INSTALL FreeBSD to a SD card
 
 ```sh
 fetch https://download.freebsd.org/releases/arm64/aarch64/ISO-IMAGES/14.2/FreeBSD-14.2-RELEASE-arm64-aarch64-RPI.img.xz
@@ -8,7 +6,11 @@ xzcat FreeBSD-14.2-RELEASE-arm64-aarch64-RPI.img.xz | sudo dd of=/dev/disk4 stat
 ```
 Once the image is written to the SD card, boot your Pi 4b onto it.
 
-### Configure remote login
+
+***
+
+
+## CONFIGURE remote login
 
 Set up root user w/ssh key access and disable password logins.
 
@@ -25,7 +27,9 @@ ssh root@pi4
 rmuser -y freebsd
 ```
 
-### Update FreeBSD
+***
+
+## UPDATE FreeBSD
 
 ```sh
 hostname pi4.example.com  # customize this!
