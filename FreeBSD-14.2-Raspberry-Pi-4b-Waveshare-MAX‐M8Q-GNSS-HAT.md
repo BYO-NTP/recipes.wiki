@@ -4,21 +4,24 @@ WARN: The FreeBSD PI image reasonably defaults to booting on the console, which 
 
 ## 1. [Install a silent u-boot](https://github.com/msimerson/BYO-NTP/wiki/u-boot-silent)
 
-## 2. Reserve the UART (serial) for GNSS
+## 2. Reserve the UART for GNSS
 
-Disable the autoboot delay:
+Tell the boot loader to ignore console input:
 
 ```sh
 echo 'autoboot_delay=-1' >> /boot/loader.conf
 
-# keep the GPS serial data from interfering with the boot process
 sed -i '' \
 	-e '/^boot_multicons/ s/YES/NO/' \
 	-e '/^boot_serial/ s/YES/NO/' \
 	/boot/loader.conf
-grep -q ^console /boot/loader.conf || echo 'console="vidconsole"' >> /boot/loader.conf
 
-# ttyu0 is our GPS hat, ignore it getty!
+grep -q ^console /boot/loader.conf || echo 'console="vidconsole"' >> /boot/loader.conf
+```
+
+ttyu0 is our GPS hat, tell getty to ignore it:
+
+```sh
 sed -i '' -e '/^ttyu0/ s/onifconsole/off/' /etc/ttys
 kill -HUP 1
 ```
