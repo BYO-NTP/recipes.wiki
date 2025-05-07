@@ -1,10 +1,8 @@
-# Waveshare MAX-M8Q
-
 WARN: The FreeBSD PI image reasonably defaults to booting on the console, which is useful without a KVM. If the shiny new MAX-M8Q GNSS hat is installed before preparing FreeBSD to ignore console input, then the hat will be spewing data on the console. That will first interrupt u-boot and prevent booting. Once u-boot is patched, the hat will interrupt the [FreeBSD boot loader](https://man.freebsd.org/cgi/man.cgi?query=loader.conf).
 
-## 1. [Install a silent u-boot](https://github.com/msimerson/BYO-NTP/wiki/u-boot-silent)
+# 1. [Install a silent u-boot](https://github.com/msimerson/BYO-NTP/wiki/u-boot-silent)
 
-## 2. Reserve the UART for GNSS
+# 2. Reserve the UART for GNSS
 
 Tell the boot loader to ignore console input:
 
@@ -26,7 +24,7 @@ sed -i '' -e '/^ttyu0/ s/onifconsole/off/' /etc/ttys
 kill -HUP 1
 ```
 
-## 3. Enable GNSS hat and PPS
+# 3. Enable GNSS hat and PPS
 
 The distributed FreeBSD image doesn't include all the Pi overlays. Install them and copy to the SD card.
 
@@ -48,7 +46,7 @@ NTP daemons (and gpsd) expect to find PPS output at `/dev/pps0` but the gpiopps 
 echo 'link    gpiopps0 pps0' >> /etc/devfs.conf
 ```
 
-## 4. PI support for NMEA & PPS
+# 4. PI support for NMEA & PPS
 
 Add to /boot/efi/config.txt
 
@@ -58,13 +56,12 @@ dtparam=audio=off
 dtoverlay=disable-bt
 dtoverlay=disable-wifi
 
-# For Waveshare MAX-M8Q GNSS hat
 dtoverlay=pps-gpio,gpiopin=18,capture_clear
 init_uart_baud=115200
 ```
 
 
-## 5. Reboot and verify
+# 5. Reboot and verify
 
 Power off your Pi (`poweroff`) and install the GPS hat. Power it on and verify that it's working:
 
