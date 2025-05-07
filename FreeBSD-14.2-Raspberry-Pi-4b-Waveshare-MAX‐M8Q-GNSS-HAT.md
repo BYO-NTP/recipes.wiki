@@ -71,3 +71,38 @@ gpiopps0: PPS input on gpio0 pin 18
 uart0: <PrimeCell UART (PL011)> mem 0x7e201000-0x7e2011ff irq 16 on simplebus0
 uart0: console (115200,n,8,1)
 ```
+
+## 6. Configure an ntp daemon
+
+### Chrony
+
+This section lists only the declarations to be added to the NTP daemons config file.
+
+/usr/local/etc/chrony.conf
+
+```
+# gpsd listening only to the serial NMEA
+# refclock SHM         0 refid NMEA offset 0.00 noselect
+# refclock PPS /dev/pps0 refid PPS  lock SHM
+
+# gpsd listening to serial NMEA & PPS
+refclock SHM         0 refid NMEA offset 0.00 noselect
+refclock SHM         1 refid PPS  lock NMEA
+```
+
+### NTPsec
+
+```
+# TODO
+```
+
+### NTPd
+
+```
+# TODO
+```
+ 
+### OpenNTPD
+
+```
+```
