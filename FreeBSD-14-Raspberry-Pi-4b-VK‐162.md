@@ -1,3 +1,43 @@
 ## 1. Plug the VK-162 into a available USB port
 
-## 2. 
+## 2. Set up /dev/gps0
+
+```sh
+grep -q gps0 /etc/devfs.conf || echo 'link    cuaU0 gps0' >> /etc/devfs.conf
+```
+
+## 3. Configure an ntp daemon
+
+This section lists only the `refclock` declarations to be added to the NTP daemons config file.
+
+### Chrony
+
+`/usr/local/etc/chrony.conf`
+
+Chrony requires installing gpsd. Instructions are [here](https://github.com/msimerson/BYO-NTP/wiki/gpsd).
+
+```
+refclock SHM 0 refid NMEA offset 0.130
+```
+
+### NTPsec
+
+`/usr/local/etc/ntp.conf`
+
+```
+refclock nmea mode 8 stratum 10 baud 115200 time2 0.054 noselect
+```
+
+### ntp
+
+`/etc/ntp.conf`
+
+```
+# TODO
+```
+
+### OpenNTPD
+
+```
+# TODO
+```
