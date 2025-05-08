@@ -115,4 +115,4 @@ fudge 127.127.20.0 refid NMEA stratum 8 flag1 1 flag2 0 flag3 1 time1 0.0 time2 
 
 ## References
 
-- [Discussion about this build](https://github.com/msimerson/BYO-NTP/discussions/1)
+- [Discussion about this build](https://github.com/BYO-NTP/recipes/discussions/1)
