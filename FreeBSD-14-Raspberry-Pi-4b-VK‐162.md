@@ -11,11 +11,14 @@ service devfs restart
 
 This section lists only the `refclock` declarations to be added to the NTP daemons config file.
 
+- Chrony: /usr/local/etc/chrony.conf
+- NTPsec: /usr/local/etc/ntp.conf
+- ntp: /etc/ntp.conf
+- OpenNTPD: 
+
 ### Chrony
 
 Chrony requires installing gpsd. Instructions are [here](https://github.com/msimerson/BYO-NTP/wiki/gpsd).
-
-`/usr/local/etc/chrony.conf`
 
 ```
 refclock SHM 0 refid NMEA offset 0.130
@@ -23,15 +26,11 @@ refclock SHM 0 refid NMEA offset 0.130
 
 ### NTPsec
 
-`/usr/local/etc/ntp.conf`
-
 ```
 refclock nmea mode 8 stratum 10 baud 115200 time2 0.054 noselect
 ```
 
 ### ntp
-
-`/etc/ntp.conf`
 
 ```
 # TODO
