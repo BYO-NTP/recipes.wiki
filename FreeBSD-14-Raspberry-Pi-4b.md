@@ -1,6 +1,6 @@
 ## INSTALL
 
-Write FreeBSD to a SD card.
+Write the latest release of [FreeBSD 14](https://www.freebsd.org) to a SD card.
 
 ```sh
 fetch https://download.freebsd.org/releases/arm64/aarch64/ISO-IMAGES/14.2/FreeBSD-14.2-RELEASE-arm64-aarch64-RPI.img.xz
@@ -64,6 +64,8 @@ pkg upgrade -y
 
 ## References
 
+- [FreeBSD](https://www.freebsd.org)
+  - [14.2 download images](https://download.freebsd.org/releases/arm64/aarch64/ISO-IMAGES/14.2/)
 - PPS
   - [man ucom](https://man.freebsd.org/cgi/man.cgi?query=ucom)
 - UART
