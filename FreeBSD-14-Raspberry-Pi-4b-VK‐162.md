@@ -18,7 +18,7 @@ This section lists only the `refclock` declarations to be added to the NTP daemo
 
 ### Chrony
 
-Chrony requires installing gpsd. Instructions are [here](https://github.com/msimerson/BYO-NTP/wiki/gpsd).
+Chrony requires installing gpsd. Instructions are [here](https://github.com/BYO-NTP/recipes/wiki/gpsd).
 
 ```
 refclock SHM 0 refid NMEA offset 0.130
