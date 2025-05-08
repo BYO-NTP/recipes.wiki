@@ -40,4 +40,5 @@ systemctl disable gpsd.socket
 ## References
 
 - [gpsd home](https://gpsd.io)
+- [gpsd install](https://gpsd.io/installation.html)
 - [gpsd Time Service Howto](https://gpsd.io/gpsd-time-service-howto.html)
