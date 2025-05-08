@@ -98,7 +98,7 @@ refclock SHM         1 refid PPS  lock NMEA
 refclock nmea prefer mode 8 flag1 1 time2 0.108 baud 115200 path /dev/cuau0 ppspath /dev/pps0
 ```
 
-### NTPd
+### ntp
 
 `/etc/ntp.conf`
 
