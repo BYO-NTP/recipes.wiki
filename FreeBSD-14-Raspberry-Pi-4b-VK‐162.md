@@ -7,7 +7,7 @@ grep -q gps0 /etc/devfs.conf || echo 'link    cuaU0 gps0' >> /etc/devfs.conf
 service devfs restart
 ```
 
-## 3. Configure an ntp daemon
+## 3. Configure a ntp daemon
 
 This section lists only the `refclock` declarations to be added to the NTP daemons config file.
 
@@ -28,6 +28,9 @@ refclock SHM 0 refid NMEA offset 0.130
 
 ```
 refclock nmea mode 8 stratum 10 baud 115200 time2 0.054 noselect
+
+# SHM driver
+#refclock shm unit 0 stratum 10 refid NMEA time1 0.050 noselect
 ```
 
 ### ntp
