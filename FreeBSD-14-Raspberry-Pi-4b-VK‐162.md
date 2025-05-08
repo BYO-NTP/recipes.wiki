@@ -4,6 +4,7 @@
 
 ```sh
 grep -q gps0 /etc/devfs.conf || echo 'link    cuaU0 gps0' >> /etc/devfs.conf
+service devfs restart
 ```
 
 ## 3. Configure an ntp daemon
