@@ -13,9 +13,9 @@ This section lists only the `refclock` declarations to be added to the NTP daemo
 
 ### Chrony
 
-`/usr/local/etc/chrony.conf`
-
 Chrony requires installing gpsd. Instructions are [here](https://github.com/msimerson/BYO-NTP/wiki/gpsd).
+
+`/usr/local/etc/chrony.conf`
 
 ```
 refclock SHM 0 refid NMEA offset 0.130
