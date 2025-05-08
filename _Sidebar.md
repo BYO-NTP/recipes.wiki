@@ -4,7 +4,7 @@
   - Ubuntu: VK-162, MAX-M8Q
 - Pi 5
   - Pi OS: VK-162, MAX-M8Q, LEA-M8T
-  - FreeBSD: VK-162, LEA-M8T
+  - [FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Raspberry-Pi-5): VK-162, LEA-M8T
   - Ubuntu: VK-162, MAX-M8Q, LEA-M8T
 - Larkbox X
   - FreeBSD: VK-162, LEA-M8T
