@@ -74,11 +74,11 @@ uart0: console (115200,n,8,1)
 
 ## 6. Configure an ntp daemon
 
-### Chrony
-
 This section lists the refclock declarations to be added to the NTP daemons config file.
 
-/usr/local/etc/chrony.conf
+### Chrony
+
+`/usr/local/etc/chrony.conf`
 
 ```
 # gpsd listening only to the serial NMEA
@@ -92,16 +92,21 @@ refclock SHM         1 refid PPS  lock NMEA
 
 ### NTPsec
 
+`/usr/local/etc/ntp.conf`
+
 ```
 refclock nmea prefer mode 8 flag1 1 time2 0.108 baud 115200 path /dev/cuau0 ppspath /dev/pps0
 ```
 
 ### NTPd
 
+`/etc/ntp.conf`
+
 ```
-# TODO
+server 127.127.20.0 mode 88 prefer
+fudge 127.127.20.0 refid NMEA stratum 8 flag1 1 flag2 0 flag3 1 time1 0.0 time2 0.0
 ```
- 
+
 ### OpenNTPD
 
 ```
