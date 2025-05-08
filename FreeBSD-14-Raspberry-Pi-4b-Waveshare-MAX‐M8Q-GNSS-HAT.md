@@ -76,7 +76,7 @@ uart0: console (115200,n,8,1)
 
 ### Chrony
 
-This section lists only the declarations to be added to the NTP daemons config file.
+This section lists the refclock declarations to be added to the NTP daemons config file.
 
 /usr/local/etc/chrony.conf
 
@@ -93,7 +93,7 @@ refclock SHM         1 refid PPS  lock NMEA
 ### NTPsec
 
 ```
-# TODO
+refclock nmea prefer mode 8 flag1 1 time2 0.108 baud 115200 path /dev/cuau0 ppspath /dev/pps0
 ```
 
 ### NTPd
@@ -105,4 +105,5 @@ refclock SHM         1 refid PPS  lock NMEA
 ### OpenNTPD
 
 ```
+# TODO
 ```
