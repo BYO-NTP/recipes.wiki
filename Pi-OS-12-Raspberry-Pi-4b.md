@@ -33,6 +33,23 @@ apt upgrade
 apt autoremove
 ```
 
+## OPTIMIZE
+
+If you aren't using bluetooth & WiFi, disable them entirely.
+
+```sh
+for i in avahi-daemon alsa-state bluetooth triggerhappy hciuart; do
+	systemctl disable $i.service; systemctl stop $i.service;
+done
+
+apt purge bluez bluez-firmware modemmanager wpasupplicant
+apt autoremove
+
+cat >> /boot/firmware/config.txt <<EOF
+dtoverlay=disable-bt
+dtoverlay=disable-wifi
+EOF
+```
 
 ## References
 
