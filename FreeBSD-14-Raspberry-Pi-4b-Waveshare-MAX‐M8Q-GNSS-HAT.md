@@ -24,6 +24,12 @@ sed -i '' -e '/^ttyu0/ s/onifconsole/off/' /etc/ttys
 kill -HUP 1
 ```
 
+Add the `ntpd` user to the `dialer` group, so it has permission to access the serial device:
+
+```sh
+pw groupmod dialer -m ntpd
+```
+
 ## 3. Enable GNSS hat and PPS
 
 The distributed FreeBSD image doesn't include all the Pi overlays. Install them and copy to the SD card.
@@ -33,11 +39,18 @@ pkg install -y rpi-firmware
 cp -p /usr/local/share/rpi-firmware/overlays/* /boot/efi/overlays/
 ```
 
-Load the [gpsiopps](https://man.freebsd.org/cgi/man.cgi?query=gpiopps&apropos=0&sektion=0&manpath=NetBSD+10.1&arch=default&format=html) kernel module:
+Load the [gpsiopps](https://man.freebsd.org/cgi/man.cgi?query=gpiopps&apropos=0&sektion=0&manpath=NetBSD+10.1&arch=default&format=html) kernel module and allow the `ntpd` user read access:
 
 ```sh
 kldload gpiopps
 echo 'gpiopps_load="YES"' >> /boot/loader.conf
+cat >> /etc/devfs.rules <<EONTP
+[devfsrules_ntp=10]
+add path 'gpiopps0' mode 0660 group ntpd
+EONTP
+sysrc devfs_system_ruleset+="devfsrules_ntp"
+service devfs restart
+
 ```
 
 NTP daemons (and gpsd) expect to find PPS output at `/dev/pps0` but the gpiopps module mounts it at `/dev/giopps0`. Add a devfs entry to alias it to `/dev/pps0`, and also for `/dev/gps0`.
@@ -48,13 +61,7 @@ grep gps0 /etc/devfs.conf || echo 'link    cuau0 gps0' >> /dev/devfs.conf
 service devfs restart
 ```
 
-Add the `ntp` user to the `dialer` group, so it has permission to access the serial device:
-
-```sh
-pw groupmod dialer -m ntpd
-```
-
-## 4. PI support for NMEA & PPS
+## 4. Pi support for NMEA & PPS
 
 Add to /boot/efi/config.txt
 
@@ -73,13 +80,13 @@ init_uart_baud=115200
 Power off your Pi (`poweroff`) and install the GPS hat. Power it on and verify that it's working:
 
 ```sh
-😈 root@pi4:~ ➜ dmesg | egrep '(uart|pps)'
+➜ dmesg | egrep '(uart|pps)'
 gpiopps0: <GPIO PPS> on ofwbus0
 gpiopps0: PPS input on gpio0 pin 18
 uart0: <PrimeCell UART (PL011)> mem 0x7e201000-0x7e2011ff irq 16 on simplebus0
 ```
 
-## 6. Configure an ntp daemon
+## 6. Configure a ntp daemon
 
 This section lists the refclock declarations to be added to the NTP daemons config file. The file locations are:
 
@@ -89,20 +96,11 @@ This section lists the refclock declarations to be added to the NTP daemons conf
 - OpenNTPD:
 
 
-### Chrony
-
-#### Chrony + direct PPS
+### Chrony, [SHM](https://chrony-project.org/doc/4.6.1/chrony.conf.html) (gpsd) driver
 
 ```
-refclock SHM         0 refid NMEA offset 0.0
-refclock PPS /dev/pps0 refid PPS  lock SHM
-```
-
-#### Chrony, SHM (gpsd)
-
-```
-refclock SHM         0 refid NMEA offset 0.0
-refclock SHM         1 refid PPS  lock NMEA
+refclock SHM 0 refid NMEA offset 0.0
+refclock SHM 1 refid PPS  lock NMEA
 ```
 
 ### NTPsec
@@ -111,11 +109,14 @@ refclock SHM         1 refid PPS  lock NMEA
 refclock nmea prefer mode 8 flag1 1 time2 0.108 baud 115200
 ```
 
-### ntp
+### ntp, [NMEA](https://www.ntp.org/documentation/drivers/driver20/) & [PPS](https://www.ntp.org/documentation/drivers/driver22/) drivers
 
 ```
 server 127.127.20.0 mode 88 prefer
-fudge 127.127.20.0 refid NMEA flag1 1 flag2 0 flag3 1 time1 0.0 time2 0.0
+fudge 127.127.20.0 refid NMEA time2 0.115
+
+server 127.127.22.0
+fudge 127.127.22.0 refid PPS time1 0.0
 ```
 
 ### OpenNTPD
