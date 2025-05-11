@@ -1,8 +1,10 @@
+## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Raspberry-Pi-4)
+
 WARN: The FreeBSD PI image reasonably defaults to booting on the console, which is useful without a KVM. If the shiny new MAX-M8Q GNSS hat is installed before preparing FreeBSD to ignore console input, then the hat will be spewing data on the console. That will first interrupt u-boot and prevent booting. Once u-boot is patched, the hat will interrupt the [FreeBSD boot loader](https://man.freebsd.org/cgi/man.cgi?query=loader.conf).
 
-## 1. [Install a silent u-boot](https://github.com/msimerson/BYO-NTP/wiki/u-boot-silent)
+## 2. [Install a silent u-boot](https://github.com/msimerson/BYO-NTP/wiki/u-boot-silent)
 
-## 2. Reserve the UART for GNSS
+## 3. Reserve the UART for GNSS
 
 Tell the boot loader to ignore console input:
 
@@ -30,7 +32,7 @@ Add the `ntpd` user to the `dialer` group, so it has permission to access the se
 pw groupmod dialer -m ntpd
 ```
 
-## 3. Enable GNSS hat and PPS
+## 4. Enable GNSS hat and PPS
 
 The distributed FreeBSD image doesn't include all the Pi overlays. Install them and copy to the SD card.
 
@@ -61,7 +63,7 @@ grep gps0 /etc/devfs.conf || echo 'link    cuau0 gps0' >> /dev/devfs.conf
 service devfs restart
 ```
 
-## 4. Pi support for NMEA & PPS
+## 5. Pi support for NMEA & PPS
 
 Add to /boot/efi/config.txt
 
@@ -75,7 +77,7 @@ dtoverlay=pps-gpio,gpiopin=18,capture_clear
 init_uart_baud=115200
 ```
 
-## 5. Reboot and verify
+## 6. Reboot and verify
 
 Power off your Pi (`poweroff`) and install the GPS hat. Power it on and verify that it's working:
 
@@ -86,7 +88,7 @@ gpiopps0: PPS input on gpio0 pin 18
 uart0: <PrimeCell UART (PL011)> mem 0x7e201000-0x7e2011ff irq 16 on simplebus0
 ```
 
-## 6. Configure a ntp daemon
+## 7. Configure a ntp daemon
 
 This section lists the refclock declarations to be added to the NTP daemons config file. The file locations are:
 
