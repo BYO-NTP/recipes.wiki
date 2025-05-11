@@ -44,6 +44,7 @@ NTP daemons (and gpsd) expect to find PPS output at `/dev/pps0` but the gpiopps 
 
 ```sh
 echo 'link    gpiopps0 pps0' >> /etc/devfs.conf
+service devfs restart
 ```
 
 ## 4. PI support for NMEA & PPS
