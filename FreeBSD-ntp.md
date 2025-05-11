@@ -77,7 +77,7 @@ After a few minutes, check again with `ntpq -p` and compare the results in the `
 
 ### Use canonical NTP servers
 
-Another option is using only nearby high quality atomic clocks.
+Another option is using only nearby high quality atomic clocks. Looking at the `delay` column will provide information on the proximity of the servers. Smaller delays are better.
 
 The grandaddy and canonical reference would be [time.nist.gov](https://nist.time.gov). Other good options are:
 
