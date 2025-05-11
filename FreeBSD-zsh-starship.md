@@ -48,7 +48,7 @@ eval "$(starship init zsh)"
 EOZSH
 
 mkdir ~/.config
-cat > ~/.config/starship.toml <<EOSS
+cat > ~/.config/starship.toml <<'EOSS'
 "$schema" = 'https://starship.rs/config-schema.json'
 
 # Inserts a blank line between shell prompts
