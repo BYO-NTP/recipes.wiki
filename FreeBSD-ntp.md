@@ -29,3 +29,58 @@ ntpdate pool.ntp.org
 service ntpd restart
 ```
 
+## OPTIMIZE
+
+Wait a few minutes and run `ntpq -p` to see the NTP peers that the system has selected.
+
+```sh
+😈 root@pi4:~ ➜ ntpq -p
+     remote           refid      st t when poll reach   delay   offset  jitter
+==============================================================================
+ 0.freebsd.pool. .POOL.          16 p    -   64    0    0.000   +0.000   0.000
+ 2.freebsd.pool. .POOL.          16 p    -   64    0    0.000   +0.000   0.000
++ns1.smatwebdesi ************     3 u   44   64  377   42.225   -0.337   1.411
++lax2.us.ntp.li  *************    2 u   44   64  377   27.594   +0.195   1.717
+-triton.ellipse. **************   2 u   37   64  377   45.654   +2.673   1.624
+*lax1.us.ntp.li  *************    2 u   28   64  377   27.568   -0.167   1.611
+-syn-070-116-101 .PPS0.           1 u  100  128  377   58.599   +3.418   2.326
+#clock.xmission. ************     2 u   33   64  377   33.921   +2.115   1.497
++farmhand.gac.ed *************    2 u   26   64  377   42.457   +0.424   1.521
+```
+
+The results were based on the hosts that resolved from the DNS queries for 0 and 2.freebsd.pool.ntp.org, which we can see in the default ntp.conf:
+
+```sh
+😈 root@pi4:~ ➜ grep -v '^#' /etc/ntp.conf
+tos minclock 3 maxclock 6
+
+pool 0.freebsd.pool.ntp.org iburst
+pool 2.freebsd.pool.ntp.org iburst
+
+restrict default limited kod nomodify notrap noquery nopeer
+restrict source  limited kod nomodify notrap noquery
+
+restrict 127.0.0.1
+restrict ::1
+
+leapfile "/var/db/ntpd.leap-seconds.list"
+```
+
+From the IPs that resolved, ntpd selected a couple "good" references (prefixed with +) and chose to follow the "best" (prefixed with *).  This is how the NTP project _wants_ vendors to ship their software. A better choice may be using geographically close NTP servers. We can do that by replacing `freebsd` with our [two letter ISO country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2):
+
+```sh
+sed -i '' -e '/^pool/ s/freebsd/us/' /etc/ntp.conf
+service ntpd restart
+```
+
+After a few minutes, check again with `ntpq -p` and compare the results in the `delay` column. In general, nearer NTP servers will have less network variability.
+
+### Use canonical NTP servers
+
+Another option is using only nearby high quality atomic clocks.
+
+The grandaddy and canonical reference would be [time.nist.gov](https://nist.time.gov). Other good options are:
+
+- time.cloudflare.com
+- time.apple.com
+- time.google.com
