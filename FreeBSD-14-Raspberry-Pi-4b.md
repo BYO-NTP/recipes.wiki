@@ -1,6 +1,6 @@
 ## INSTALL
 
-Write the latest release of [FreeBSD](https://www.freebsd.org) 14 to a SD card.
+Write the latest release of [FreeBSD](https://www.freebsd.org) 14 to a SD card. Change `/dev/disk4` to the apex of the SD card disk (ie, not a partition) mounted on your system.
 
 ```sh
 export PI_IMG="FreeBSD-14.2-RELEASE-arm64-aarch64-RPI.img.xz"
