@@ -40,12 +40,18 @@ kldload gpiopps
 echo 'gpiopps_load="YES"' >> /boot/loader.conf
 ```
 
-NTP daemons (and gpsd) expect to find PPS output at `/dev/pps0` but the gpiopps module mounts it at `/dev/giopps0`. A devfs entry aliases it to `/dev/pps0`.
+NTP daemons (and gpsd) expect to find PPS output at `/dev/pps0` but the gpiopps module mounts it at `/dev/giopps0`. Add a devfs entry to alias it to `/dev/pps0`, and also for `/dev/gps0`.
 
 ```sh
 grep pps0 /etc/devfs.conf || echo 'link    gpiopps0 pps0' >> /etc/devfs.conf
 grep gps0 /etc/devfs.conf || echo 'link    cuau0 gps0' >> /dev/devfs.conf
 service devfs restart
+```
+
+Add the `ntp` user to the `dialer` group, so it has permission to access the serial device:
+
+```sh
+pw groupmod dialer -m ntpd
 ```
 
 ## 4. PI support for NMEA & PPS
