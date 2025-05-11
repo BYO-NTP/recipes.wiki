@@ -4,7 +4,7 @@
 pkg install -y zsh zsh-autosuggestions starship
 chpass -s zsh toor
 
-cat > ~/.zshrc <<EOZSH
+cat > ~/.zshrc <<'EOZSH'
 #export PATH=$HOME/bin:/usr/local/bin:$PATH
 CASE_SENSITIVE="true"
 COMPLETION_WAITING_DOTS="true"
