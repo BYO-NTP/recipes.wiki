@@ -43,7 +43,8 @@ echo 'gpiopps_load="YES"' >> /boot/loader.conf
 NTP daemons (and gpsd) expect to find PPS output at `/dev/pps0` but the gpiopps module mounts it at `/dev/giopps0`. A devfs entry aliases it to `/dev/pps0`.
 
 ```sh
-echo 'link    gpiopps0 pps0' >> /etc/devfs.conf
+grep pps0 /etc/devfs.conf || echo 'link    gpiopps0 pps0' >> /etc/devfs.conf
+grep gps0 /etc/devfs.conf || echo 'link    cuau0 gps0' >> /dev/devfs.conf
 service devfs restart
 ```
 
@@ -74,33 +75,37 @@ uart0: <PrimeCell UART (PL011)> mem 0x7e201000-0x7e2011ff irq 16 on simplebus0
 
 ## 6. Configure an ntp daemon
 
-This section lists the refclock declarations to be added to the NTP daemons config file.
+This section lists the refclock declarations to be added to the NTP daemons config file. The file locations are:
+
+- Chrony: /usr/local/etc/chrony.conf
+- ntp: /etc/ntp.conf
+- NTPsec: /usr/local/etc/ntp.conf
+- OpenNTPD:
+
 
 ### Chrony
 
-`/usr/local/etc/chrony.conf`
+#### Chrony + direct PPS
 
 ```
-# gpsd listening only to the serial NMEA
-# refclock SHM         0 refid NMEA offset 0.00 noselect
-# refclock PPS /dev/pps0 refid PPS  lock SHM
+refclock SHM         0 refid NMEA offset 0.0
+refclock PPS /dev/pps0 refid PPS  lock SHM
+```
 
-# gpsd listening to serial NMEA & PPS
-refclock SHM         0 refid NMEA offset 0.00 noselect
+#### Chrony, SHM (gpsd)
+
+```
+refclock SHM         0 refid NMEA offset 0.0
 refclock SHM         1 refid PPS  lock NMEA
 ```
 
 ### NTPsec
 
-`/usr/local/etc/ntp.conf`
-
 ```
-refclock nmea prefer mode 8 flag1 1 time2 0.108 baud 115200 path /dev/cuau0 ppspath /dev/pps0
+refclock nmea prefer mode 8 flag1 1 time2 0.108 baud 115200
 ```
 
 ### ntp
-
-`/etc/ntp.conf`
 
 ```
 server 127.127.20.0 mode 88 prefer
