@@ -104,7 +104,7 @@ refclock nmea prefer mode 8 flag1 1 time2 0.108 baud 115200 path /dev/cuau0 ppsp
 
 ```
 server 127.127.20.0 mode 88 prefer
-fudge 127.127.20.0 refid NMEA stratum 8 flag1 1 flag2 0 flag3 1 time1 0.0 time2 0.0
+fudge 127.127.20.0 refid NMEA flag1 1 flag2 0 flag3 1 time1 0.0 time2 0.0
 ```
 
 ### OpenNTPD
