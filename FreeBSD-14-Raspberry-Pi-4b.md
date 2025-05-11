@@ -71,3 +71,4 @@ pkg upgrade -y
   - [man ucom](https://man.freebsd.org/cgi/man.cgi?query=ucom)
 - UART
   - FTDI FT232R - [man uftdi](https://man.freebsd.org/cgi/man.cgi?query=uftdi)
+- [Zsh + Starship](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-zsh-starship)
