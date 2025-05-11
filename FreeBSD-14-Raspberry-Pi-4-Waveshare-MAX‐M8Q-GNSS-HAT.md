@@ -130,3 +130,4 @@ fudge 127.127.22.0 refid PPS time1 0.0
 ## References
 
 - [Discussion about this build](https://github.com/BYO-NTP/recipes/discussions/1)
+- Install [ntp on FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-ntp)
