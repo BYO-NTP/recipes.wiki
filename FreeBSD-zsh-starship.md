@@ -2,7 +2,7 @@
 
 ```sh
 pkg install -y zsh zsh-autosuggestions starship
-chpass -s zsh toor
+chpass -s zsh root
 
 cat > ~/.zshrc <<'EOZSH'
 #export PATH=$HOME/bin:/usr/local/bin:$PATH
