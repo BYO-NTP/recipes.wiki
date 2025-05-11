@@ -81,6 +81,21 @@ Another option is using only nearby high quality atomic clocks.
 
 The grandaddy and canonical reference would be [time.nist.gov](https://nist.time.gov). Other good options are:
 
-- time.cloudflare.com
-- time.apple.com
-- time.google.com
+```sh
+😈 root@pi4:~ ➜ grep -v '^#' /etc/ntp.conf
+tos minclock 3 maxclock 6
+
+server time.nist.gov
+server time.apple.com
+server time.cloudflare.com iburst
+
+restrict default limited kod nomodify notrap noquery nopeer
+restrict source  limited kod nomodify notrap noquery
+
+restrict 127.0.0.1
+restrict ::1
+
+leapfile "/var/db/ntpd.leap-seconds.list"
+
+rlimit memlock 32
+```
