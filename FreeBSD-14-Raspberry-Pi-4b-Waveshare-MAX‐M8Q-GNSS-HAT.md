@@ -70,7 +70,6 @@ Power off your Pi (`poweroff`) and install the GPS hat. Power it on and verify t
 gpiopps0: <GPIO PPS> on ofwbus0
 gpiopps0: PPS input on gpio0 pin 18
 uart0: <PrimeCell UART (PL011)> mem 0x7e201000-0x7e2011ff irq 16 on simplebus0
-uart0: console (115200,n,8,1)
 ```
 
 ## 6. Configure an ntp daemon
