@@ -7,9 +7,9 @@ FreeBSD has included the reference ntp daemon and PPS kernel support since the F
 A newer version of ntp may be available in the ports tree. To check:
 
 ```sh
-😈 root@pi4:~ ❯ ntpd --version
+➜ ntpd --version
 ntpd 4.2.8p18-a (1)
-😈 root@pi4:~ ➜ pkg search ^ntp-
+➜ pkg search ^ntp-
 ntp-4.2.8p18_4                 The Network Time Protocol Distribution
 ```
 
@@ -96,6 +96,4 @@ restrict 127.0.0.1
 restrict ::1
 
 leapfile "/var/db/ntpd.leap-seconds.list"
-
-rlimit memlock 32
 ```
