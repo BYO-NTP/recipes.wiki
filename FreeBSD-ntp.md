@@ -25,6 +25,7 @@ sysrc ntpdate_program=/usr/local/sbin/ntpdate
 
 ```sh
 sysrc ntpd_enable=YES
+ntpdate pool.ntp.org
 service ntpd restart
 ```
 
