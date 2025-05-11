@@ -88,15 +88,16 @@ gpiopps0: PPS input on gpio0 pin 18
 uart0: <PrimeCell UART (PL011)> mem 0x7e201000-0x7e2011ff irq 16 on simplebus0
 ```
 
-## 7. Configure a ntp daemon
+## 7. Install and Configure a ntp daemon
 
-This section lists the refclock declarations to be added to the NTP daemons config file. The file locations are:
+Install your preferred NTP daemon. Then add the refclock line(s) below to the corresponding config file.
 
-- Chrony: /usr/local/etc/chrony.conf
-- ntp: /etc/ntp.conf
-- NTPsec: /usr/local/etc/ntp.conf
-- OpenNTPD:
-
+| Daemon | install | config file |
+| ------ | ------- | ----------- |
+| Chrony | [Chrony](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-chrony) | /usr/local/etc/chrony.conf |
+| NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-ntpsec) | /usr/local/etc/ntp.conf |
+| ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-ntp) | /etc/ntp.conf |
+| OpenNTPD | [OpenNTPD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-openntpd) | /usr/local/etc/ntp.conf |
 
 ### Chrony, [SHM](https://chrony-project.org/doc/4.6.1/chrony.conf.html) (gpsd) driver
 
@@ -130,7 +131,3 @@ fudge 127.127.22.0 refid PPS time1 0.0
 ## References
 
 - [Discussion about this build](https://github.com/BYO-NTP/recipes/discussions/1)
-- Install
-  - [chrony on FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-chrony)
-  - [ntpsec on FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-ntpsec)
-  - [ntp on FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-ntp)
