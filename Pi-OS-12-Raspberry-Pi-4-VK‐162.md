@@ -2,9 +2,9 @@
 
 ## 2. Plug the VK-162 into a USB port
 
-## 3. Configure a ntp daemon
+## 3. Install and Configure a NTP daemon
 
-Install your preferred NTP daemon. Then add the refclock line(s) below to the corresponding config file.
+Install a NTP daemon. Then add the refclock line(s) below to the corresponding config file.
 
 | Daemon | install | config file |
 | ------ | ------- | ----------- |
