@@ -2,7 +2,7 @@
 
 WARN: The FreeBSD PI image reasonably defaults to booting on the console, which is useful without a KVM. If the shiny new MAX-M8Q GNSS hat is installed before preparing FreeBSD to ignore console input, then the hat will be spewing data on the console. That will first interrupt u-boot and prevent booting. Once u-boot is patched, the hat will interrupt the [FreeBSD boot loader](https://man.freebsd.org/cgi/man.cgi?query=loader.conf).
 
-## 2. [Install a silent u-boot](https://github.com/msimerson/BYO-NTP/wiki/u-boot-silent)
+## 2. [Install a silent u-boot](https://github.com/msimerson/BYO-NTP/wiki/FreeBSD-u-boot-silent)
 
 ## 3. Reserve the UART for GNSS
 
