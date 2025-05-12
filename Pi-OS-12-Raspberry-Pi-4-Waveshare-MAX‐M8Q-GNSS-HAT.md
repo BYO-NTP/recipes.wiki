@@ -1,30 +1,38 @@
 ## INSTALL
 
+Enable the GNSS HAT:
+
+```
+cat >> /boot/firmware/config.txt <<EOWV
+# For Waveshare MAX-M8Q GNSS hat
+dtoverlay=miniuart-bt
+dtoverlay=pps-gpio,gpiopin=18,capture_clear
+enable_uart=1
+init_uart_baud=115200
+
+EOWV
+```
+
 Liberate the serial port from the console
 
 ```sh
-systemctl disable --now serial-getty@ttyAMA0.service
 raspi-config
 ```
 
 In the **Interfacing Options** menu, choose serial. Set the options: Login Shell (no) Hardware (yes)
 
 ```sh
+systemctl disable --now serial-getty@ttyAMA0.service
 apt install -y pps-tools setserial
 reboot
 ```
 
-Add to /boot/firmware/config.txt
+After rebooting, verify PPS is working:
 
+```sh
+lsmod | grep pps
+ppstest /dev/pps0  # Control-C to cancel
 ```
-# For Waveshare MAX-M8Q GNSS hat
-dtoverlay=miniuart-bt
-dtoverlay=pps-gpio,gpiopin=18,capture_clear
-enable_uart=1
-init_uart_baud=115200
-```
-
-
 
 ## CONFIGURE
 
@@ -39,13 +47,14 @@ EOR
 ### Chrony
 
 ```
-refclock SHM         0 refid NMEA offset 0.057
-refclock PPS /dev/pps0 refid PPS  lock SHM
+refclock SHM 0 refid NMEA offset 0.057
+refclock SHM 1 refid PPS  lock SHM
 ```
 
 ### NTPsec
 
 ```
+
 ```
 
 ### ntp
@@ -57,5 +66,11 @@ refclock PPS /dev/pps0 refid PPS  lock SHM
 ### openntpd
 
 ```sh
-sensor gps0 correction 1000 refid NMEA
+sensor nmea0 correction 1000 refid NMEA
 ```
+
+## References
+
+- tiagofreire - [Raspberry Pi 5B NTP Server - Stratum 1 (with Uputronics GPS HAT)](https://github.com/tiagofreire-pt/rpi_uputronics_stratum1_chrony/tree/main)
+- [Austin - Pi 5 + PPS + Chrony](https://austinsnerdythings.com/2025/02/14/revisiting-microsecond-accurate-ntp-for-raspberry-pi-with-gps-pps-in-2025/)
+- [Austin - Pi + USB](https://austinsnerdythings.com/2021/09/29/millisecond-accurate-chrony-ntp-with-a-usb-gps-for-12-usd/)
