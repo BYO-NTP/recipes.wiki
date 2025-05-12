@@ -1,6 +1,6 @@
 ## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Chuwi-Larkbox-X)
 
-## 2. Assemble the WD22UGRC to a USB to TTL Serial adapter.
+## 2. Assemble the WD22UGRC with a USB to TTL Serial adapter.
 
 Bill of Materials:
 
@@ -21,8 +21,48 @@ This photo shows the pinouts on the board. Note that you MUST cross the TxD and 
 
 ![Huawei-WD22UGRC-LEA-M8T](https://github.com/user-attachments/assets/9cae797f-eacc-4fa6-b9fd-3f85cd46dc16)
 
+And this photo shows it all wired up:
 
 ![Huawei-WD22UGRC-assembled](https://github.com/user-attachments/assets/4434044c-01d6-4b52-a73e-2990b4b1fba1)
 
 
-## 3. 
+## 3. Configure the USB adapter
+
+Plug the USB adapter into the FreeBSD server and a few lines of text should be emitted to the console, dmesg, and /var/log/messages:
+
+```sh
+➜ dmesg | tail -n3
+ugen1.7: <FTDI FT232R USB UART> at usbus1
+uftdi0 on uhub2
+uftdi0: <FTDI FT232R USB UART, class 0/0, rev 2.00/6.00, addr 6> on usbus1
+```
+
+This tells us that FreeBSD recognizes the USB adapter and [ucom](https://man.freebsd.org/cgi/man.cgi?query=ucom&sektion=4&format=html) has connected the serial port to the system.
+
+Configure the options on the newly attached serial device and get some data from it (Control-C to disconnect):
+
+```sh
+➜ stty -f /dev/cuaU0 raw 115200 cs8 clocal -cstopb
+➜ cat /dev/cuaU0
+$GNRMC,203047.00,A,4746.15203,N,12219.54384,W,0.000,,120525,,,A,V*06
+
+$GNZDA,203047.00,12,05,2025,00,00*79
+
+$GNRMC,203048.00,A,4746.15203,N,12219.54384,W,0.000,,120525,,,A,V*09
+
+$GNZDA,203048.00,12,05,2025,00,00*76
+
+$GNRMC,203049.00,A,4746.15203,N,12219.54
+^C
+```
+
+It works!
+
+Enable PPS on the UART CTS pin (to match our wiring):
+
+```sh
+sysctl hw.usb.ucom.pps_mode=1
+grep -q pps_mode /boot/loader.conf || echo 'hw.usb.ucom.pps_mode="1"' >> /boot/loader.conf
+```
+
+Make the gps and pps
