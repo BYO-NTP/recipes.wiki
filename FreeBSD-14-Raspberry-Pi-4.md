@@ -65,10 +65,5 @@ pkg upgrade -y
 
 ## References
 
-- [FreeBSD](https://www.freebsd.org)
-  - [14.2 download images](https://download.freebsd.org/releases/arm64/aarch64/ISO-IMAGES/14.2/)
-- PPS
-  - [man ucom](https://man.freebsd.org/cgi/man.cgi?query=ucom)
-- UART
-  - FTDI FT232R - [man uftdi](https://man.freebsd.org/cgi/man.cgi?query=uftdi)
+- FreeBSD [14.2 download images](https://download.freebsd.org/releases/arm64/aarch64/ISO-IMAGES/14.2/)
 - [Zsh + Starship](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-zsh-starship)
