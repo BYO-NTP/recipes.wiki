@@ -120,3 +120,7 @@ refclock nmea mode 8 stratum 10 baud 115200 time2 0.054
 ### ~~OpenNTPD~~
 
 OpenNTPD only supports sensors, which seem to only work on OpenBSD.
+
+## References
+
+- Austins Nerdy Things - [Revisiting Microsecond Accurate NTP](https://austinsnerdythings.com/2025/02/14/revisiting-microsecond-accurate-ntp-for-raspberry-pi-with-gps-pps-in-2025/)
