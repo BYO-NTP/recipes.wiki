@@ -8,10 +8,10 @@ Install your preferred NTP daemon. Then add the refclock line(s) below to the co
 
 | Daemon | install | config file |
 | ------ | ------- | ----------- |
-| Chrony | [Chrony](https://github.com/BYO-NTP/recipes/wiki/PiOS-chrony) | /usr/local/etc/chrony.conf |
-| NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/PiOS-ntpsec) | /usr/local/etc/ntp.conf |
-| ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/PiOS-ntp) | /etc/ntp.conf |
-| OpenNTPD | [OpenNTPD](https://github.com/BYO-NTP/recipes/wiki/PiOS-openntpd) | /usr/local/etc/ntp.conf |
+| Chrony | [Chrony](https://github.com/BYO-NTP/recipes/wiki/PiOS-chrony) | /etc/chrony/chrony.conf |
+| NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/PiOS-ntpsec) | /etc/ntpsec/ntp.conf |
+| ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/PiOS-ntp)       | /etc/ntp.conf |
+| OpenNTPD | [OpenNTPD](https://github.com/BYO-NTP/recipes/wiki/PiOS-openntpd) | /etc/openntpd/ntp.conf |
 
 ### Chrony
 
