@@ -1,5 +1,7 @@
 ## INSTALL
 
+The Pi 5 is not yet supported by FreeBSD but there's a mostly working workaround. You'll need a USB Ethernet adapter or an Ethernet hat. See details at the [FreeBSD Forums](https://forums.freebsd.org/threads/raspberry-pi-5-status.91406/page-3#post-687889). With that caveat out of the way...onwards!
+
 Write the latest release of [FreeBSD](https://www.freebsd.org) 14 to a SD card.
 
 ```sh
