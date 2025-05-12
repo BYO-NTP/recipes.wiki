@@ -108,3 +108,7 @@ restrict ::1
 
 leapfile "/var/db/ntpd.leap-seconds.list"
 ```
+
+## References
+
+- [ntp gpsd-ng driver](https://www.ntp.org/documentation/drivers/driver46/)
