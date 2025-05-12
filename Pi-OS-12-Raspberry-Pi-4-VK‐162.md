@@ -1,21 +1,19 @@
-## 0.5 [Install Pi OS](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Raspberry-Pi-4b)
+## 1. [Install Pi OS](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Raspberry-Pi-4b)
 
-## 1. Plug the VK-162 into a available USB port
+## 2. Plug the VK-162 into a USB port
 
-## 2. 
+## 3. Configure a ntp daemon
 
-## 3. Configure an ntp daemon
+Install your preferred NTP daemon. Then add the refclock line(s) below to the corresponding config file.
 
-This section lists only the `refclock` declarations to be added to the NTP daemons config file.
-
-- Chrony: /etc/chrony/chrony.conf
-- NTPsec: /etc/ntpsec/ntp.conf
-- ntp: 
-- OpenNTPD: 
+| Daemon | install | config file |
+| ------ | ------- | ----------- |
+| Chrony | [Chrony](https://github.com/BYO-NTP/recipes/wiki/PiOS-chrony) | /usr/local/etc/chrony.conf |
+| NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/PiOS-ntpsec) | /usr/local/etc/ntp.conf |
+| ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/PiOS-ntp) | /etc/ntp.conf |
+| OpenNTPD | [OpenNTPD](https://github.com/BYO-NTP/recipes/wiki/PiOS-openntpd) | /usr/local/etc/ntp.conf |
 
 ### Chrony
-
-Chrony requires installing gpsd. Instructions are [here](https://github.com/BYO-NTP/recipes/wiki/gpsd).
 
 ```
 refclock SHM 0 refid NMEA offset 0.051
@@ -24,7 +22,7 @@ refclock SHM 0 refid NMEA offset 0.051
 ### NTPsec
 
 ```
-refclock nmea mode 8 time1 0.033 baud 115200 path /dev/ttyACM0 noselect
+refclock nmea mode 8 time1 0.033 baud 115200 path /dev/ttyACM0
 ```
 
 ### ntp
