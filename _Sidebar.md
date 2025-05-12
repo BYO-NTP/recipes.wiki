@@ -1,5 +1,5 @@
 - Pi 4
-  - [Pi OS](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Raspberry-Pi-4): [VK-162](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Raspberry-Pi-4-VK%E2%80%90162), MAX-M8Q
+  - [Pi OS](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Raspberry-Pi-4): [VK-162](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Raspberry-Pi-4-VK%E2%80%90162), [MAX-M8Q](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Raspberry-Pi-4-Waveshare-MAX%E2%80%90M8Q-GNSS-HAT)
   - [FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Raspberry-Pi-4): [VK-162](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Raspberry-Pi-4-VK%E2%80%90162), [MAX-M8Q](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Raspberry-Pi-4-Waveshare-MAX%E2%80%90M8Q-GNSS-HAT)
   - Ubuntu: VK-162, MAX-M8Q
 - Pi 5
