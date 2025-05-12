@@ -79,3 +79,44 @@ EOL
 service devfs restart
 ```
 
+Add the NTP users to the `dialer` group, so they have permission to access the serial device:
+
+```sh
+pw groupmod dialer -m ntpd
+pw groupmod dialer -m chronyd
+```
+
+## 5. Install and Configure a ntp daemon
+
+Install your preferred NTP daemon. Then add the refclock line(s) below to the corresponding config file.
+
+| Daemon | install | config file |
+| ------ | ------- | ----------- |
+| Chrony | [Chrony](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-chrony) | /usr/local/etc/chrony.conf |
+| NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-ntpsec) | /usr/local/etc/ntp.conf |
+| ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-ntp) | /etc/ntp.conf |
+| OpenNTPD | [OpenNTPD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-openntpd) | /usr/local/etc/ntp.conf |
+
+
+### Chrony
+
+```
+refclock SHM 0 refid NMEA offset 0.113 delay 0.0
+refclock SHM 1 refid PPS  offset 0.00 lock NMEA
+```
+
+### NTPsec, [NMEA driver](https://docs.ntpsec.org/latest/driver_nmea.html)
+
+```
+refclock nmea mode 8 stratum 10 baud 115200 time2 0.054
+```
+
+### ntp
+
+```
+
+```
+
+### ~~OpenNTPD~~
+
+OpenNTPD only supports sensors, which seem to only work on OpenBSD.
