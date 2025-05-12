@@ -1,4 +1,4 @@
-## 1. Install Pi OS
+## 1. [Install Pi OS](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Raspberry-Pi-4)
 
 ## 2. Enable the GNSS HAT
 
