@@ -1,6 +1,4 @@
-## Install Chrony on Pi OS
-
-### Install gpsd
+## Install gpsd
 
 ```sh
 apt install -y gpsd
@@ -15,6 +13,7 @@ service gpsd start
 cgps
 ```
 
+## Install Chrony
 
 ```sh
 apt install -y chrony
