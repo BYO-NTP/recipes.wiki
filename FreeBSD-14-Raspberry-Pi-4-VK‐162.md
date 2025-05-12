@@ -23,8 +23,6 @@ Install your preferred NTP daemon. Then add the refclock line(s) below to the co
 
 ### Chrony
 
-Chrony requires installing gpsd. Instructions are [here](https://github.com/BYO-NTP/recipes/wiki/gpsd).
-
 ```
 refclock SHM 0 refid NMEA offset 0.130
 ```
