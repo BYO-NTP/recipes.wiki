@@ -2,6 +2,8 @@
 
 ```sh
 apt install -y openntpd
+systemctl disable --now fake-hwclock
+apt-get remove fake-hwclock -y
 ```
 
 ## CONFIGURE
@@ -10,6 +12,7 @@ apt install -y openntpd
 sed -i -e '/^DAEMON_OPTS/ s|-f|-s -f|' /etc/default/openntpd
 ```
 
+HELP WANTED: Something else is required here to get OpenNTPD to see /dev/ttyAMA0 as a valid source.
 
 
 ## References
