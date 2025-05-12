@@ -9,14 +9,17 @@ grep -q gps0 /etc/devfs.conf || echo 'link    cuaU0 gps0' >> /etc/devfs.conf
 service devfs restart
 ```
 
-## 4. Configure a ntp daemon
+## 4. Install and Configure a ntp daemon
 
-This section lists only the `refclock` declarations to be added to the NTP daemons config file.
+Install your preferred NTP daemon. Then add the refclock line(s) below to the corresponding config file.
 
-- Chrony: /usr/local/etc/chrony.conf
-- NTPsec: /usr/local/etc/ntp.conf
-- ntp: /etc/ntp.conf
-- OpenNTPD: 
+| Daemon | install | config file |
+| ------ | ------- | ----------- |
+| Chrony | [Chrony](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-chrony) | /usr/local/etc/chrony.conf |
+| NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-ntpsec) | /usr/local/etc/ntp.conf |
+| ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-ntp) | /etc/ntp.conf |
+| OpenNTPD | [OpenNTPD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-openntpd) | /usr/local/etc/ntp.conf |
+
 
 ### Chrony
 
@@ -26,18 +29,10 @@ Chrony requires installing gpsd. Instructions are [here](https://github.com/BYO-
 refclock SHM 0 refid NMEA offset 0.130
 ```
 
-### NTPsec
-
-#### [NMEA driver](https://docs.ntpsec.org/latest/driver_nmea.html)
+### NTPsec, [NMEA driver](https://docs.ntpsec.org/latest/driver_nmea.html)
 
 ```
-refclock nmea mode 8 stratum 10 baud 115200 time2 0.054 noselect
-```
-
-#### [SHM driver](https://docs.ntpsec.org/latest/driver_shm.html) (with gpsd)
-
-```
-refclock shm unit 0 stratum 10 refid NMEA time1 0.050 noselect
+refclock nmea mode 8 stratum 10 baud 115200 time2 0.054
 ```
 
 ### ntp
