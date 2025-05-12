@@ -28,21 +28,6 @@ service gpsd start
 cgps
 ```
 
-### Ubuntu
-
-```sh
-apt install -y pps-tools gpsd gpsd-clients i2c-tools
-sed -i \
-	-e '/^DEVICES/ s|""|"/dev/ttyACM0"|' \
-	-e '/^USBAUTO/ s/true/false/' \
-	-e '/^GPSD_OPTIONS/ s/=""/="--passive --badtime --nowait --speed 115200"/' \
-	/etc/default/gpsd
-systemctl stop gpsd.socket
-systemctl disable gpsd.socket
-service gpsd start
-```
-
-
 ## References
 
 - [gpsd home](https://gpsd.io)
