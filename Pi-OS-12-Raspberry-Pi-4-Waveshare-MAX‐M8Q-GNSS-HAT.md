@@ -34,7 +34,7 @@ lsmod | grep pps
 ppstest /dev/pps0  # Control-C to cancel
 ```
 
-3. Optimize
+## 3. Optimize
 
 Decrease the serial latency:
 
@@ -44,7 +44,7 @@ KERNEL=="ttyAMA0", RUN+="/bin/setserial /dev/ttyAMA0 low_latency"
 EOR
 ```
 
-4. Install and Configure a NTP daemon
+## 4. Install and Configure a NTP daemon
 
 Install your preferred NTP daemon. Then add the refclock line(s) below to the corresponding config file.
 
