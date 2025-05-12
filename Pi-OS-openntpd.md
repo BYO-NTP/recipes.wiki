@@ -12,8 +12,7 @@ apt-get remove fake-hwclock -y
 sed -i -e '/^DAEMON_OPTS/ s|-f|-s -f|' /etc/default/openntpd
 ```
 
-HELP WANTED: Something else is required here to get OpenNTPD to see /dev/ttyAMA0 as a valid source.
-
+Linux users get to skip adding any sensors to OpenNTPD as it seems to require the OpenBSD sensors implementation.
 
 ## References
 
