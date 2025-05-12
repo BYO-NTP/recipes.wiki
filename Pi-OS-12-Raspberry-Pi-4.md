@@ -1,8 +1,8 @@
 ## INSTALL
 
-Use the Raspberry Pi imager to install Raspberry Pi OS Lite (64-bit) to a SD card.
+Use the Raspberry Pi imager to install Raspberry Pi OS Lite (64-bit) to a SD card. Configure the imager to add your login account and SSH key. Then insert the SD into the Pi 4 (or 5).
 
-Use the imager tool to add your login account and SSH key.
+Note: it is _normal_ for the Pi to reboot several times as it configures itself.
 
 ## CONFIGURE
 
