@@ -21,10 +21,21 @@ sysrc ntpd_program=/usr/local/sbin/ntpd
 sysrc ntpdate_program=/usr/local/sbin/ntpdate
 ```
 
+In the unlikely event you need to build ntp from ports, this will speed you onwards:
+
+```sh
+pkg install -y autoconf automake libtool libevent
+cd /usr/ports/net/ntp
+git pull
+make install clean
+```
+
 ## CONFIGURE
 
 ```sh
 sysrc ntpd_enable=YES
+sysrc ntpd_config="/etc/ntp.conf"
+sysrc ntpd_flags="-g -N"
 ntpdate pool.ntp.org
 service ntpd restart
 ```
