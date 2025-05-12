@@ -1,6 +1,6 @@
-## INSTALL
+## 1. Install Pi OS
 
-Enable the GNSS HAT:
+## 2. Enable the GNSS HAT
 
 ```
 cat >> /boot/firmware/config.txt <<EOWV
@@ -34,7 +34,7 @@ lsmod | grep pps
 ppstest /dev/pps0  # Control-C to cancel
 ```
 
-## CONFIGURE
+3. Optimize
 
 Decrease the serial latency:
 
@@ -43,6 +43,18 @@ cat >> /etc/udev/rules.d/gps.rules <<EOR
 KERNEL=="ttyAMA0", RUN+="/bin/setserial /dev/ttyAMA0 low_latency"
 EOR
 ```
+
+4. Install and Configure a NTP daemon
+
+Install your preferred NTP daemon. Then add the refclock line(s) below to the corresponding config file.
+
+| Daemon | install | config file |
+| ------ | ------- | ----------- |
+| Chrony | [Chrony](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-chrony) | /etc/chrony/chrony.conf |
+| NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-ntpsec) | /etc/ntpsec/ntp.conf |
+| ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-ntp)       | /etc/ntp.conf |
+| OpenNTPD | [OpenNTPD](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-openntpd) | /etc/openntpd/ntp.conf |
+
 
 ### Chrony
 
