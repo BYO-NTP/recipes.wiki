@@ -9,11 +9,11 @@ Use the imager tool to add your login account and SSH key.
 ### remote login
 
 ```sh
-ssh pi5
+ssh pi4
 sudo su -
 cat ~MY_USERNAME/.ssh/authorized_keys > ~root/.ssh/authorized_keys  # replace MY_USERNAME
 exit; exit  # disconnect
-ssh root@pi5
+ssh root@pi4
 ```
 
 ### localize
@@ -21,7 +21,7 @@ ssh root@pi5
 ```sh
 systemctl stop systemd-hostnamed
 systemctl disable systemd-hostnamed
-hostname pi5.example.com         # customize this
+hostname pi4.example.com         # customize this
 echo $(hostname) > /etc/hostname
 ```
 
