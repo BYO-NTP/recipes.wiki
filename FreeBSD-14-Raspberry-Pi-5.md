@@ -18,9 +18,10 @@ If you're not doing this part on a macOS system, adjust /Volumes/EFI to match wh
 
 ```ini
 [all]
-dtparam=audio=on,i2c_arm=on,spi=on
+dtparam=audio=off,i2c_arm=on,spi=on
 dtoverlay=mmc
 dtoverlay=disable-bt
+dtoverlay=disable-wifi
 device_tree_address=0x4000
 
 [pi4]
@@ -43,62 +44,4 @@ Insert the SD card into the Pi 5 and boot onto it.
 
 ## CONFIGURE
 
-### remote login
-
-Set up root user w/ssh key access and disable password logins.
-
-```sh
-ssh-copy-id -i ~/.ssh/id_ed25519 freebsd@pi4  # pass: freebsd
-ssh freebsd@pi4
-su -  # password: root
-passwd root  # set the root password
-mv /home/freebsd/.ssh /root/ && chown -R root:wheel /root/.ssh
-sysrc sshd_flags="-o PermitRootLogin=without-password -o KbdInteractiveAuthentication=no"
-service sshd restart
-exit; exit  # disconnect
-ssh root@pi4
-rmuser -y freebsd
-```
-
-### localize
-
-```sh
-hostname pi4.example.com  # customize this!
-sed -i -e "/^hostname/ s/generic/$(hostname)/" /etc/rc.conf
-echo "
-Welcome to $(hostname)!
-" > /etc/motd.template
-service motd onestart
-
-ntpdate pool.ntp.org
-test -e /etc/localtime || tzsetup
-```
-
-## UPDATE FreeBSD
-
-```sh
-freebsd-update fetch install
-```
-
-### switch pkg repo to latest
-
-This is a preference. The default quarterly updates with only security patches is a good default for production. To get more frequent package updates, switch to latest.
-
-```sh
-mkdir -p /usr/local/etc/pkg/repos
-cat > /usr/local/etc/pkg/repos/FreeBSD.conf <<EOF 
-FreeBSD: {
-  url: "pkg+http://pkg.FreeBSD.org/\${ABI}/latest"
-}
-EOF
-pkg upgrade -y
-```
-
-## References
-
-- [FreeBSD](https://www.freebsd.org)
-  - [14.2 download images](https://download.freebsd.org/releases/arm64/aarch64/ISO-IMAGES/14.2/)
-- PPS
-  - [man ucom](https://man.freebsd.org/cgi/man.cgi?query=ucom)
-- UART
-  - FTDI FT232R - [man uftdi](https://man.freebsd.org/cgi/man.cgi?query=uftdi)
+Finish the installation by continuing from the [CONFIGURE section of the Pi 4](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Raspberry-Pi-4#configure) page.
