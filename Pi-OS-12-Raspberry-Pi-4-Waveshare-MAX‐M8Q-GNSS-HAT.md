@@ -18,7 +18,10 @@ Add to /boot/firmware/config.txt
 
 ```
 # For Waveshare MAX-M8Q GNSS hat
+dtoverlay=miniuart-bt
 dtoverlay=pps-gpio,gpiopin=18,capture_clear
+enable_uart=1
+init_uart_baud=115200
 ```
 
 
