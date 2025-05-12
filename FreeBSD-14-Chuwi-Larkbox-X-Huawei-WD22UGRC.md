@@ -65,4 +65,17 @@ sysctl hw.usb.ucom.pps_mode=1
 grep -q pps_mode /boot/loader.conf || echo 'hw.usb.ucom.pps_mode="1"' >> /boot/loader.conf
 ```
 
-Make the gps and pps
+## 4. Set up /dev/gps0 and /dev/pps0
+
+Create devfs links so that our NTP daemons and gpsd do not need any special configuration:
+
+```sh
+grep -q gps0 /etc/devfs.conf || cat >> /etc/devfs.conf <<EOL
+link	cuaU0	gps0
+link	cuaU0	pps0
+link	cuaU0	gpspps0
+EOL
+
+service devfs restart
+```
+
