@@ -34,4 +34,3 @@ cgps
 - [gpsd install](https://gpsd.io/installation.html)
 - [gpsd Time Service HowTo](https://gpsd.io/gpsd-time-service-howto.html)
 - [GPS hardware](https://gpsd.gitlab.io/gpsd/hardware.html)
-- [ntp gpsd-ng driver](https://www.ntp.org/documentation/drivers/driver46/)
