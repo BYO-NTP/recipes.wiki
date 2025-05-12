@@ -23,15 +23,23 @@ In the **Interfacing Options** menu, choose serial. Set the options: Login Shell
 
 ```sh
 systemctl disable --now serial-getty@ttyAMA0.service
-apt install -y pps-tools setserial
+apt install -y pps-tools
 reboot
 ```
 
 After rebooting, verify PPS is working:
 
 ```sh
-lsmod | grep pps
-ppstest /dev/pps0  # Control-C to cancel
+# lsmod | grep pps
+pps_gpio               12288  0
+
+# ppstest /dev/pps0   # Control-C to cancel
+trying PPS source "/dev/pps0"
+found PPS source "/dev/pps0"
+ok, found 1 source(s), now start fetching data...
+source 0 - assert 1747026175.000003161, sequence: 4756 - clear  1747023968.100025259, sequence: 2549
+source 0 - assert 1747026176.000000660, sequence: 4757 - clear  1747023968.100025259, sequence: 2549
+^C
 ```
 
 ## 3. Optimize
@@ -39,6 +47,7 @@ ppstest /dev/pps0  # Control-C to cancel
 Decrease the serial latency:
 
 ```sh
+apt install -y setserial
 cat >> /etc/udev/rules.d/gps.rules <<EOR
 KERNEL=="ttyAMA0", RUN+="/bin/setserial /dev/ttyAMA0 low_latency"
 EOR
