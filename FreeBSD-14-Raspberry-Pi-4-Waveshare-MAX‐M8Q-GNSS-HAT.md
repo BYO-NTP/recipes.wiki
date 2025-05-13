@@ -94,12 +94,12 @@ Install your preferred NTP daemon. Then add the refclock line(s) below to the co
 
 | Daemon | install | config file |
 | ------ | ------- | ----------- |
-| Chrony | [Chrony](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-chrony) | /usr/local/etc/chrony.conf |
+| chrony | [chrony](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-chrony) | /usr/local/etc/chrony.conf |
 | NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-ntpsec) | /usr/local/etc/ntp.conf |
 | ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-ntp) | /etc/ntp.conf |
 | OpenNTPD | [OpenNTPD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-openntpd) | /usr/local/etc/ntp.conf |
 
-### Chrony, [SHM](https://chrony-project.org/doc/4.6.1/chrony.conf.html) (gpsd) driver
+### chrony, [SHM](https://chrony-project.org/doc/4.6.1/chrony.conf.html) (gpsd) driver
 
 ```
 refclock SHM 0 refid NMEA offset 0.0

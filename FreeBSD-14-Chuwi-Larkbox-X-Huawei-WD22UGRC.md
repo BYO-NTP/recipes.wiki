@@ -96,13 +96,13 @@ Install your preferred NTP daemon. Then add the refclock line(s) below to the co
 
 | Daemon | install | config file |
 | ------ | ------- | ----------- |
-| Chrony | [Chrony](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-chrony) | /usr/local/etc/chrony.conf |
+| chrony | [chrony](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-chrony) | /usr/local/etc/chrony.conf |
 | NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-ntpsec) | /usr/local/etc/ntp.conf |
 | ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-ntp) | /etc/ntp.conf |
 | OpenNTPD | [OpenNTPD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-openntpd) | /usr/local/etc/ntp.conf |
 
 
-### Chrony
+### chrony
 
 ```
 refclock SHM 0 refid NMEA offset 0.113 delay 0.0 noselect
@@ -121,6 +121,14 @@ refclock nmea mode 8 baud 115200 time2 0.054
 server 127.127.20.0 mode 88 prefer
 fudge 127.127.20.0 refid NMEA flag1 1 flag3 1 time1 0.1 time2 0.0
 ```
+
+Alternatively, using the GPSD-NG driver:
+
+```
+server 127.127.46.0 mode 1 prefer
+fudge 127.127.46.0 refid PPS time1 0.0 time2 0.120 stratum 6
+```
+
 
 ### ~~OpenNTPD~~
 

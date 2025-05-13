@@ -61,3 +61,4 @@ service ntpd start
 - [PPS driver](https://docs.ntpsec.org/latest/driver_pps.html)
 - [SHM driver](https://docs.ntpsec.org/latest/driver_shm.html)
 - [PPSAPI Interface for Precision Time Signals](https://docs.ntpsec.org/latest/kernpps.html)
+- [NTP Pool Project](https://www.ntppool.org/en/use.html)

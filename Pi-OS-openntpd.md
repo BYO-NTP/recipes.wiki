@@ -17,3 +17,4 @@ Linux users get to skip adding any sensors to OpenNTPD as it seems to require th
 ## References
 
 - [OpenNTPD man pages](https://www.openntpd.org/manual.html)
+- [NTP Pool Project](https://www.ntppool.org/en/use.html)

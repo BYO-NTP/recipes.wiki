@@ -37,7 +37,7 @@ sysrc ntpd_enable=YES
 sysrc ntpd_config="/etc/ntp.conf"
 sysrc ntpd_flags="-g -N"
 # sysrc ntpd_user="root"
-ntpdate pool.ntp.org
+ntpdate 2.pool.ntp.org
 service ntpd restart
 ```
 
@@ -118,3 +118,4 @@ leapfile "/var/db/ntpd.leap-seconds.list"
 - [Configuring NMEA Refclocks](https://support.ntp.org/Support/ConfiguringNMEARefclocks#A_181BLOX_NEO_45M8T)
 - [PPS Clock Discipline](https://www.ntp.org/documentation/drivers/driver22/)
   - [Pulse-Per-Second (PPS) Signal Interfacing](https://www.ntp.org/documentation/4.2.8-series/pps/)
+- [NTP Pool Project](https://www.ntppool.org/en/use.html)
