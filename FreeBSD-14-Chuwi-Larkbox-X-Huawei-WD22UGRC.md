@@ -21,6 +21,8 @@ There's a flood of the USB to TTL serial adapters available for ~ $15. Most will
 
 This photo shows the pinouts on the board. Note that you MUST cross the TxD and RxD pins. If the module isn't spewing data, check that the pins are reversed.
 
+Pins: 1 ANT 3V3, 2 3V3/VCC, 3 TXD, 4 NC, 5 RXD, 6 TP1/1PPS, 7 NC TP2, 8 GND
+
 ![Huawei-WD22UGRC-LEA-M8T](https://github.com/user-attachments/assets/9cae797f-eacc-4fa6-b9fd-3f85cd46dc16)
 
 And this photo shows it all wired up:
@@ -44,7 +46,7 @@ This tells us that FreeBSD recognizes the USB adapter and [ucom](https://man.fre
 Configure the options on the newly attached serial device and get some data from it (Control-C to disconnect):
 
 ```sh
-➜ stty -f /dev/cuaU0 raw 115200 cs8 clocal -cstopb
+# stty -f /dev/cuaU0 raw 115200 cs8 clocal -cstopb
 ➜ cat /dev/cuaU0
 $GNRMC,203047.00,A,4746.15203,N,12219.54384,W,0.000,,120525,,,A,V*06
 
@@ -110,13 +112,14 @@ refclock PPS /dev/pps0 refid PPS lock NMEA trust
 ### NTPsec, [NMEA driver](https://docs.ntpsec.org/latest/driver_nmea.html)
 
 ```
-refclock nmea mode 8 stratum 10 baud 115200 time2 0.054
+refclock nmea mode 8 baud 115200 time2 0.054
 ```
 
 ### ntp
 
 ```
-
+server 127.127.20.0 mode 88 prefer
+fudge 127.127.20.0 refid NMEA flag1 1 flag3 1 time1 0.1 time2 0.0
 ```
 
 ### ~~OpenNTPD~~

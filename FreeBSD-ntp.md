@@ -36,6 +36,7 @@ make install clean
 sysrc ntpd_enable=YES
 sysrc ntpd_config="/etc/ntp.conf"
 sysrc ntpd_flags="-g -N"
+# sysrc ntpd_user="root"
 ntpdate pool.ntp.org
 service ntpd restart
 ```
@@ -111,4 +112,9 @@ leapfile "/var/db/ntpd.leap-seconds.list"
 
 ## References
 
-- [ntp gpsd-ng driver](https://www.ntp.org/documentation/drivers/driver46/)
+- ntp
+  - [gpsd-ng driver](https://www.ntp.org/documentation/drivers/driver46/)
+  - [nmea driver](https://www.ntp.org/documentation/drivers/driver20/)
+- [Configuring NMEA Refclocks](https://support.ntp.org/Support/ConfiguringNMEARefclocks#A_181BLOX_NEO_45M8T)
+- [PPS Clock Discipline](https://www.ntp.org/documentation/drivers/driver22/)
+  - [Pulse-Per-Second (PPS) Signal Interfacing](https://www.ntp.org/documentation/4.2.8-series/pps/)

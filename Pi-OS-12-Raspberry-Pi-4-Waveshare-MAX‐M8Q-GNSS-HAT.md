@@ -77,10 +77,10 @@ refclock SHM 0 refid NMEA offset 0.057
 refclock SHM 1 refid PPS  lock SHM
 ```
 
-### NTPsec
+### NTPsec, [NMEA](https://docs.ntpsec.org/latest/driver_nmea.html) driver
 
 ```
-
+refclock nmea prefer mode 8 flag1 1 time2 0.125 baud 115200 path /dev/ttyAMA0 ppspath /dev/pps0
 ```
 
 ### ntp

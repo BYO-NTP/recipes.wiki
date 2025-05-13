@@ -106,10 +106,10 @@ refclock SHM 0 refid NMEA offset 0.0
 refclock SHM 1 refid PPS  lock NMEA
 ```
 
-### NTPsec
+### NTPsec, [NMEA](https://docs.ntpsec.org/latest/driver_nmea.html) driver
 
 ```
-refclock nmea prefer mode 8 flag1 1 time2 0.108 baud 115200
+refclock nmea prefer mode 8 flag1 1 time2 0.108 baud 115200 path /dev/cuau0 ppspath /dev/pps0
 ```
 
 ### ntp, [NMEA](https://www.ntp.org/documentation/drivers/driver20/) & [PPS](https://www.ntp.org/documentation/drivers/driver22/) drivers
@@ -122,10 +122,10 @@ server 127.127.22.0
 fudge 127.127.22.0 refid PPS time1 0.0
 ```
 
-### OpenNTPD
+### ~~OpenNTPD~~
 
 ```
-# TODO
+OpenNTPD only supports sensors, which seem to only work on OpenBSD.
 ```
 
 ## References

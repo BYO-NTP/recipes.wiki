@@ -32,7 +32,7 @@ refclock SHM 0 refid NMEA offset 0.130
 ### NTPsec, [NMEA driver](https://docs.ntpsec.org/latest/driver_nmea.html)
 
 ```
-refclock nmea mode 8 stratum 10 baud 115200 time2 0.054
+refclock nmea mode 8 stratum 10 baud 115200 time2 0.054 path /dev/cuaU0 noselect
 ```
 
 ### ntp
@@ -41,8 +41,8 @@ refclock nmea mode 8 stratum 10 baud 115200 time2 0.054
 # TODO
 ```
 
-### OpenNTPD
+### ~~OpenNTPD~~
 
 ```
-# TODO
+OpenNTPD only supports sensors, which seem to only work on OpenBSD.
 ```
