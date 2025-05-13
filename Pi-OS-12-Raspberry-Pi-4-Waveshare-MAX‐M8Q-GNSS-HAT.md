@@ -27,6 +27,11 @@ apt install -y pps-tools
 reboot
 ```
 
+References:
+
+- adafruit [pi-setup instructions](https://learn.adafruit.com/adafruit-ultimate-gps-hat-for-raspberry-pi/pi-setup)
+
+
 After rebooting, verify PPS is working:
 
 ```sh

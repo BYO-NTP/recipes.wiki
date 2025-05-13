@@ -37,8 +37,11 @@ telegraf ALL=(ALL) NOPASSWD: /usr/local/sbin/smartctl
 EOF
 
 sudo -u telegraf telegraf --config /usr/local/etc/telegraf.conf --once --debug --test
+```
 
+Make any adjustments as needed to the telegraf.conf file, until it runs without errors. Then enable and start it.
+
+```sh
 sysrc telegraf_enable=YES
 service telegraf start
 ```
-

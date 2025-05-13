@@ -4,6 +4,8 @@
 
 ## 3. Set up /dev/gps0
 
+Create devfs links so that our NTP daemons and gpsd do not need any special configuration:
+
 ```sh
 grep -q gps0 /etc/devfs.conf || echo 'link    cuaU0 gps0' >> /etc/devfs.conf
 service devfs restart
