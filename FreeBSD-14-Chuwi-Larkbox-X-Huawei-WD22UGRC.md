@@ -128,4 +128,5 @@ OpenNTPD only supports sensors, which seem to only work on OpenBSD.
 
 ## References
 
+- FreeBSD man page [uftdi](https://man.freebsd.org/cgi/man.cgi?query=uftdi)
 - Austins Nerdy Things - [Revisiting Microsecond Accurate NTP](https://austinsnerdythings.com/2025/02/14/revisiting-microsecond-accurate-ntp-for-raspberry-pi-with-gps-pps-in-2025/)

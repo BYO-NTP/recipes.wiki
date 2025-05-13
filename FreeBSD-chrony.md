@@ -19,3 +19,7 @@ chronyc tracking
 chronyc sources
 chronyc sourcestats
 ```
+
+## References
+
+- [Chronos Redux: On FreeBSD](https://srfilipek.medium.com/chronos-redux-on-freebsd-df79bc109c3f)
