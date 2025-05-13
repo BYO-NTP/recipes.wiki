@@ -2,7 +2,9 @@
 
 ## 2. Assemble the WD22UGRC with a USB to TTL Serial adapter.
 
-Bill of Materials:
+Since the Larkbox X has no serial ports, our next best alternative is to add one via USB.
+
+#### Bill of Materials
 
 | Item   | Vendor(s) | Cost  |
 | ------ | ------ | ------: |
@@ -15,7 +17,7 @@ Bill of Materials:
 
 The Huawei GPS module has a LEA-M8T chip which supports GPS, Galileo, Beidou, and GLONASS. In the PNW, I regularly get simultaneous 3D fixes from both GPS and Galileo satnav systems.
 
-There's a flood of the USB to TTL serial adapters available for ~ $15. Most will work with FreeBSD if they have a FTDI or Silicon Labs USB chip. Sadly, none yet have a USB 3.0 chip, which would decrease the USB latency.
+There's a flood of the USB to TTL serial adapters available for ~ $15. Most will work with FreeBSD if they have a FTDI or Silicon Labs USB chip. Sadly, they are all USB 2.0. I've been unable to locate one with a USB 3.0 chip, which would decrease the USB latency.
 
 This photo shows the pinouts on the board. Note that you MUST cross the TxD and RxD pins. If the module isn't spewing data, check that the pins are reversed.
 
@@ -101,8 +103,8 @@ Install your preferred NTP daemon. Then add the refclock line(s) below to the co
 ### Chrony
 
 ```
-refclock SHM 0 refid NMEA offset 0.113 delay 0.0
-refclock SHM 1 refid PPS  offset 0.00 lock NMEA
+refclock SHM 0 refid NMEA offset 0.113 delay 0.0 noselect
+refclock PPS /dev/pps0 refid PPS lock NMEA trust
 ```
 
 ### NTPsec, [NMEA driver](https://docs.ntpsec.org/latest/driver_nmea.html)
