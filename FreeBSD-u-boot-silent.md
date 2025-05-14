@@ -14,7 +14,8 @@ git clone --depth=1 https://github.com/freebsd/freebsd-ports.git /usr/ports/
 Save a bunch of time and install the build tools from packages. Then patch the u-boot port and build the silent u-boot.
 
 ```sh
-pkg install -y gsed swig dtc bison u-boot-tools gcc gmake aarch64-none-elf-gcc e2fsprogs-libuuid portconfig py311-setuptools
+pkg install -y gsed swig dtc bison u-boot-tools gcc gmake aarch64-none-elf-gcc e2fsprogs-libuuid
+pkg install -y portconfig py311-setuptools
 cd /usr/ports/sysutils/u-boot-rpi4
 
 cat > files/patch-board-rpi.env <<EOF
