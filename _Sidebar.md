@@ -5,7 +5,7 @@
   - [Pi OS](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Raspberry-Pi-5): VK-162, MAX-M8Q, LEA-M8T
   - [FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Raspberry-Pi-5): VK-162, LEA-M8T
 - Larkbox X
-  - [FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Chuwi-Larkbox-X): VK-162, LEA-M8T
+  - [FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Chuwi-Larkbox-X): VK-162, [LEA-M8T](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Chuwi-Larkbox-X-Huawei-WD22UGRC)
   - Windows: VK-162, LEA-M8T
 
 
