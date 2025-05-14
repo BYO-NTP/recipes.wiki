@@ -15,7 +15,7 @@ Save a bunch of time and install the build tools from packages. Then patch the u
 
 ```sh
 pkg install -y gsed swig dtc bison u-boot-tools gcc gmake aarch64-none-elf-gcc e2fsprogs-libuuid
-pkg install -y portconfig py311-setuptools
+pkg install -y portconfig py311-setuptools py311-setuptools-pkg py311-wheel044
 cd /usr/ports/sysutils/u-boot-rpi4
 
 cat > files/patch-board-rpi.env <<EOF
