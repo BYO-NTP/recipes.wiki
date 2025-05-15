@@ -6,6 +6,7 @@ chrony depends on gpsd to get time data from the GNSS receiver.
 
 ```sh
 pkg install -y chrony
+pw groupmod dialer -m chronyd
 
 sysrc chronyd_flags="-m -P 50"
 sysrc chronyd_enable=YES

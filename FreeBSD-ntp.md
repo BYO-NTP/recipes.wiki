@@ -36,12 +36,34 @@ make install clean
 sysrc ntpd_enable=YES
 sysrc ntpd_config="/etc/ntp.conf"
 sysrc ntpd_flags="-g -N"
-# sysrc ntpd_user="root"
+sysrc ntpd_user="root"
+mkdir /var/log/ntp; chown ntpd:ntpd /var/log/ntp
 ntpdate 2.pool.ntp.org
 service ntpd restart
 ```
 
+Do we really want to run ntpd as root? It depends.
+
+- Is serving NTP the main priority of this host?
+- Is this machine accessible to the public internet?
+- Do we want ntpd to run with higher priority than other processes?
+- Do we want ntpd able to lock memory?
+- Do we want ntpd able to access shared memory (with gpsd)?
+
+
+## DEBUG
+
+- [ntpq](https://github.com/BYO-NTP/recipes/wiki/ntpq)
+
+
 ## OPTIMIZE
+
+Bump ntpd to the front of the scheduler queue.
+
+```sh
+rtprio 1 -$(pgrep ntpd)
+renice -19 $(pgrep ntpd)
+```
 
 Wait a few minutes and run `ntpq -p` to see the NTP peers that the system has selected.
 
@@ -78,15 +100,6 @@ restrict ::1
 leapfile "/var/db/ntpd.leap-seconds.list"
 ```
 
-From the IPs that resolved, ntpd selected a couple "good" references (prefixed with +) and chose to follow the "best" (prefixed with *).  This is how the NTP project _wants_ vendors to ship their software. A better choice may be using geographically close NTP servers. We can do that by replacing `freebsd` with our [two letter ISO country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2):
-
-```sh
-sed -i '' -e '/^pool/ s/freebsd/us/' /etc/ntp.conf
-service ntpd restart
-```
-
-After a few minutes, check again with `ntpq -p` and compare the results in the `delay` column. In general, nearer NTP servers will have less network variability.
-
 ### Use canonical NTP servers
 
 Another option is using only nearby high quality atomic clocks. Looking at the `delay` column will provide information on the proximity of the servers. Smaller delays are better.
@@ -115,7 +128,9 @@ leapfile "/var/db/ntpd.leap-seconds.list"
 - ntp
   - [gpsd-ng driver](https://www.ntp.org/documentation/drivers/driver46/)
   - [nmea driver](https://www.ntp.org/documentation/drivers/driver20/)
-- [Configuring NMEA Refclocks](https://support.ntp.org/Support/ConfiguringNMEARefclocks#A_181BLOX_NEO_45M8T)
+- [Configuring NMEA Refclocks NEO-M8T](https://support.ntp.org/Support/ConfiguringNMEARefclocks#A_181BLOX_NEO_45M8T)
+- [Debugging Reference Clock Drivers](https://www.ntp.org/documentation/4.2.8-series/rdebug/)
+- [Clock Discipline Operations](https://www.ntp.org/documentation/4.2.8-series/discipline/)
 - [PPS Clock Discipline](https://www.ntp.org/documentation/drivers/driver22/)
   - [Pulse-Per-Second (PPS) Signal Interfacing](https://www.ntp.org/documentation/4.2.8-series/pps/)
 - [NTP Pool Project](https://www.ntppool.org/en/use.html)

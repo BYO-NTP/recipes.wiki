@@ -13,7 +13,7 @@ sudo apt-get update && sudo apt-get install telegraf
 To track several temperatures (cpu, gpu, disk, & cpu frequency):
 
 ```
-fetch -o /root/temperature.sh https://raw.githubusercontent.com/BYO-NTP/recipes/refs/heads/master/tools/temperature.sh
+curl -o /root/temperature.sh https://raw.githubusercontent.com/BYO-NTP/recipes/refs/heads/master/tools/temperature.sh
 chmod +x /root /root/temperature.sh
 ```
 

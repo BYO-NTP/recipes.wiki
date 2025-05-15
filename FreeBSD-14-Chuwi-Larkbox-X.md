@@ -14,11 +14,50 @@
   - manual partition mode
   - create freebsd-zfs partition
   - install FreeBSD
+  - create a user, so you can log in remotely (root cannot, yet)
 
-## UPDATE FreeBSD
+## CONFIGURE
+
+### remote login
+
+Set up root user w/ssh key access and disable password logins.
+
+```sh
+ssh-copy-id -i ~/.ssh/id_ed25519 matt@chuwi  # change matt to your username
+ssh matt@chuwi
+su -
+passwd root  # set the root password
+cp -r ~matt/.ssh /root/ && chown -R root:wheel /root/.ssh
+sysrc sshd_flags="-o PermitRootLogin=without-password -o KbdInteractiveAuthentication=no"
+service sshd restart
+exit; exit  # disconnect
+ssh root@pi4
+```
+
+### update
 
 ```sh
 freebsd-update fetch install
+reboot
+```
+
+### localize
+
+```sh
+echo "
+Welcome to $(hostname)!
+" > /etc/motd.template
+service motd onestart
+
+ntpdate pool.ntp.org
+test -e /etc/localtime || tzsetup
+```
+
+Disable ttys we don't need:
+
+```sh
+sed -i '' -e '/^ttyv[2-7]/ s/onifexists/off/' /etc/ttys
+kill -HUP 1
 ```
 
 ### switch pkg repo to latest
@@ -27,13 +66,29 @@ This is a preference. The default quarterly updates with only security patches i
 
 ```sh
 mkdir -p /usr/local/etc/pkg/repos
+
 cat > /usr/local/etc/pkg/repos/FreeBSD.conf <<EOF
 FreeBSD: {
   url: "pkg+http://pkg.FreeBSD.org/\${ABI}/latest"
 }
 EOF
+
 pkg upgrade -y
 ```
+
+### Install and pimp out zsh (just a little)
+
+[FreeBSD zsh](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-zsh-starship)
+
+### Add ports
+
+If you need to build any software from ports, install the ports tree:
+
+```sh
+pkg install -y git-lite
+git clone https://github.com/freebsd/freebsd-ports.git /usr/ports/
+```
+
 
 ## References
 

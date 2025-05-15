@@ -2,28 +2,19 @@
 ## INSTALL
 
 ```sh
-apt install -y pps-tools ntpsec i2c-tools
-mkdir /var/log/ntpsec && chown ntpsec:ntpsec /var/log/ntpsec
+apt install -y ntpsec
+mkdir /var/log/ntpsec
+chown ntpsec:ntpsec /var/log/ntpsec
 ```
-
-Optionally, installing the viz package enables logging and starts an Apache web server to show the graphics it generates.
-
-```
-apt install ntpsec-ntpviz
-```
-
 
 ## CONFIGURE
 
-nice the ntpd process to -20 (nice -n -20)
+Make the config better suited to a NTP reference server.
 
 ```sh
-vim /usr/libexec/ntpsec/ntp-systemd-wrapper
-```
-
-```sh
-sed -i -e '/^IGNORE_DHCP/ s/""/"yes"/' /etc/default/ntpsec
-sed -i -e '/[0,1,3].deb/ s/^pool/#pool/' /etc/ntpsec/ntp.conf
+sed -i -e '/^IGNORE_DHCP/ s/""/"yes"/' \
+       /etc/default/ntpsec
+       # -e '/^NTPD_OPTS/ s/=.*/="-g 5000 -N -19"/' \
 
 cat > /etc/ntpsec/ntp.conf <<EO_NTPSEC
 driftfile /var/lib/ntpsec/ntp.drift
@@ -31,15 +22,16 @@ leapfile /usr/share/zoneinfo/leap-seconds.list
 
 statsdir /var/log/ntpsec/
 statistics loopstats peerstats clockstats
-filegen loopstats file loopstats type day enable
-filegen peerstats file peerstats type day enable
-filegen clockstats file clockstats type day enable
+filegen loopstats file loopstats type pid enable
+filegen peerstats file peerstats type pid enable
+filegen clockstats file clockstats type pid enable
 
 tos maxclock 6
 tos minclock 4 minsane 3
 
 server 1.pool.ntp.org iburst
 server 2.pool.ntp.org iburst
+server 3.pool.ntp.org
 
 # REFCLOCK here
 
@@ -49,6 +41,25 @@ restrict ::1
 EO_NTPSEC
 
 systemctl enable ntpsec
+```
+
+## TUNE & TEST
+
+```sh
+curl -O https://raw.githubusercontent.com/BYO-NTP/recipes/refs/heads/master/tools/ntp-offset.sh
+chmod 755 ntp-offset.sh
+```
+
+### build from source
+
+```sh
+# WIP
+git clone 
+PYTHONPATH=/usr/lib/python3/dist-packages
+PYTHONARCHDIR=/usr/lib/python3/dist-packages
+
+--pythondir=/usr/lib/python3.11/dist-packages \
+--pythonarchdir=/usr/lib/python3.11/dist-packages
 ```
 
 ## References

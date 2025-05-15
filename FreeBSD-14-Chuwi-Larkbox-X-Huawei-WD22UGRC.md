@@ -1,8 +1,8 @@
 ## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Chuwi-Larkbox-X)
 
-## 2. Assemble the WD22UGRC with a USB to TTL Serial adapter.
+## 2. Assemble the WD22UGRC
 
-Since the Larkbox X has no serial ports, our next best alternative is to add one via USB.
+Since the Larkbox X has no serial ports, add one with a USB to TTL serial adapter.
 
 #### Bill of Materials
 
@@ -29,13 +29,16 @@ And this photo shows it all wired up:
 
 ![Huawei-WD22UGRC-assembled](https://github.com/user-attachments/assets/4434044c-01d6-4b52-a73e-2990b4b1fba1)
 
+## 3. Program the LEA-M8T unit
 
-## 3. Configure the USB adapter
+Plug the USB adapter into a Windows computer that has u-blox u-center installed. Configure your device per recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
+
+## 4. Configure the USB adapter
 
 Plug the USB adapter into the FreeBSD server and a few lines of text should be emitted to the console, dmesg, and /var/log/messages:
 
 ```sh
-➜ dmesg | tail -n3
+➜ dmesg | grep -i ftdi
 ugen1.7: <FTDI FT232R USB UART> at usbus1
 uftdi0 on uhub2
 uftdi0: <FTDI FT232R USB UART, class 0/0, rev 2.00/6.00, addr 6> on usbus1
@@ -69,7 +72,7 @@ sysctl hw.usb.ucom.pps_mode=1
 grep -q pps_mode /boot/loader.conf || echo 'hw.usb.ucom.pps_mode="1"' >> /boot/loader.conf
 ```
 
-## 4. Set up /dev/gps0 and /dev/pps0
+## 5. Set up /dev/gps0 and /dev/pps0
 
 Create devfs links so that our NTP daemons and gpsd do not need any special configuration:
 
@@ -83,23 +86,21 @@ EOL
 service devfs restart
 ```
 
-Add the NTP users to the `dialer` group, so they have permission to access the serial device:
+Add the `ntpd` user to the `dialer` group, to grant permission to access the serial device:
 
 ```sh
 pw groupmod dialer -m ntpd
-pw groupmod dialer -m chronyd
 ```
 
-## 5. Install and Configure a ntp daemon
+## 6. Install and Configure a ntp daemon
 
-Install your preferred NTP daemon. Then add the refclock line(s) below to the corresponding config file.
+Install your preferred [NTP daemon](https://github.com/BYO-NTP/recipes/wiki/ntpd). Then add the refclock line(s) below to the corresponding config file.
 
 | Daemon | install | config file |
 | ------ | ------- | ----------- |
 | chrony | [chrony](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-chrony) | /usr/local/etc/chrony.conf |
 | NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-ntpsec) | /usr/local/etc/ntp.conf |
 | ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-ntp) | /etc/ntp.conf |
-| OpenNTPD | [OpenNTPD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-openntpd) | /usr/local/etc/ntp.conf |
 
 
 ### chrony
@@ -119,7 +120,10 @@ refclock nmea mode 8 baud 115200 time2 0.054
 
 ```
 server 127.127.20.0 mode 88 prefer
-fudge 127.127.20.0 refid NMEA flag1 1 flag3 1 time1 0.1 time2 0.0
+fudge  127.127.20.0 refid NMEA time2 0.0
+
+server 127.127.22.0
+fudge  127.127.22.0 refid PPS time1 0.0 flag3 0
 ```
 
 Alternatively, using the GPSD-NG driver:
@@ -129,12 +133,14 @@ server 127.127.46.0 mode 1 prefer
 fudge 127.127.46.0 refid PPS time1 0.0 time2 0.120 stratum 6
 ```
 
+## 7. Monitor it
 
-### ~~OpenNTPD~~
+I use [telegraf](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-telegraf) + influxdb + grafana.
 
-OpenNTPD only supports sensors, which seem to only work on OpenBSD.
 
 ## References
 
 - FreeBSD man page [uftdi](https://man.freebsd.org/cgi/man.cgi?query=uftdi)
+- ntpq, [ntp](https://www.ntp.org/documentation/4.2.8-series/ntpq/), [ntpsec](https://docs.ntpsec.org/latest/ntpq.html)
+- ntp, [Configuring NMEA Refclocks NEO-M8T](https://support.ntp.org/Support/ConfiguringNMEARefclocks#A_181BLOX_NEO_45M8T)
 - Austins Nerdy Things - [Revisiting Microsecond Accurate NTP](https://austinsnerdythings.com/2025/02/14/revisiting-microsecond-accurate-ntp-for-raspberry-pi-with-gps-pps-in-2025/)

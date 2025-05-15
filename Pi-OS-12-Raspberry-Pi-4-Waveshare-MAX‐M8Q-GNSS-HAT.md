@@ -4,6 +4,7 @@
 
 ```
 cat >> /boot/firmware/config.txt <<EOWV
+
 # For Waveshare MAX-M8Q GNSS hat
 dtoverlay=miniuart-bt
 dtoverlay=pps-gpio,gpiopin=18,capture_clear
@@ -13,28 +14,22 @@ init_uart_baud=115200
 EOWV
 ```
 
-Liberate the serial port from the console
-
-```sh
-raspi-config
-```
-
-In the **Interfacing Options** menu, choose serial. Set the options: Login Shell (no) Hardware (yes)
+Liberate the serial port:
 
 ```sh
 systemctl disable --now serial-getty@ttyAMA0.service
-apt install -y pps-tools
-reboot
+raspi-config
 ```
 
-References:
+In the **Interfacing Options** menu, choose **Serial Port**. Answer the questions: Login Shell (no) Hardware (yes). Ok, Finish, Reboot.
 
-- adafruit [pi-setup instructions](https://learn.adafruit.com/adafruit-ultimate-gps-hat-for-raspberry-pi/pi-setup)
-
+Reference: adafruit [pi-setup instructions](https://learn.adafruit.com/adafruit-ultimate-gps-hat-for-raspberry-pi/pi-setup)
 
 After rebooting, verify PPS is working:
 
 ```sh
+apt install -y pps-tools
+
 # lsmod | grep pps
 pps_gpio               12288  0
 
@@ -53,7 +48,8 @@ Decrease the serial latency:
 
 ```sh
 apt install -y setserial
-cat >> /etc/udev/rules.d/gps.rules <<EOR
+/bin/setserial /dev/ttyAMA0 low_latency
+cat > /etc/udev/rules.d/gps.rules <<EOR
 KERNEL=="ttyAMA0", RUN+="/bin/setserial /dev/ttyAMA0 low_latency"
 EOR
 ```
@@ -67,8 +63,6 @@ Install your preferred NTP daemon. Then add the refclock line(s) below to the co
 | chrony | [chrony](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-chrony) | /etc/chrony/chrony.conf |
 | NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-ntpsec) | /etc/ntpsec/ntp.conf |
 | ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-ntp)       | /etc/ntp.conf |
-| OpenNTPD | [OpenNTPD](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-openntpd) | /etc/openntpd/ntp.conf |
-
 
 ### chrony
 
@@ -80,19 +74,18 @@ refclock SHM 1 refid PPS  lock SHM
 ### NTPsec, [NMEA](https://docs.ntpsec.org/latest/driver_nmea.html) driver
 
 ```
-refclock nmea prefer mode 8 flag1 1 time2 0.125 baud 115200 path /dev/ttyAMA0 ppspath /dev/pps0
+refclock nmea refid NMEA prefer mode 8 time2 0.125 baud 115200 path /dev/ttyAMA0
+refclock pps  refid PPS  time1 0.0 ppspath /dev/pps0
 ```
 
 ### ntp
 
 ```
+server 127.127.20.0 mode 88 prefer
+fudge 127.127.20.0 refid NMEA time2 0.115
 
-```
-
-### openntpd
-
-```sh
-sensor nmea0 correction 1000 refid NMEA
+server 127.127.22.0
+fudge 127.127.22.0 refid PPS time1 0.0
 ```
 
 ## References

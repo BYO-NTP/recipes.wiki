@@ -1,11 +1,11 @@
 ## Install
 
 ```sh
-pkg install -y telegraf smartmontools lsof
 fetch -o /root/temperature.sh https://raw.githubusercontent.com/BYO-NTP/recipes/refs/heads/master/tools/temperature.sh
 chmod 755 /root/temperature.sh
 chmod +x /root
 chmod +x /root/temperature.sh
+pkg install -y telegraf smartmontools lsof
 ```
 
 Run the temperature.sh script and see many of cpu, cpu frequency, disk, and gpu work:

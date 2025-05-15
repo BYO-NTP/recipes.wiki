@@ -1,4 +1,4 @@
-## Install gpsd
+## INSTALL
 
 ```sh
 apt install -y gpsd
@@ -8,9 +8,14 @@ sed -i \
 	-e '/^GPSD_OPTIONS/ s/=""/="--passive --badtime --nowait --speed 115200"/' \
 	/etc/default/gpsd
 service gpsd start
+```
 
-# test that GPS is working with:
-cgps
+## TEST
+
+test that GPS is working with:
+
+```sh
+cgps   # q to quit
 ```
 
 ## References
@@ -19,3 +24,4 @@ cgps
 - [gpsd install](https://gpsd.io/installation.html)
 - [gpsd Time Service HowTo](https://gpsd.io/gpsd-time-service-howto.html)
 - [GPS hardware](https://gpsd.gitlab.io/gpsd/hardware.html)
+- [ublox m8 chip tuning](https://github.com/tiagofreire-pt/rpi_uputronics_stratum1_chrony/blob/main/steps/advanced_ublox_m8_tuning.md)

@@ -28,8 +28,7 @@ echo $(hostname) > /etc/hostname
 ## UPDATE
 
 ```sh
-apt update
-apt upgrade
+apt update && apt -y upgrade
 apt autoremove
 ```
 
@@ -43,12 +42,13 @@ for i in avahi-daemon alsa-state bluetooth triggerhappy hciuart; do
 done
 
 apt purge bluez bluez-firmware modemmanager wpasupplicant
-apt autoremove
+apt autoremove -y
 
-cat >> /boot/firmware/config.txt <<EOF
-dtoverlay=disable-bt
-dtoverlay=disable-wifi
-EOF
+grep '^dtoverlay=disable-bt' /boot/firmware/config.txt \
+  || echo 'dtoverlay=disable-bt' >> /boot/firmware/config.txt
+
+grep '^dtoverlay=disable-wifi' /boot/firmware/config.txt \
+  || echo 'dtoverlay=disable-wifi' >> /boot/firmware/config.txt
 ```
 
 ## References
