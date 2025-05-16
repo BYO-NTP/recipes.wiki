@@ -39,6 +39,15 @@ chronyc sources
 chronyc sourcestats
 ```
 
+# after an while
+
+```sh
+fetch https://raw.githubusercontent.com/BYO-NTP/recipes/refs/heads/master/tools/ntp-offset.sh
+chmod 755 ntp-offset.sh
+./ntp-offset.sh NMEA
+```
+
+
 Tip: add `-v` to show a legend
 
 ## References

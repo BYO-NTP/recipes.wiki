@@ -48,14 +48,13 @@ add path 'gpiopps0' mode 0660 group ntpd
 EONTP
 sysrc devfs_system_ruleset+="devfsrules_ntp"
 service devfs restart
-
 ```
 
 NTP daemons (and gpsd) expect to find PPS output at `/dev/pps0` but the gpiopps module mounts it at `/dev/giopps0`. Add a devfs entry to alias it to `/dev/pps0`, and also for `/dev/gps0`.
 
 ```sh
 grep pps0 /etc/devfs.conf || echo 'link    gpiopps0 pps0' >> /etc/devfs.conf
-grep gps0 /etc/devfs.conf || echo 'link    cuau0 gps0' >> /dev/devfs.conf
+grep gps0 /etc/devfs.conf || echo 'link    cuau0 gps0' >> /etc/devfs.conf
 service devfs restart
 ```
 
@@ -69,7 +68,9 @@ dtparam=audio=off
 dtoverlay=disable-bt
 dtoverlay=disable-wifi
 
-dtoverlay=pps-gpio,gpiopin=18,capture_clear
+# Waveshare MAX-M8Q GNSS hat
+dtoverlay=pps-gpio,gpiopin=18
+enable_uart=1
 init_uart_baud=115200
 ```
 
@@ -94,25 +95,29 @@ Install your preferred NTP daemon. Then add the refclock line(s) below to the co
 | NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-ntpsec) | /usr/local/etc/ntp.conf |
 | ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-ntp) | /etc/ntp.conf |
 
-### chrony, [SHM](https://chrony-project.org/doc/4.6.1/chrony.conf.html) (gpsd) driver
+### chrony
 
 ```
-refclock SHM 0 refid NMEA offset 0.0
-refclock SHM 1 refid PPS  lock NMEA
+# SHM & PPS, https://chrony-project.org/doc/4.6.1/chrony.conf.html
+refclock SHM 0         refid NMEA precision 0.02 offset 0.052 noselect
+refclock PPS /dev/pps0 refid PPS  precision 4e-6 lock NMEA poll 2 trust
 ```
 
-### NTPsec, [NMEA](https://docs.ntpsec.org/latest/driver_nmea.html) driver
+### NTPsec
 
 ```
+# NMEA, https://docs.ntpsec.org/latest/driver_nmea.html
 refclock nmea prefer mode 8 flag1 1 time2 0.108 baud 115200 path /dev/cuau0 ppspath /dev/pps0
 ```
 
-### ntp, [NMEA](https://www.ntp.org/documentation/drivers/driver20/) & [PPS](https://www.ntp.org/documentation/drivers/driver22/) drivers
+### ntp
 
 ```
+# NMEA, https://www.ntp.org/documentation/drivers/driver20/
 server 127.127.20.0 mode 88 prefer minpoll 4 maxpoll 4
 fudge 127.127.20.0 refid NMEA time2 0.115
 
+# PPS, https://www.ntp.org/documentation/drivers/driver22/
 server 127.127.22.0 minpoll 4 maxpoll 4
 fudge 127.127.22.0 refid PPS time1 0.0
 ```

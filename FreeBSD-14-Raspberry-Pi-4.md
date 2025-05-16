@@ -43,6 +43,13 @@ ntpdate pool.ntp.org
 test -e /etc/localtime || tzsetup
 ```
 
+Disable ttys we don't need:
+
+```sh
+sed -i '' -e '/^ttyv[2-7]/ s/onifexists/off/' /etc/ttys
+kill -HUP 1
+```
+
 ## UPDATE FreeBSD
 
 ```sh

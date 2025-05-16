@@ -5,9 +5,9 @@
 ```
 cat >> /boot/firmware/config.txt <<EOWV
 
-# For Waveshare MAX-M8Q GNSS hat
+# Waveshare MAX-M8Q GNSS hat
 dtoverlay=miniuart-bt
-dtoverlay=pps-gpio,gpiopin=18,capture_clear
+dtoverlay=pps-gpio,gpiopin=18
 enable_uart=1
 init_uart_baud=115200
 
@@ -67,13 +67,15 @@ Install your preferred NTP daemon. Then add the refclock line(s) below to the co
 ### chrony
 
 ```
+# SHM & PPS, https://chrony-project.org/doc/4.6.1/chrony.conf.html
 refclock SHM 0 refid NMEA offset 0.057
-refclock SHM 1 refid PPS  lock SHM
+refclock SHM 1 refid PPS  lock NMEA poll 2 trust
 ```
 
-### NTPsec, [NMEA](https://docs.ntpsec.org/latest/driver_nmea.html) driver
+### NTPsec
 
 ```
+# NMEA, https://docs.ntpsec.org/latest/driver_nmea.html
 refclock nmea refid NMEA prefer mode 8 time2 0.125 baud 115200 path /dev/ttyAMA0
 refclock pps  refid PPS  time1 0.0 ppspath /dev/pps0
 ```
@@ -81,11 +83,13 @@ refclock pps  refid PPS  time1 0.0 ppspath /dev/pps0
 ### ntp
 
 ```
-server 127.127.20.0 mode 88 prefer
+# NMEA, https://www.ntp.org/documentation/drivers/driver20/
+server 127.127.20.0 mode 88 minpoll 4 maxpoll 4 prefer
 fudge 127.127.20.0 refid NMEA time2 0.115 minjitter 0.003
 
-server 127.127.22.0
-fudge 127.127.22.0 refid PPS time1 0.0
+# PPS, https://www.ntp.org/documentation/drivers/driver22/
+server 127.127.22.0 minpoll 4 maxpoll 4
+fudge 127.127.22.0 refid PPS
 ```
 
 ## References

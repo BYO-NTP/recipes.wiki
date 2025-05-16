@@ -44,7 +44,11 @@ If a time source reports jitter lower than this, NTP will treat it as if it were
 
 For locally connected reference clocks (GNSS), especially units with PPS, set the minpoll and maxpoll down to 4 (16 seconds) to improve the accuracy. Following is an example of the difference:
 
-<img src="https://byo-ntp.github.io/recipes/img/minpoll-maxpoll-example.png" width="600px">
+<img src="https://byo-ntp.github.io/recipes/img/LEA-M8T/ntp-minpoll-maxpoll.png" width="600px">
+
+Similarly for the poll setting on Chrony:
+
+<img src="https://byo-ntp.github.io/recipes/img/MAX-M8Q/chrony-poll.jpg" width="600px">
 
 
 ## References
