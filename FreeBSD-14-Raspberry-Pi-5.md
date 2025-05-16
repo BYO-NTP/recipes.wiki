@@ -20,17 +20,16 @@ If you're not doing this part on a macOS system, adjust /Volumes/EFI to match wh
 
 ```ini
 [all]
-dtparam=audio=off,i2c_arm=on,spi=on
+arm_64bit=1
+dtparam=audio=on,i2c_arm=on,spi=on
 dtoverlay=mmc
 dtoverlay=disable-bt
-dtoverlay=disable-wifi
 device_tree_address=0x4000
+kernel=u-boot.bin
 
 [pi4]
-arm_64bit=1
 hdmi_safe=1
 armstub=armstub8-gic.bin
-kernel=u-boot.bin
 
 [pi5]
 armstub=RPI_EFI.fd

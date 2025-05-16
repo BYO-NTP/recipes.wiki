@@ -1,22 +1,18 @@
 ## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Raspberry-Pi-4)
 
-WARN: The FreeBSD PI image reasonably defaults to booting on the console, which is useful without a KVM. If the shiny new MAX-M8Q GNSS hat is installed before preparing FreeBSD to ignore console input, then the hat will be spewing data on the console. That will first interrupt u-boot and prevent booting. Once u-boot is patched, the hat will interrupt the [FreeBSD boot loader](https://man.freebsd.org/cgi/man.cgi?query=loader.conf).
-
 ## 2. [Install a silent u-boot](https://github.com/msimerson/BYO-NTP/wiki/FreeBSD-u-boot-silent)
+
+The FreeBSD PI image reasonably defaults to booting on the console, which is useful without a KVM. If the shiny new MAX-M8Q GNSS hat is installed before preparing FreeBSD to ignore console input, then the hat will be spewing data on the console. That will first interrupt u-boot and prevent booting. Once u-boot is patched, the hat will interrupt the [FreeBSD boot loader](https://man.freebsd.org/cgi/man.cgi?query=loader.conf).
 
 ## 3. Reserve the UART for GNSS
 
 Tell the boot loader to ignore console input:
 
 ```sh
-echo 'autoboot_delay=-1' >> /boot/loader.conf
-
-sed -i '' \
-	-e '/^boot_multicons/ s/YES/NO/' \
-	-e '/^boot_serial/ s/YES/NO/' \
-	/boot/loader.conf
-
-grep -q ^console /boot/loader.conf || echo 'console="vidconsole"' >> /boot/loader.conf
+sysrc -f /boot/loader.conf autoboot_delay=-1
+sysrc -f /boot/loader.conf boot_multicons=NO
+sysrc -f /boot/loader.conf boot_serial=NO
+sysrc -f /boot/loader.conf console=vidconsole
 ```
 
 ttyu0 is our GPS hat, tell getty to ignore it:
@@ -97,7 +93,6 @@ Install your preferred NTP daemon. Then add the refclock line(s) below to the co
 | chrony | [chrony](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-chrony) | /usr/local/etc/chrony.conf |
 | NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-ntpsec) | /usr/local/etc/ntp.conf |
 | ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-ntp) | /etc/ntp.conf |
-| OpenNTPD | [OpenNTPD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-openntpd) | /usr/local/etc/ntp.conf |
 
 ### chrony, [SHM](https://chrony-project.org/doc/4.6.1/chrony.conf.html) (gpsd) driver
 
@@ -115,17 +110,11 @@ refclock nmea prefer mode 8 flag1 1 time2 0.108 baud 115200 path /dev/cuau0 ppsp
 ### ntp, [NMEA](https://www.ntp.org/documentation/drivers/driver20/) & [PPS](https://www.ntp.org/documentation/drivers/driver22/) drivers
 
 ```
-server 127.127.20.0 mode 88 prefer
+server 127.127.20.0 mode 88 prefer minpoll 4 maxpoll 4
 fudge 127.127.20.0 refid NMEA time2 0.115
 
-server 127.127.22.0
+server 127.127.22.0 minpoll 4 maxpoll 4
 fudge 127.127.22.0 refid PPS time1 0.0
-```
-
-### ~~OpenNTPD~~
-
-```
-OpenNTPD only supports sensors, which seem to only work on OpenBSD.
 ```
 
 ## References

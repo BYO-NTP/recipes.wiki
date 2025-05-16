@@ -24,8 +24,31 @@ Choosing a ntpd can be as simple as:
 
 - The suggested NTP configurations attempt to have consistently reported refid's. Often this means configuring PPS separately from NMEA, when they could be collapsed. Splitting them has the handy benefit of being able to see how each is performing.
 
+### [ntp clock commands & options](https://www.ntp.org/documentation/4.2.8-series/clockopt/)
+
+minjitter is the minimum allowed jitter (in seconds) for a reference clock.
+If a time source reports jitter lower than this, NTP will treat it as if it were equal to minjitter.
+
+| Use Case        | minjitter  |
+| ------------    | ---------- |
+| GNSS + PPS      | 0.0005 to 0.001 sec |
+| GNSS            |  0.001 to 0.01 sec |
+| USB GNSS        |   0.01 to 0.05 sec |
+| USB GNSS dongle |   0.05 to 0.1 sec  |
+| Testing         |           0.1+ sec |
+
+- tune based on empirical measurements, use [loop.awk](https://raw.githubusercontent.com/ntp-project/ntp/refs/heads/stable/scripts/stats/loop.awk) to calculate from loopstats log file.
+
+
+### minpoll & maxpoll
+
+For locally connected reference clocks (GNSS), especially units with PPS, set the minpoll and maxpoll down to 4 (16 seconds) to improve the accuracy. Following is an example of the difference:
+
+<img src="https://byo-ntp.github.io/recipes/img/minpoll-maxpoll-example.png" width="600px">
+
 
 ## References
 
 - wikipedia: [ntpd](https://en.wikipedia.org/wiki/Ntpd), [Ntpd Implementations](https://en.wikipedia.org/wiki/Ntpd#Implementations), [chrony](https://en.wikipedia.org/wiki/Chrony), [OpenNTPD](https://en.wikipedia.org/wiki/OpenNTPD)
+- ntp, [stats](https://github.com/ntp-project/ntp/tree/stable/scripts/stats), [Troubleshooting](https://www.ntp.org/ntpfaq/ntp-s-trouble/)
 - chrony-project.org: A very technical [Comparison of NTP implementations](https://chrony-project.org/comparison.html) of the 4 is available on the chrony web site.

@@ -82,7 +82,7 @@ refclock pps  refid PPS  time1 0.0 ppspath /dev/pps0
 
 ```
 server 127.127.20.0 mode 88 prefer
-fudge 127.127.20.0 refid NMEA time2 0.115
+fudge 127.127.20.0 refid NMEA time2 0.115 minjitter 0.003
 
 server 127.127.22.0
 fudge 127.127.22.0 refid PPS time1 0.0

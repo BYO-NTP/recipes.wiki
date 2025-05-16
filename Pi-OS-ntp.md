@@ -107,6 +107,7 @@ oPPS(0)          .PPS.            0 l   33   64  377    0.000   +0.742   0.318
 # after an hour...
 curl -O https://raw.githubusercontent.com/BYO-NTP/recipes/refs/heads/master/tools/ntp-offset.sh
 chmod 755 ntp-offset.sh
+./ntp-offset.sh ...
 ```
 
 ## References

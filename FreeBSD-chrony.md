@@ -14,6 +14,7 @@ sysrc chronyd_enable=YES
 cat > /usr/local/etc/chrony.conf <<EOCR
 server 1.pool.ntp.org iburst
 server 2.pool.ntp.org iburst
+server 3.pool.ntp.org
 
 # REFCLOCK(s) here
 
@@ -37,6 +38,8 @@ chronyc tracking
 chronyc sources
 chronyc sourcestats
 ```
+
+Tip: add `-v` to show a legend
 
 ## References
 

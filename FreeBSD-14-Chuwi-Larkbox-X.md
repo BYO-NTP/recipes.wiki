@@ -34,6 +34,16 @@ exit; exit  # disconnect
 ssh root@pi4
 ```
 
+### enable re1
+
+The 2.5Gb NIC will be recognized with the newer driver:
+
+```sh
+pkg install -y realtek-re-kmod
+sysrc -f /boot/loader.conf if_re_load="YES"
+sysrc -f /boot/loader.conf if_re_name="/boot/modules/if_re.ko"
+```
+
 ### update
 
 ```sh

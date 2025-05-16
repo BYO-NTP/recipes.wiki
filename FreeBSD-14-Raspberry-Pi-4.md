@@ -33,7 +33,7 @@ rmuser -y freebsd
 
 ```sh
 hostname pi4.example.com  # customize this!
-sed -i -e "/^hostname/ s/generic/$(hostname)/" /etc/rc.conf
+sysrc hostname=$(hostname)
 echo "
 Welcome to $(hostname)!
 " > /etc/motd.template

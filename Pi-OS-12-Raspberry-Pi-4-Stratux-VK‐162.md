@@ -11,7 +11,6 @@ Install a NTP daemon. Then add the refclock line(s) below to the corresponding c
 | chrony | [chrony](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-chrony) | /etc/chrony/chrony.conf |
 | NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-ntpsec) | /etc/ntpsec/ntp.conf |
 | ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-ntp)       | /etc/ntp.conf |
-| OpenNTPD | [OpenNTPD](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-openntpd) | /etc/openntpd/ntp.conf |
 
 ### chrony
 
@@ -28,11 +27,6 @@ refclock nmea mode 8 time1 0.033 baud 115200 path /dev/ttyACM0
 ### ntp
 
 ```
-# TODO
-```
-
-### OpenNTPD
-
-```
-# TODO
+server 127.127.20.0 mode 88
+fudge 127.127.20.0 refid NMEA time2 0.048 minjitter 0.1
 ```

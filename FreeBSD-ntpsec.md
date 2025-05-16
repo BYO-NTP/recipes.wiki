@@ -13,6 +13,8 @@ mkdir /var/log/ntp && chown ntpd:ntpd /var/log/ntp
 sysrc ntpd_enable=YES
 sysrc ntpd_program="/usr/local/sbin/ntpd"
 sysrc ntpd_config="/usr/local/etc/ntp.conf"
+sysrc ntpd_flags="-g -N"
+sysrc ntpd_user="root"
 sysrc ntpd_sync_on_start="YES"
 ```
 
@@ -44,6 +46,7 @@ tos minclock 4 minsane 3
 
 server 2.us.pool.ntp.org iburst
 server 1.us.pool.ntp.org iburst
+server 3.us.pool.ntp.org
 
 # REFCLOCK line(s)
 

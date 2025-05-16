@@ -20,29 +20,22 @@ Install your preferred NTP daemon. Then add the refclock line(s) below to the co
 | chrony | [chrony](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-chrony) | /usr/local/etc/chrony.conf |
 | NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-ntpsec) | /usr/local/etc/ntp.conf |
 | ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-ntp) | /etc/ntp.conf |
-| OpenNTPD | [OpenNTPD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-openntpd) | /usr/local/etc/ntp.conf |
-
 
 ### chrony
 
 ```
-refclock SHM 0 refid NMEA offset 0.130
+refclock SHM 0 refid NMEA offset 0.054 precision 1e-1 poll 4 trust
 ```
 
 ### NTPsec, [NMEA driver](https://docs.ntpsec.org/latest/driver_nmea.html)
 
 ```
-refclock nmea mode 8 stratum 10 baud 115200 time2 0.054 path /dev/cuaU0 noselect
+refclock nmea mode 8 stratum 10 baud 115200 time2 0.054 path /dev/cuaU0
 ```
 
 ### ntp
 
 ```
-# TODO
-```
-
-### ~~OpenNTPD~~
-
-```
-OpenNTPD only supports sensors, which seem to only work on OpenBSD.
+server 127.127.20.0 mode 88 prefer
+fudge 127.127.20.0 refid NMEA time2 0.048 minjitter 0.1
 ```

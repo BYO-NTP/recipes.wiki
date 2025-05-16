@@ -54,7 +54,14 @@ Do we really want to run ntpd as root? It depends.
 ## DEBUG
 
 - [ntpq](https://github.com/BYO-NTP/recipes/wiki/ntpq)
+- [telegraf](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-telegraf)
 
+# after an hour...
+```sh
+fetch https://raw.githubusercontent.com/BYO-NTP/recipes/refs/heads/master/tools/ntp-offset.sh
+chmod 755 ntp-offset.sh
+./ntp-offset.sh ...
+```
 
 ## OPTIMIZE
 
@@ -89,7 +96,18 @@ The results were based on the hosts that resolved from the DNS queries for 0 and
 tos minclock 3 maxclock 6
 
 pool 0.freebsd.pool.ntp.org iburst
+pool 1.freebsd.pool.ntp.org
 pool 2.freebsd.pool.ntp.org iburst
+
+
+# REFCLOCK(s) here
+
+
+statsdir /var/log/ntp/
+statistics loopstats peerstats clockstats
+filegen loopstats file loopstats type pid enable
+filegen peerstats file peerstats type pid enable
+filegen clockstats file clockstats type pid enable
 
 restrict default limited kod nomodify notrap noquery nopeer
 restrict source  limited kod nomodify notrap noquery

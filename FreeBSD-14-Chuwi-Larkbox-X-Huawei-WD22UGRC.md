@@ -106,24 +106,25 @@ Install your preferred [NTP daemon](https://github.com/BYO-NTP/recipes/wiki/ntpd
 ### chrony
 
 ```
-refclock SHM 0 refid NMEA offset 0.113 delay 0.0 noselect
+refclock SHM 0 refid NMEA offset 0.140 delay 0.0 noselect
 refclock PPS /dev/pps0 refid PPS lock NMEA trust
 ```
 
 ### NTPsec, [NMEA driver](https://docs.ntpsec.org/latest/driver_nmea.html)
 
 ```
-refclock nmea mode 8 baud 115200 time2 0.054
+refclock nmea refid NMEA prefer mode 8 baud 115200 time2 0.135
+refclock pps  refid PPS minpoll 4 maxpoll 4 time1 0.101
 ```
 
 ### ntp
 
 ```
-server 127.127.20.0 mode 88 prefer
-fudge  127.127.20.0 refid NMEA time2 0.0
+server 127.127.20.0 mode 88 prefer minpoll 4 maxpoll 4
+fudge  127.127.20.0 refid NMEA time2 0.134 minjitter 0.3
 
-server 127.127.22.0
-fudge  127.127.22.0 refid PPS time1 0.0 flag3 0
+server 127.127.22.0 minpoll 4 maxpoll 4
+fudge  127.127.22.0 refid PPS time1 0.098 minjitter 0.01
 ```
 
 Alternatively, using the GPSD-NG driver:
