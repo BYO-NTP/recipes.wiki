@@ -25,6 +25,8 @@ hostname pi4.example.com         # customize this
 echo $(hostname) > /etc/hostname
 ```
 
+Install [zsh](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-zsh-starship) if that's your thing.
+
 ## UPDATE
 
 ```sh
