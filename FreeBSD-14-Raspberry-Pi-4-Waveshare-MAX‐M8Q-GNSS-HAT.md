@@ -107,7 +107,10 @@ refclock PPS /dev/pps0 refid PPS  precision 4e-6 lock NMEA poll 2 trust
 
 ```
 # NMEA, https://docs.ntpsec.org/latest/driver_nmea.html
-refclock nmea prefer mode 8 flag1 1 time2 0.108 baud 115200 path /dev/cuau0 ppspath /dev/pps0
+refclock nmea refid NMEA mode 8 prefer minpoll 4 maxpoll 4 time2 0.108 baud 115200 path /dev/cuau0
+
+# PPS, https://docs.ntpsec.org/latest/driver_pps.html
+refclock pps  refid PPS  minpoll 1 maxpoll 4 time1 0.0 ppspath /dev/pps0
 ```
 
 ### ntp

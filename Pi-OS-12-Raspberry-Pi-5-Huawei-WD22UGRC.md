@@ -1,0 +1,126 @@
+## 1. [Install Pi OS 12](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Raspberry-Pi-5)
+
+## 2. Assemble the WD22UGRC
+
+#### Bill of Materials
+
+| Item   | Vendor(s) | Cost  |
+| ------ | ------ | ------: |
+| Huawei WD22UGRC GPS module | [eBay](https://www.ebay.com/sch/i.html?_nkw=lea-m8t+huawei) | $25 |
+| SMA-F to SMB-F connector | [Amzn](https://www.amazon.com/dp/B00CVR4NN0) | $5 |
+| Active GPS Antenna | [Amzn](https://www.amazon.com/dp/B083D59N55) | $11 |
+| 2P-F to 1P-F 2mm to 2.54mm Jumper wires | [Amzn](https://www.amazon.com/dp/B07FM72VBF) | $8 |
+| **Total** |      | **$NN** |
+
+The Huawei GNSS module has a LEA-M8T chip which supports GPS, Galileo, Beidou, and GLONASS. 
+
+This photo shows the pinouts on the board. Note that you MUST cross the TxD and RxD pins. If the module isn't spewing data, check that the pins are crossed.
+
+Pins: 1 ANT 3V3, 2 3V3/VCC, 3 TXD, 4 NC, 5 RXD, 6 TP1/1PPS, 7 NC TP2, 8 GND
+
+<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/Huawei-WD22UGRC-LEA-M8T.jpg">
+
+- https://pinout.xyz/pinout/uart
+
+
+
+## 3. Program the LEA-M8T unit
+
+Plug the USB adapter into a Windows computer that has u-blox u-center installed. Configure your device per recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
+
+
+## 4. Enable the Serial & PPS
+
+```
+cat >> /boot/firmware/config.txt <<EOWV
+
+# Huawei WD22UGRC board w/LEA-M8T
+dtoverlay=miniuart-bt
+dtoverlay=pps-gpio,gpiopin=18
+enable_uart=1
+init_uart_baud=115200
+
+EOWV
+```
+
+Liberate the serial port:
+
+```sh
+systemctl disable --now serial-getty@ttyAMA0.service
+raspi-config
+```
+
+In the **Interfacing Options** menu, choose **Serial Port**. Answer the questions: Login Shell (no) Hardware (yes). Ok, Finish, Reboot.
+
+Reference: adafruit [pi-setup instructions](https://learn.adafruit.com/adafruit-ultimate-gps-hat-for-raspberry-pi/pi-setup)
+
+After rebooting, verify PPS is working:
+
+```sh
+apt install -y pps-tools
+
+# lsmod | grep pps
+pps_gpio               12288  0
+
+# ppstest /dev/pps0   # Control-C to cancel
+trying PPS source "/dev/pps0"
+found PPS source "/dev/pps0"
+ok, found 1 source(s), now start fetching data...
+source 0 - assert 1747026175.000003161, sequence: 4756 - clear  1747023968.100025259, sequence: 2549
+source 0 - assert 1747026176.000000660, sequence: 4757 - clear  1747023968.100025259, sequence: 2549
+^C
+```
+
+## 3. Optimize
+
+Decrease the serial latency:
+
+```sh
+apt install -y setserial
+/bin/setserial /dev/ttyAMA0 low_latency
+cat > /etc/udev/rules.d/gps.rules <<EOR
+KERNEL=="ttyAMA0", RUN+="/bin/setserial /dev/ttyAMA0 low_latency"
+EOR
+```
+
+## 4. Install and Configure a NTP daemon
+
+Install your preferred NTP daemon. Then add the refclock line(s) below to the corresponding config file.
+
+| Daemon | install | config file |
+| ------ | ------- | ----------- |
+| chrony | [chrony](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-chrony) | /etc/chrony/chrony.conf |
+| NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-ntpsec) | /etc/ntpsec/ntp.conf |
+| ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-ntp)       | /etc/ntp.conf |
+
+### chrony
+
+```
+# SHM & PPS, https://chrony-project.org/doc/4.6.1/chrony.conf.html
+refclock SHM 0 refid NMEA offset 0.057
+refclock SHM 1 refid PPS  lock NMEA poll 2 trust
+```
+
+### NTPsec
+
+```
+# NMEA, https://docs.ntpsec.org/latest/driver_nmea.html
+refclock nmea refid NMEA prefer mode 8 time2 0.125 baud 115200 path /dev/ttyAMA0
+refclock pps  refid PPS  time1 0.0 ppspath /dev/pps0
+```
+
+### ntp
+
+```
+# NMEA, https://www.ntp.org/documentation/drivers/driver20/
+server 127.127.20.0 mode 88 minpoll 4 maxpoll 4 prefer
+fudge 127.127.20.0 refid NMEA time2 0.115 minjitter 0.003
+
+# PPS, https://www.ntp.org/documentation/drivers/driver22/
+server 127.127.22.0 minpoll 4 maxpoll 4
+fudge 127.127.22.0 refid PPS
+```
+
+## References
+
+- 

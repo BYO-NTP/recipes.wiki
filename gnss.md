@@ -1,5 +1,7 @@
 ## GNSS
 
+### GNSS Device Settings
+
 - configure your GNSS receiver to speak at 115200 baud.
   - unless using an ancient server, ignore the ntp overflow warnings
 - if it's a u-blox, configure it to only send ZDA messages (and maybe RMC or GGA).
@@ -7,6 +9,7 @@
 - enable the constellations optimal for your part of the world.
   - I've enabled GPS, Galileo, and BeiDou. The first two work well for me.
 - save your settings to the device!
+
 
 ### ntp.org recommendation(s)
 

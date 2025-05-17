@@ -50,6 +50,13 @@ sed -i '' -e '/^ttyv[2-7]/ s/onifexists/off/' /etc/ttys
 kill -HUP 1
 ```
 
+Add this to config.txt so my HD KVM switch works:
+
+```ini
+# avoid USB resets
+usb_max_current_enable=1
+```
+
 ## UPDATE FreeBSD
 
 ```sh

@@ -24,6 +24,13 @@ Choosing a ntpd can be as simple as:
 
 - The suggested NTP configurations attempt to have consistently reported refid's. Often this means configuring PPS separately from NMEA, when they could be collapsed. Splitting them has the handy benefit of being able to see how each is performing.
 
+- specific names are better, bonus points for consistentcy
+  - better names: NMEA, PPS, GPSD_JSON
+  - ambigious names:
+    - GPS: was it GPS, Beidou, or Galileo? Was it NMEA or PPS?
+
+
+
 ### [ntp clock commands & options](https://www.ntp.org/documentation/4.2.8-series/clockopt/)
 
 minjitter is the minimum allowed jitter (in seconds) for a reference clock.
