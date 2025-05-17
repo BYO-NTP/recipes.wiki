@@ -56,3 +56,4 @@ grep '^dtoverlay=disable-wifi' /boot/firmware/config.txt \
 ## References
 
 - [Pi config.txt](https://www.raspberrypi.com/documentation/computers/config_txt.html#common-options)
+- Jacob Deane, [Setting up a Pi the right way](https://www.jacobdeane.com/iot/2020/setting-up-a-pi-the-right-way-according-to-me/)

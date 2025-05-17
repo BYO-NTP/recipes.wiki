@@ -4,16 +4,23 @@
 
 - configure your GNSS receiver to speak at 115200 baud.
   - unless using an ancient server, ignore the ntp overflow warnings
-- if it's a u-blox, configure it to only send ZDA messages (and maybe RMC or GGA).
+  - to prevent [gpsd](https://github.com/BYO-NTP/recipes/wiki/gpsd) from slowing it to 9600 baud, be sure to use `--passive`
+- if you can, configure it to only send RMC & ZDA messages.
+  - the rest are fun and interesting, but don't improve timekeeping
 - it it's a u-blox that ends with T (🎉), perform a Time Survey In.
 - enable the constellations optimal for your part of the world.
-  - I've enabled GPS, Galileo, and BeiDou. The first two work well for me.
+  - I've enabled GPS and Galileo as they work well for me in the PNW.
+- UTC is nearly always the correct answer.
 - save your settings to the device!
-
+  - if your device won't save your settings, look at [gpsctl](https://github.com/BYO-NTP/recipes/wiki/gpsctl)
 
 ### ntp.org recommendation(s)
 
 - Emit only GN___ (combined NMEA) sentences (vs GP___) (https://www.ntp.org/documentation/drivers/driver20/)
+
+## Accuracy
+
+This site defines accuracy as the most inaccurate reading measured during a 12 hour period. In the following graph, the most innacruate reading was 402 ns, so the accuracy I've assigned to this build is .000000402.
 
 
 ## HOWTO
