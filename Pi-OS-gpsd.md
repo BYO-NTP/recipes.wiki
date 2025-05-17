@@ -7,6 +7,7 @@ sed -i \
 	-e '/^USBAUTO/ s/true/false/' \
 	-e '/^GPSD_OPTIONS/ s/=""/="--passive --badtime --nowait --speed 115200"/' \
 	/etc/default/gpsd
+systemctl enable gpsd
 service gpsd start
 ```
 
