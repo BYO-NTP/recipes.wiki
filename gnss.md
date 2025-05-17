@@ -39,7 +39,7 @@
 
 This site defines accuracy as the most inaccurate reading measured during a 12 hour period. In the following graph, the most innacruate reading was 402 ns, so the accuracy I've assigned to the following build is .000000402.
 
-<img src="https://byo-ntp.github.io/recipes/img/pi5-pios-m8t-chrony.png">
+<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/pi5-pios-m8t-chrony.png">
 
 ## Optimizing
 
