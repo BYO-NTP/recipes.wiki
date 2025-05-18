@@ -88,7 +88,9 @@ pkg upgrade -y
 
 ### Install and pimp out zsh (just a little)
 
-[FreeBSD zsh](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-zsh-starship)
+```sh
+curl -sS https://github.com/BYO-NTP/recipes/tree/master/tools/zsh/install.sh | sh
+```
 
 ### Add ports
 

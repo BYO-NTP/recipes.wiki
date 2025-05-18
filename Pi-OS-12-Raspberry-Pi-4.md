@@ -25,7 +25,11 @@ hostname pi4.example.com         # customize this
 echo $(hostname) > /etc/hostname
 ```
 
-Install [zsh](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-zsh-starship) if that's your thing.
+For a great shell, try a well-configured `zsh`:
+
+```sh
+curl -sS https://github.com/BYO-NTP/recipes/tree/master/tools/zsh/install.sh | sh
+```
 
 ## UPDATE
 
@@ -51,6 +55,11 @@ grep '^dtoverlay=disable-bt' /boot/firmware/config.txt \
 
 grep '^dtoverlay=disable-wifi' /boot/firmware/config.txt \
   || echo 'dtoverlay=disable-wifi' >> /boot/firmware/config.txt
+
+systemctl disable getty@tty1.service
+
+grep audio=on /boot/firmware/config.txt \
+  && sed -i -e 's/audio=on/audio=off/' /boot/firmware/config.txt
 ```
 
 ## References

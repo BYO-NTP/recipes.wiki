@@ -50,7 +50,13 @@ sed -i '' -e '/^ttyv[2-7]/ s/onifexists/off/' /etc/ttys
 kill -HUP 1
 ```
 
-Add this to config.txt so my HD KVM switch works:
+For a great shell, try a well-configured `zsh`:
+
+```sh
+curl -sS https://github.com/BYO-NTP/recipes/tree/master/tools/zsh/install.sh | sh
+```
+
+Add this to config.txt so my HD KVM switch works better:
 
 ```ini
 # avoid USB resets
