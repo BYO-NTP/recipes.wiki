@@ -21,14 +21,6 @@ useradd -u 123 -g 123 ntpd
 usermod -aG dialout ntpd
 mkdir /var/log/ntp /var/lib/ntp
 chown ntpd:ntpd /var/log/ntp /var/lib/ntp
-
-# symlink /dev/ttyAMA0 to /dev/gps0
-cat > /etc/udev/rules.d/99-gps.rules <<EOL            
-KERNEL=="ttyAMA0", SYMLINK+="gps0", GROUP="dialout", MODE="0660"
-EOL
-
-udevadm control --reload-rules
-udevadm trigger
 ```
 
 And a systemd service file:
