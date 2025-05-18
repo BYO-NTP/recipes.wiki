@@ -14,7 +14,7 @@ Make the config better suited to a NTP reference server.
 ```sh
 sed -i -e '/^IGNORE_DHCP/ s/""/"yes"/' \
        /etc/default/ntpsec
-       # -e '/^NTPD_OPTS/ s/=.*/="-g 5000 -N -19"/' \
+       # -e '/^NTPD_OPTS/ s/=.*/="-g -N"/' \
 
 cat > /etc/ntpsec/ntp.conf <<EO_NTPSEC
 driftfile /var/lib/ntpsec/ntp.drift
