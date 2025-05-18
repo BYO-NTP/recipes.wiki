@@ -37,9 +37,9 @@ leapfile /etc/ntp/leap-seconds
 
 statsdir /var/log/ntp
 statistics loopstats peerstats clockstats
-filegen loopstats file loopstats type day enable
-filegen peerstats file peerstats type day enable
-filegen clockstats file clockstats type day enable
+filegen loopstats file loopstats type pid enable
+filegen peerstats file peerstats type pid enable
+filegen clockstats file clockstats type pid enable
 
 tos maxclock 6
 tos minclock 4 minsane 3

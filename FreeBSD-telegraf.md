@@ -2,7 +2,7 @@
 
 ```sh
 TOOLS_URI="https://raw.githubusercontent.com/BYO-NTP/recipes/refs/heads/master/tools"
-fetch -sSo "$TOOLS_URI/telegraf/install.sh" | sh
+fetch -o - "$TOOLS_URI/telegraf/install.sh" | sh
 ```
 
 Run the temperature.sh script and see many of cpu, cpu frequency, disk, and gpu work:
