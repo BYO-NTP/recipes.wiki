@@ -1,18 +1,13 @@
 ## INSTALL
 
-Install [gpsd](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-gpsd)
+Install [gpsd](https://github.com/BYO-NTP/recipes/wiki/gpsd)
 
 Install chrony:
 
 ```sh
 test -d /etc/chrony || mkdir /etc/chrony
+test -d /var/log/chrony || mkdir /var/log/chrony
 
-apt install -y chrony
-```
-
-## CONFIGURE
-
-```sh
 cat > /etc/chrony/chrony.conf <<EOCR
 server 1.pool.ntp.org iburst
 server 2.pool.ntp.org iburst
@@ -33,9 +28,10 @@ makestep 1 3
 leapsectz right/UTC
 EOCR
 
-service chronyd restart
+apt install -y chrony
+chown _chrony:_chrony /var/log/chrony
+service chrony restart
 ```
-
 
 
 ## TEST
@@ -58,7 +54,7 @@ Not bad!
 Now, let it run for a hour and see how close your build is to the referenced one:
 
 ```sh
-cd ~
+cd
 curl -O https://raw.githubusercontent.com/BYO-NTP/recipes/refs/heads/master/tools/ntp-offset.sh
 chmod 755 ntp-offset.sh
 

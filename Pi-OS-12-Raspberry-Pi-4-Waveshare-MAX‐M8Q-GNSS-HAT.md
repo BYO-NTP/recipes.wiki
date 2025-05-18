@@ -6,15 +6,14 @@
 cat >> /boot/firmware/config.txt <<EOWV
 
 # Waveshare MAX-M8Q GNSS hat
-dtoverlay=miniuart-bt
 dtoverlay=pps-gpio,gpiopin=18
 enable_uart=1
-init_uart_baud=115200
-
 EOWV
 ```
 
-Liberate the serial port:
+## 3. Configure the serial port
+
+Liberate the serial port from the console:
 
 ```sh
 systemctl disable --now serial-getty@ttyAMA0.service
@@ -25,7 +24,32 @@ In the **Interfacing Options** menu, choose **Serial Port**. Answer the question
 
 Reference: adafruit [pi-setup instructions](https://learn.adafruit.com/adafruit-ultimate-gps-hat-for-raspberry-pi/pi-setup)
 
-After rebooting, verify PPS is working:
+After rebooting...
+
+Decrease the serial latency:
+
+```sh
+apt install -y setserial
+/bin/setserial /dev/ttyAMA0 low_latency
+cat > /etc/udev/rules.d/gps.rules <<EOR
+KERNEL=="ttyAMA0", RUN+="/bin/setserial /dev/ttyAMA0 low_latency"
+EOR
+```
+
+symlink /dev/ttyAMA0 to /dev/gps0
+
+```sh
+cat > /etc/udev/rules.d/99-gps.rules <<EOL
+KERNEL=="ttyAMA0", SYMLINK+="gps0", GROUP="dialout", MODE="0660"
+EOL
+
+udevadm control --reload-rules
+udevadm trigger
+```
+
+## 4. Verify
+
+verify PPS is working
 
 ```sh
 apt install -y pps-tools
@@ -42,28 +66,7 @@ source 0 - assert 1747026176.000000660, sequence: 4757 - clear  1747023968.10002
 ^C
 ```
 
-## 3. Optimize
-
-Decrease the serial latency:
-
-```sh
-apt install -y setserial
-/bin/setserial /dev/ttyAMA0 low_latency
-cat > /etc/udev/rules.d/gps.rules <<EOR
-KERNEL=="ttyAMA0", RUN+="/bin/setserial /dev/ttyAMA0 low_latency"
-EOR
-
-
-# symlink /dev/ttyAMA0 to /dev/gps0
-cat > /etc/udev/rules.d/99-gps.rules <<EOL            
-KERNEL=="ttyAMA0", SYMLINK+="gps0", GROUP="dialout", MODE="0660"
-EOL
-
-udevadm control --reload-rules
-udevadm trigger
-```
-
-## 4. Install and Configure a NTP daemon
+## 5. Install and Configure a NTP daemon
 
 Install your preferred NTP daemon. Then add the refclock line(s) below to the corresponding config file.
 
@@ -77,8 +80,8 @@ Install your preferred NTP daemon. Then add the refclock line(s) below to the co
 
 ```
 # SHM & PPS, https://chrony-project.org/doc/4.6.1/chrony.conf.html
-refclock SHM 0 refid NMEA offset 0.057
-refclock SHM 1 refid PPS  lock NMEA poll 2 trust
+refclock SHM 0 refid NMEA offset 0.057 precision .02
+refclock PPS /dev/pps0 refid PPS lock NMEA poll 2 precision 3e-6 trust
 ```
 
 ### NTPsec

@@ -1,4 +1,4 @@
-## 1. [Install gpsd](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-gpsd)
+## 1. [Install gpsd](https://github.com/BYO-NTP/recipes/wiki/gpsd)
 
 chrony depends on gpsd to get time data from the GNSS receiver.
 

@@ -29,21 +29,19 @@ Pins: 1 ANT 3V3, 2 3V3/VCC, 3 TXD, 4 NC, 5 RXD, 6 TP1/1PPS, 7 NC TP2, 8 GND
 Plug the USB adapter into a Windows computer that has u-blox u-center installed. Configure your device per recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
 
 
-## 4. Enable the Serial & PPS
+## 4. Enable the Serial
 
 ```
 cat >> /boot/firmware/config.txt <<EOWV
 
 # Huawei WD22UGRC board w/LEA-M8T
-dtoverlay=miniuart-bt
 dtoverlay=pps-gpio,gpiopin=18
 enable_uart=1
-init_uart_baud=115200
 
 EOWV
 ```
 
-Liberate the serial port:
+Liberate the serial port from the console:
 
 ```sh
 systemctl disable --now serial-getty@ttyAMA0.service
@@ -54,7 +52,28 @@ In the **Interfacing Options** menu, choose **Serial Port**. Answer the question
 
 Reference: adafruit [pi-setup instructions](https://learn.adafruit.com/adafruit-ultimate-gps-hat-for-raspberry-pi/pi-setup)
 
-After rebooting, verify PPS is working:
+After rebooting, decrease the serial latency
+
+```sh
+apt install -y setserial
+/bin/setserial /dev/ttyAMA0 low_latency
+cat > /etc/udev/rules.d/gps.rules <<EOR
+KERNEL=="ttyAMA0", RUN+="/bin/setserial /dev/ttyAMA0 low_latency"
+EOR
+```
+
+symlink /dev/ttyAMA0 to /dev/gps0
+
+```sh
+cat > /etc/udev/rules.d/99-gps.rules <<EOL
+KERNEL=="ttyAMA0", SYMLINK+="gps0", GROUP="dialout", MODE="0660"
+EOL
+
+udevadm control --reload-rules
+udevadm trigger
+```
+
+## 5. Verify PPS is working:
 
 ```sh
 apt install -y pps-tools
@@ -71,19 +90,7 @@ source 0 - assert 1747026176.000000660, sequence: 4757 - clear  1747023968.10002
 ^C
 ```
 
-## 3. Optimize
-
-Decrease the serial latency:
-
-```sh
-apt install -y setserial
-/bin/setserial /dev/ttyAMA0 low_latency
-cat > /etc/udev/rules.d/gps.rules <<EOR
-KERNEL=="ttyAMA0", RUN+="/bin/setserial /dev/ttyAMA0 low_latency"
-EOR
-```
-
-## 4. Install and Configure a NTP daemon
+## 6. Install and Configure a NTP daemon
 
 Install your preferred NTP daemon. Then add the refclock line(s) below to the corresponding config file.
 
@@ -97,8 +104,8 @@ Install your preferred NTP daemon. Then add the refclock line(s) below to the co
 
 ```
 # SHM & PPS, https://chrony-project.org/doc/4.6.1/chrony.conf.html
-refclock SHM 0 refid NMEA offset 0.057
-refclock SHM 1 refid PPS  lock NMEA poll 2 trust
+refclock SHM 0 refid NMEA offset 0.120 precision 0.02
+refclock PPS /dev/pps0 refid PPS lock NMEA poll 2 precision 4e-7 trust
 ```
 
 ### NTPsec

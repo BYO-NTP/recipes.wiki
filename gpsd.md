@@ -3,29 +3,32 @@
 ### FreeBSD
 
 ```sh
-pkg install -y gpsd-nox11
 sysrc gpsd_enable=YES
 sysrc gpsd_devices="/dev/gps0 /dev/pps0"
 sysrc gpsd_flags="--passive --speed 115200 --badtime --nowait"
+pkg install -y gpsd-nox11
 service gpsd start
 
-cgps # watch it work, q to quit
 ipcs -m # shows the shared memory segments
 ```
 
 ### Pi OS
 
 ```sh
-apt install gpsd
+apt install -y gpsd
 sed -i \
-	-e '/^DEVICES/ s|""|"/dev/ttyACM0"|' \
+	-e '/^DEVICES/ s|""|"/dev/gps0 /dev/pps0"|' \
 	-e '/^USBAUTO/ s/true/false/' \
 	-e '/^GPSD_OPTIONS/ s/=""/="--passive --badtime --nowait --speed 115200"/' \
 	/etc/default/gpsd
+systemctl enable gpsd
 service gpsd start
+```
 
-# test that GPS is working with:
-cgps
+## test that GPS is working
+
+```sh
+cgps    # q to quit
 ```
 
 ## References
@@ -34,3 +37,4 @@ cgps
 - [gpsd install](https://gpsd.io/installation.html)
 - [gpsd Time Service HowTo](https://gpsd.io/gpsd-time-service-howto.html)
 - [GPS hardware](https://gpsd.gitlab.io/gpsd/hardware.html)
+- [ublox m8 chip tuning](https://github.com/tiagofreire-pt/rpi_uputronics_stratum1_chrony/blob/main/steps/advanced_ublox_m8_tuning.md)

@@ -23,12 +23,16 @@ systemctl stop systemd-hostnamed
 systemctl disable systemd-hostnamed
 hostname pi4.example.com         # customize this
 echo $(hostname) > /etc/hostname
+
+echo "
+Welcome to $(hostname)!
+" > /etc/motd
 ```
 
 For a great shell, try a well-configured `zsh`:
 
 ```sh
-curl -sS https://github.com/BYO-NTP/recipes/tree/master/tools/zsh/install.sh | sh
+curl -sS https://raw.githubusercontent.com/BYO-NTP/recipes/refs/heads/master/tools/zsh/install.sh | sh
 ```
 
 ## UPDATE
@@ -47,7 +51,7 @@ for i in avahi-daemon alsa-state bluetooth triggerhappy hciuart; do
 	systemctl disable $i.service; systemctl stop $i.service;
 done
 
-apt purge bluez bluez-firmware modemmanager wpasupplicant
+apt purge -y bluez bluez-firmware modemmanager wpasupplicant
 apt autoremove -y
 
 grep '^dtoverlay=disable-bt' /boot/firmware/config.txt \
@@ -56,8 +60,8 @@ grep '^dtoverlay=disable-bt' /boot/firmware/config.txt \
 grep '^dtoverlay=disable-wifi' /boot/firmware/config.txt \
   || echo 'dtoverlay=disable-wifi' >> /boot/firmware/config.txt
 
-systemctl disable getty@tty1.service
 
+# disable audio
 grep audio=on /boot/firmware/config.txt \
   && sed -i -e 's/audio=on/audio=off/' /boot/firmware/config.txt
 ```

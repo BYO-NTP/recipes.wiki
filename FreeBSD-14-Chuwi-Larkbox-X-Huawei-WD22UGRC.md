@@ -106,8 +106,8 @@ Install your preferred [NTP daemon](https://github.com/BYO-NTP/recipes/wiki/ntpd
 ### chrony
 
 ```
-refclock SHM 0 refid NMEA offset 0.140 delay 0.0 noselect
-refclock PPS /dev/pps0 refid PPS lock NMEA trust
+refclock SHM 0 refid NMEA offset 0.140 precision 0.02
+refclock PPS /dev/pps0 refid PPS lock NMEA trust poll 2
 ```
 
 ### NTPsec, [NMEA driver](https://docs.ntpsec.org/latest/driver_nmea.html)
