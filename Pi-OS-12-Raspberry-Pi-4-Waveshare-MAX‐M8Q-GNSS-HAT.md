@@ -52,6 +52,15 @@ apt install -y setserial
 cat > /etc/udev/rules.d/gps.rules <<EOR
 KERNEL=="ttyAMA0", RUN+="/bin/setserial /dev/ttyAMA0 low_latency"
 EOR
+
+
+# symlink /dev/ttyAMA0 to /dev/gps0
+cat > /etc/udev/rules.d/99-gps.rules <<EOL            
+KERNEL=="ttyAMA0", SYMLINK+="gps0", GROUP="dialout", MODE="0660"
+EOL
+
+udevadm control --reload-rules
+udevadm trigger
 ```
 
 ## 4. Install and Configure a NTP daemon
