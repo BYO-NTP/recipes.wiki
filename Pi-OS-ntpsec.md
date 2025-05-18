@@ -41,6 +41,7 @@ restrict ::1
 EO_NTPSEC
 
 systemctl enable ntpsec
+systemctl restart ntpsec
 ```
 
 ## TUNE & TEST
@@ -48,6 +49,11 @@ systemctl enable ntpsec
 ```sh
 curl -O https://raw.githubusercontent.com/BYO-NTP/recipes/refs/heads/master/tools/ntp-offset.sh
 chmod 755 ntp-offset.sh
+➜ ./ntp-offset.sh NMEA                                                                                                                  
+Calculating offset for NMEA in /var/log/ntpsec/peerstats
+74.5247 ms
+./ntp-offset.sh PPS
+No matching records
 ```
 
 ### build from source
