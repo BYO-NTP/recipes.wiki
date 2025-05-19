@@ -49,7 +49,7 @@ If a time source reports jitter lower than this, NTP will treat it as if it were
 
 ### minpoll & maxpoll
 
-For locally connected reference clocks (GNSS), especially units with PPS, set the minpoll and maxpoll down to 4 (16 seconds) to improve the accuracy. Following is an example of the difference:
+`#millisecondPrecision` For locally connected reference clocks (GNSS), especially units with PPS, set the minpoll and maxpoll down to 4 (16 seconds) to improve the accuracy. Following is an example of the difference:
 
 <img src="https://byo-ntp.github.io/recipes/img/LEA-M8T/ntp-minpoll-maxpoll.png" width="600px">
 
@@ -58,8 +58,23 @@ Similarly for the poll setting on Chrony:
 <img src="https://byo-ntp.github.io/recipes/img/MAX-M8Q/chrony-poll.jpg" width="600px">
 
 
+### mindist, [ntpsec](https://docs.ntpsec.org/latest/miscopt.html)
+
+For NTP servers with reference clocks, we typically have one low precision driver (NMEA) as well as one very high precision driver (PPS). In order for PPS to **remain** active, it _must_ have a peer to number the seconds. There's two ways to avoid losing our peer:
+
+1. have more than one source with 'prefer'
+2. lower mindist from the default .001
+
+This graph captures a NMEA sentence wandering out of the zoo with no other peer available.
+
+<img src="https://byo-ntp.github.io/recipes/img/docs/prefer-or-mindist.png" width="600px">
+
 ## References
 
 - wikipedia: [ntpd](https://en.wikipedia.org/wiki/Ntpd), [Ntpd Implementations](https://en.wikipedia.org/wiki/Ntpd#Implementations), [chrony](https://en.wikipedia.org/wiki/Chrony), [OpenNTPD](https://en.wikipedia.org/wiki/OpenNTPD)
-- ntp, [stats](https://github.com/ntp-project/ntp/tree/stable/scripts/stats), [Troubleshooting](https://www.ntp.org/ntpfaq/ntp-s-trouble/)
+- ntp:
+  - [clock commands & options](https://www.ntp.org/documentation/4.2.8-series/clockopt/)
+  - [stats scripts](https://github.com/ntp-project/ntp/tree/stable/scripts/stats)
+  - [Troubleshooting](https://www.ntp.org/ntpfaq/ntp-s-trouble/)
+- NTPsec, [Miscellaneous Commands and Options](https://docs.ntpsec.org/latest/miscopt.html)
 - chrony-project.org: A very technical [Comparison of NTP implementations](https://chrony-project.org/comparison.html) of the 4 is available on the chrony web site.

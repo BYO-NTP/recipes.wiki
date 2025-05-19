@@ -73,7 +73,6 @@ dtoverlay=disable-wifi
 # Waveshare MAX-M8Q GNSS hat
 dtoverlay=pps-gpio,gpiopin=18
 enable_uart=1
-init_uart_baud=115200
 ```
 
 ## 6. Reboot and verify

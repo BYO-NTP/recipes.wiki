@@ -64,7 +64,7 @@ grep gps0 /etc/devfs.conf || echo 'link    cuau0 gps0' >> /etc/devfs.conf
 service devfs restart
 ```
 
-## 5. Pi support for NMEA & PPS
+## 5. Pi support for UART (serial) NMEA & PPS
 
 Add to /boot/efi/config.txt
 
@@ -77,7 +77,6 @@ dtoverlay=disable-wifi
 # Huawei WD22UGRC
 dtoverlay=pps-gpio,gpiopin=18
 enable_uart=1
-init_uart_baud=115200
 ```
 
 ## 6. Reboot and verify

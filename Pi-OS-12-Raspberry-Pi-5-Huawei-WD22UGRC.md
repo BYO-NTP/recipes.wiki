@@ -1,3 +1,5 @@
+<a href="https://byo-ntp.github.io/recipes/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg"><img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg" width="300" alt="Pi 5 with Huawei WD22UGRC attached"></a>
+
 ## 1. [Install Pi OS 12](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Raspberry-Pi-5)
 
 ## 2. Assemble the WD22UGRC
@@ -21,7 +23,6 @@ Pins: 1 ANT 3V3, 2 3V3/VCC, 3 TXD, 4 NC, 5 RXD, 6 TP1/1PPS, 7 NC TP2, 8 GND
 <img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/Huawei-WD22UGRC-LEA-M8T.jpg">
 
 - https://pinout.xyz/pinout/uart
-
 
 
 ## 3. Program the LEA-M8T unit
@@ -108,22 +109,23 @@ refclock SHM 0 refid NMEA offset 0.120 precision 0.02
 refclock PPS /dev/pps0 refid PPS lock NMEA poll 2 precision 4e-7 trust
 ```
 
-### NTPsec
+### NTPsec, [NMEA](https://docs.ntpsec.org/latest/driver_nmea.html), [PPS](https://docs.ntpsec.org/latest/driver_pps.html)
+
+```sh
+export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
+refclock nmea refid NMEA minpoll 2 maxpoll 4 prefer mode 8 baud 115200 time2 0.125
+refclock pps  refid PPS  minpoll 2 maxpoll 4
+EO_NTPSEC
+)
+curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh || sh
+```
+
+### ntp, [NMEA](https://www.ntp.org/documentation/drivers/driver20/), [PPS](https://www.ntp.org/documentation/drivers/driver22/)
 
 ```
-# NMEA, https://docs.ntpsec.org/latest/driver_nmea.html
-refclock nmea refid NMEA prefer mode 8 time2 0.125 baud 115200 path /dev/ttyAMA0
-refclock pps  refid PPS  time1 0.0 ppspath /dev/pps0
-```
-
-### ntp
-
-```
-# NMEA, https://www.ntp.org/documentation/drivers/driver20/
 server 127.127.20.0 mode 88 minpoll 4 maxpoll 4 prefer
 fudge 127.127.20.0 refid NMEA time2 0.115 minjitter 0.003
 
-# PPS, https://www.ntp.org/documentation/drivers/driver22/
 server 127.127.22.0 minpoll 4 maxpoll 4
 fudge 127.127.22.0 refid PPS
 ```

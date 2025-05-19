@@ -2,8 +2,8 @@
 ## INSTALL
 
 ```sh
-apt install -y ntpsec
 mkdir /var/log/ntpsec
+apt install -y ntpsec
 chown ntpsec:ntpsec /var/log/ntpsec
 ```
 
@@ -26,8 +26,7 @@ filegen loopstats file loopstats type pid enable
 filegen peerstats file peerstats type pid enable
 filegen clockstats file clockstats type pid enable
 
-tos maxclock 6
-tos minclock 4 minsane 3
+tos minclock 4 maxclock 6 minsane 3
 
 server 1.pool.ntp.org iburst
 server 2.pool.ntp.org iburst
@@ -40,14 +39,17 @@ restrict 127.0.0.1
 restrict ::1
 EO_NTPSEC
 
-systemctl enable ntpsec
+# systemctl enable ntpsec
 systemctl restart ntpsec
 ```
 
 ## TUNE & TEST
 
+1. Measure your [offset]()
+
 ```sh
-curl -O https://raw.githubusercontent.com/BYO-NTP/recipes/refs/heads/master/tools/ntp-offset.sh
+
+curl -O https://byo-ntp.github.io/tools/ntp-offset.sh
 chmod 755 ntp-offset.sh
 ➜ ./ntp-offset.sh NMEA                                                                                                                  
 Calculating offset for NMEA in /var/log/ntpsec/peerstats

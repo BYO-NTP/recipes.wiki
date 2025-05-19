@@ -8,6 +8,7 @@ cat >> /boot/firmware/config.txt <<EOWV
 # Waveshare MAX-M8Q GNSS hat
 dtoverlay=pps-gpio,gpiopin=18
 enable_uart=1
+
 EOWV
 ```
 
@@ -91,7 +92,7 @@ refclock PPS /dev/pps0 refid PPS lock NMEA poll 2 precision 3e-6 trust
 refclock nmea refid NMEA prefer mode 8 time2 0.050 baud 115200 minpoll 2 maxpoll 4
 
 # https://docs.ntpsec.org/latest/driver_pps.html
-refclock pps  refid PPS  time1 0.0 minpoll 2 maxpoll 4
+refclock pps  refid PPS minpoll 2 maxpoll 4
 ```
 
 ### ntp
