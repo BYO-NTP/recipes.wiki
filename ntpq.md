@@ -1,18 +1,135 @@
 ## ntpq
 
-### ntpq -p output
+### LEGEND for `ntpq -c peers`
 
-- remote - server being synced to
-- refid - what that server is synced to
-- st - stratum
-- t - type, local or 
-- when - when last polled
-- poll - poll frequency (log2 seconds)
-- reach - 8 bit register value (success/fail)
-- delay - ms rtt  to server
-- offset - ms offset to server
-- jitter - ms mean deviation of server
+<table>
+  <tr>
+   <td>
 
+<table>
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>remote</td>
+      <td>server being synced to</td>
+    </tr>
+    <tr>
+      <td>refid</td>
+      <td>association id (what that server is synced to)</td>
+    </tr>
+    <tr>
+      <td>st</td>
+      <td>stratum</td>
+    </tr>
+    <tr>
+      <td>t</td>
+      <td>type, local or unicast</td>
+    </tr>
+    <tr>
+      <td>when</td>
+      <td>when last polled</td>
+    </tr>
+    <tr>
+      <td>poll</td>
+      <td>poll frequency (log2 seconds)</td>
+    </tr>
+    <tr>
+      <td>reach</td>
+      <td>8 bit register value (success/fail)</td>
+    </tr>
+    <tr>
+      <td>delay</td>
+      <td>ms rtt to server</td>
+    </tr>
+    <tr>
+      <td>offset</td>
+      <td>ms offset to server</td>
+    </tr>
+    <tr>
+      <td>jitter</td>
+      <td>ms mean deviation of server</td>
+    </tr>
+  </tbody>
+</table>
+	</td>
+	<td>
+<h2><a href="https://www.ntp.org/documentation/4.2.8-series/decode/#peer-status-word">Peer Status Words</a></h1>
+<table>
+  <thead>
+    <tr>
+      <th></th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>x</td>
+      <td>discarded by intersection algorithm</td>
+    </tr>
+    <tr>
+      <td>-</td>
+      <td>outlier, discarded by the cluster algorithm</td>
+    </tr>
+    <tr>
+      <td>+</td>
+      <td>candidate, included by the combine algorithm</td>
+    </tr>
+    <tr>
+      <td>#</td>
+      <td>backup (more than tos maxclock sources)</td>
+    </tr>
+    <tr>
+      <td>*</td>
+      <td>system peer</td>
+    </tr>
+    <tr>
+      <td>o</td>
+      <td>PPS peer (when the prefer peer is valid)</td>
+    </tr>
+  </tbody>
+</table>
+    </td>
+  </tr>
+</table>
+
+
+## USAGE
+
+This is a host running NTPsec with a $12 VK-162 USB GPS 
+
+```sh
+😈 ➜ ntpq -c peers
+     remote           refid      st t when poll reach   delay   offset  jitter
+==============================================================================
++dns1.home.simer 140.5.188.42     2 u   38   64  377    0.164   +0.204   0.306
++dns2.home.simer 140.5.188.42     2 u   33   64  377    0.161   -0.337   0.374
++time.cloudflare 10.30.9.156      3 u   62   64  377    3.464   +1.130   0.437
+*NMEA(0)         .NMEA.           0 l   14   16  377    0.000   +4.790   4.077
+```
+
+The `*` is indicating that the USB attached GPS unit is the system peer. Note that the delay is very low but the jitter is rather high. Despite the high variability of this source, this peer survives due to the [mindist](https://github.com/BYO-NTP/recipes/wiki/ntpd#mindist-ntpsec) setting.
+
+----
+
+This is a Pi 4 running NTPsec with a GPS hat:
+
+```sh
+🌀 ➜ ntpq -c pe
+     remote                      refid      st t when poll reach   delay   offset   jitter
+=======================================================================================================
+*dns1.home.simerson.net     140.5.188.42     2 u   42   64  377   0.2123   0.5374   0.0171
++dns2.home.simerson.net     140.5.188.42     2 u   36   64  377   0.2423   0.5240   0.0369
++time.cloudflare.com        10.31.8.5        3 u   13   64  277   3.6371   1.5321   0.2368
++NMEA(0)                    .NMEA.           0 l    5    8  377   0.0000  -1.3618   0.8813
+oPPS(0)                     .PPS.            0 l    -    4  377   0.0000  -0.0001   0.0017
+```
+
+In this case, dns1, a remote server on the LAN (note the small delay) is the system peer and the PPS source is active and disciplining the system clock. All three of the other sources are `+` candidates to be the system peer.
 
 ### Debugging PPS
 
@@ -23,8 +140,8 @@ After starting ntpd, it can take 15 minutes to "settle in." That can be reduced 
      remote           refid      st t when poll reach   delay   offset  jitter
 ==============================================================================
 oGPS_NMEA(0)     .NMEA.           0 l    -   64  377    0.000  +100.00   0.196
-+ntp1.****.***** ------------     2 u   26   64  377    0.167  +100.68   0.207
-+ntp2.****.***** ------------     2 u   31   64  377    0.154  +100.19   0.228
++ntp1.----.----- ------------     2 u   26   64  377    0.167  +100.68   0.207
++ntp2.----.----- ------------     2 u   31   64  377    0.154  +100.19   0.228
 ```
 
 Additional PPS data can be found in other ntpq sections:
@@ -71,11 +188,12 @@ ntpq -c lopeers (gets disp..ersion?)
 
 ## ntpq -c readlist
 
-	associd=0 status=0015 leap_none, sync_unspec, 1 event, clock_sync, leap=00, stratum=4, precision=-22, rootdelay=22.078, rootdisp=12.24, refid=10.0.1.4, reftime=ebb797c6.30fd52ad 2025-04-26T17:35:02.191Z, tc=7, peer=17768, offset=0.169353, frequency=-9.887756, sys_jitter=0.267779, clk_jitter=1.174071, clock=ebb79a0b.e6bf007b 2025-04-26T17:44:43.901Z, processor="aarch64", system="Linux/6.12.20+rpt-rpi-v8", version="ntpd ntpsec-1.2.2", clk_wander=0.095489, tai=37, leapsec="2017-01-01T00:00Z", expire="2025-12-28T00:00Z", mintc=0
+associd=0 status=0015 leap_none, sync_unspec, 1 event, clock_sync, leap=00, stratum=4, precision=-22, rootdelay=22.078, rootdisp=12.24, refid=10.0.1.4, reftime=ebb797c6.30fd52ad 2025-04-26T17:35:02.191Z, tc=7, peer=17768, offset=0.169353, frequency=-9.887756, sys_jitter=0.267779, clk_jitter=1.174071, clock=ebb79a0b.e6bf007b 2025-04-26T17:44:43.901Z, processor="aarch64", system="Linux/6.12.20+rpt-rpi-v8", version="ntpd ntpsec-1.2.2", clk_wander=0.095489, tai=37, leapsec="2017-01-01T00:00Z", expire="2025-12-28T00:00Z", mintc=0
 
 ## ntpq -c sysinfo
 
 ## References
 
 - [Debugging Reference Clock Drivers](https://www.ntp.org/documentation/4.2.8-series/rdebug/)
-- 
+- [ntpq](https://www.ntp.org/documentation/4.2.8-series/ntpq/)
+- ntp, [Event Messages and Status Words](https://www.ntp.org/documentation/4.2.8-series/decode/)
