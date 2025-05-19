@@ -60,14 +60,17 @@ Similarly for the poll setting on Chrony:
 
 ### mindist, [ntpsec](https://docs.ntpsec.org/latest/miscopt.html)
 
-For NTP servers with reference clocks, we typically have one low precision driver (NMEA) as well as one very high precision driver (PPS). In order for PPS to **remain** active, it _must_ have a peer to number the seconds. There's two ways to avoid losing our peer:
+For NTP refclock sources without PPS (cheap USB GPS), relaxing mindist to 0.05 (50 ms) can allow a GPS source to not get rejected as a peer.
 
-1. have more than one source with 'prefer'
-2. lower mindist from the default .001
-
-This graph captures a NMEA sentence wandering out of the zoo with no other peer available.
+For NTP servers with a well-configured GNSS reference clock, the NMEA source is typically within 0.050 seconds and the PPS source is typically within .000005 seconds. In order for PPS to **remain** active, it _must_ have a reliable peer to number the seconds. The following graph shows what losing the PPS peer looks like when the NMEA source wanders out of the zoo with no other peer available.
 
 <img src="https://byo-ntp.github.io/recipes/img/docs/prefer-or-mindist.png" width="600px">
+
+Ways to avoid losing our peer are:
+
+1. flag the PPS source with `prefer` ([NTPsec only](https://docs.ntpsec.org/latest/ntpsec.html))
+2. designate more than one reliable source with 'prefer'
+3. lower `mindist` from the default .001 ms to .05
 
 ## References
 

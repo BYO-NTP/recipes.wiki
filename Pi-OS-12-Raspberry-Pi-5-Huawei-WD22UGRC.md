@@ -98,7 +98,7 @@ Install your preferred NTP daemon. Then add the refclock line(s) below to the co
 | Daemon | install | config file |
 | ------ | ------- | ----------- |
 | chrony | [chrony](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-chrony) | /etc/chrony/chrony.conf |
-| NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-ntpsec) | /etc/ntpsec/ntp.conf |
+| NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec) | /etc/ntpsec/ntp.conf |
 | ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-ntp)       | /etc/ntp.conf |
 
 ### chrony

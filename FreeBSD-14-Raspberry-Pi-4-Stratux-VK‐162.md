@@ -18,7 +18,7 @@ Install your preferred NTP daemon. Then add the refclock line(s) below to the co
 | Daemon | install | config file |
 | ------ | ------- | ----------- |
 | chrony | [chrony](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-chrony) | /usr/local/etc/chrony.conf |
-| NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-ntpsec) | /usr/local/etc/ntp.conf |
+| NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec) | /usr/local/etc/ntp.conf |
 | ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-ntp) | /etc/ntp.conf |
 
 ### chrony
@@ -30,7 +30,7 @@ refclock SHM 0 refid NMEA offset 0.054 precision 1e-1 poll 4 trust
 ### NTPsec, [NMEA driver](https://docs.ntpsec.org/latest/driver_nmea.html)
 
 ```
-refclock nmea mode 8 stratum 10 baud 115200 time2 0.054 path /dev/cuaU0
+refclock nmea mode 8 stratum 10 baud 115200 time2 0.054
 ```
 
 ### ntp

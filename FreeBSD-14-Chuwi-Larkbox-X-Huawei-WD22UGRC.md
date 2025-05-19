@@ -99,7 +99,7 @@ Install your preferred [NTP daemon](https://github.com/BYO-NTP/recipes/wiki/ntpd
 | Daemon | install | config file |
 | ------ | ------- | ----------- |
 | chrony | [chrony](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-chrony) | /usr/local/etc/chrony.conf |
-| NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-ntpsec) | /usr/local/etc/ntp.conf |
+| NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec) | /usr/local/etc/ntp.conf |
 | ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-ntp) | /etc/ntp.conf |
 
 
@@ -110,11 +110,11 @@ refclock SHM 0 refid NMEA offset 0.140 precision 0.02
 refclock PPS /dev/pps0 refid PPS lock NMEA trust poll 2
 ```
 
-### NTPsec, [NMEA driver](https://docs.ntpsec.org/latest/driver_nmea.html)
+### NTPsec, driver [NMEA](https://docs.ntpsec.org/latest/driver_nmea.html)
 
 ```
-refclock nmea refid NMEA prefer mode 8 baud 115200 time2 0.135
-refclock pps  refid PPS minpoll 4 maxpoll 4 time1 0.101
+refclock nmea refid NMEA time2 0.135 minpoll 4 maxpoll 4 prefer mode 8 baud 115200
+refclock pps  refid PPS  time1 0.101 minpoll 4 maxpoll 4 prefer
 ```
 
 ### ntp

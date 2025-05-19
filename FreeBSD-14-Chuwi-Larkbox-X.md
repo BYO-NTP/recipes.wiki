@@ -42,6 +42,16 @@ The 2.5Gb NIC will be recognized with the newer driver:
 pkg install -y realtek-re-kmod
 sysrc -f /boot/loader.conf if_re_load="YES"
 sysrc -f /boot/loader.conf if_re_name="/boot/modules/if_re.ko"
+
+DISABLED="($grep ^ifconfig_re0= /etc/rc.conf | grep txsum")
+if [ -z "$DISABLED" ]; then
+  sed -i '' -e '/^ifconfig_re0=/ s/"$/ -rxcsum -txcsum -tso4 -lro"/' /etc/rc.conf
+fi
+
+DISABLED="$(grep ^ifconfig_re0_ipv6 /etc/rc.conf | grep sum6)"
+if [ -z "$DISABLED" ]; then
+  sed -i '' -e '/^ifconfig_re0_ipv6/ s/"$/ -rxcsum6 -txcsum6 -tso6"/' /etc/rc.conf
+fi
 ```
 
 ### update

@@ -67,45 +67,50 @@ source 0 - assert 1747026176.000000660, sequence: 4757 - clear  1747023968.10002
 ^C
 ```
 
-## 5. Install and Configure a NTP daemon
+
+### chrony, [drivers](https://chrony-project.org/doc/4.6.1/chrony.conf.html)
+
+```sh
+export NTP_REFCLOCKS=$(cat <<EO_CHRONY
+refclock SHM 0 refid NMEA offset 0.057 precision .02
+refclock PPS /dev/pps0 refid PPS lock NMEA poll 2 precision 3e-6 trust
+EO_CHRONY
+)
+```
+
+### NTPsec, drivers [NMEA](https://docs.ntpsec.org/latest/driver_nmea.html) & [PPS](https://docs.ntpsec.org/latest/driver_pps.html)
+
+```sh
+export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
+refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.052 prefer mode 8 baud 115200
+refclock pps  refid PPS  minpoll 1 maxpoll 2
+EO_NTPSEC
+)
+```
+
+### ntp, drivers [NMEA](https://www.ntp.org/documentation/drivers/driver20/) & [PPS](https://www.ntp.org/documentation/drivers/driver22/)
+
+```sh
+export NTP_REFCLOCKS=$(cat <<EO_NTP
+server 127.127.20.0 minpoll 4 maxpoll 4 mode 88 prefer
+fudge 127.127.20.0 refid NMEA time2 0.115 minjitter 0.003
+
+server 127.127.22.0 minpoll 4 maxpoll 4
+fudge 127.127.22.0 refid PPS
+EO_NTP
+)
+```
+
+## 6. Install and Configure a NTP daemon
 
 Install your preferred NTP daemon. Then add the refclock line(s) below to the corresponding config file.
 
 | Daemon | install | config file |
 | ------ | ------- | ----------- |
 | chrony | [chrony](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-chrony) | /etc/chrony/chrony.conf |
-| NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-ntpsec) | /etc/ntpsec/ntp.conf |
+| NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec) | /etc/ntpsec/ntp.conf |
 | ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-ntp)       | /etc/ntp.conf |
 
-### chrony
-
-```
-# SHM & PPS, https://chrony-project.org/doc/4.6.1/chrony.conf.html
-refclock SHM 0 refid NMEA offset 0.057 precision .02
-refclock PPS /dev/pps0 refid PPS lock NMEA poll 2 precision 3e-6 trust
-```
-
-### NTPsec
-
-```
-# NMEA, https://docs.ntpsec.org/latest/driver_nmea.html
-refclock nmea refid NMEA prefer mode 8 time2 0.050 baud 115200 minpoll 2 maxpoll 4
-
-# https://docs.ntpsec.org/latest/driver_pps.html
-refclock pps  refid PPS minpoll 2 maxpoll 4
-```
-
-### ntp
-
-```
-# NMEA, https://www.ntp.org/documentation/drivers/driver20/
-server 127.127.20.0 mode 88 minpoll 4 maxpoll 4 prefer
-fudge 127.127.20.0 refid NMEA time2 0.115 minjitter 0.003
-
-# PPS, https://www.ntp.org/documentation/drivers/driver22/
-server 127.127.22.0 minpoll 4 maxpoll 4
-fudge 127.127.22.0 refid PPS
-```
 
 ## References
 
