@@ -1,5 +1,3 @@
-## ntpq
-
 ### LEGEND for `ntpq -c peers`
 
 <table>
