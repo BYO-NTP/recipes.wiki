@@ -32,7 +32,7 @@ Welcome to $(hostname)!
 For a great shell, try a well-configured `zsh`:
 
 ```sh
-curl -sS https://raw.githubusercontent.com/BYO-NTP/recipes/refs/heads/master/tools/zsh/install.sh | sh
+curl -sS https://byo-ntp.github.io/tools/zsh/install.sh | sh
 ```
 
 ## UPDATE

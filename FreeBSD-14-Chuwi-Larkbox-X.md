@@ -89,7 +89,7 @@ pkg upgrade -y
 ### Install and pimp out zsh (just a little)
 
 ```sh
-curl -sS https://github.com/BYO-NTP/recipes/tree/master/tools/zsh/install.sh | sh
+curl -sS https://byo-ntp.github.io/tools/zsh/install.sh | sh
 ```
 
 ### Add ports

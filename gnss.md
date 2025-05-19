@@ -60,12 +60,14 @@ This site defines accuracy as the most inaccurate reading measured during a 12 h
   a. for chrony, use 'noselect'
   b. time1 = time2 = 0.0
   c. collect data for 1+ hours
-4. run [ntp-offset.sh](https://raw.githubusercontent.com/BYO-NTP/recipes/refs/heads/master/tools/ntp-offset.sh) to calculate the correct values:
+4. run [ntp-offset.sh](https://github.com/BYO-NTP/recipes/wiki/offset) to calculate the correct values.
+
 
 ```sh
 ➜ ./ntp-offset.sh PPS
 Calculating offset for PPS in /var/log/ntp/peerstats
 -101.659 ms
+
 ➜ ./ntp-offset.sh NMEA
 Calculating offset for NMEA in /var/log/ntp/peerstats
 -135.343 ms

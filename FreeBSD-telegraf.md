@@ -2,8 +2,7 @@
 
 ```sh
 export INFLUX_DB_HOST="" # set this!
-TOOLS_URI="https://raw.githubusercontent.com/BYO-NTP/recipes/refs/heads/master/tools"
-fetch -o - "$TOOLS_URI/telegraf/install.sh" | sh
+fetch -o - "https://byo-ntp.github.io/tools/telegraf/install.sh" | sh
 ```
 
 Run the temperature.sh script and see many of cpu, cpu frequency, disk, and gpu work:

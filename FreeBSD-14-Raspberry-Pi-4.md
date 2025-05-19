@@ -53,7 +53,7 @@ kill -HUP 1
 For a great shell, try a well-configured `zsh`:
 
 ```sh
-fetch -o - https://raw.githubusercontent.com/BYO-NTP/recipes/refs/heads/master/tools/zsh/install.sh | sh
+fetch -o - https://byo-ntp.github.io/tools/zsh/install.sh | sh
 ```
 
 Add this to config.txt so my HD KVM switch works better:

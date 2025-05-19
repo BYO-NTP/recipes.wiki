@@ -53,19 +53,8 @@ Not bad!
 
 Now, let it run for a hour and see how close your build is to the referenced one:
 
-```sh
-cd
-curl -O https://raw.githubusercontent.com/BYO-NTP/recipes/refs/heads/master/tools/ntp-offset.sh
-chmod 755 ntp-offset.sh
+1. Measure your [offset](https://github.com/BYO-NTP/recipes/wiki/offset)
 
-🌀 ➜ ./ntp-offset.sh PPS
-Calculating offset for PPS in /var/log/chrony/statistics.log
-0.0100531 ms
-
-🌀 ➜ ./ntp-offset.sh NMEA
-Calculating offset for NMEA in /var/log/chrony/statistics.log
--1.23626 ms
-```
 
 Again, not bad!
 

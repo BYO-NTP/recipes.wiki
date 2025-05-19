@@ -2,8 +2,7 @@
 
 ```sh
 export INFLUX_DB_HOST="" # set this!
-TOOLS_URI="https://raw.githubusercontent.com/BYO-NTP/recipes/refs/heads/master/tools"
-curl -sS "$TOOLS_URI/telegraf/install.sh" | sh
+curl -sS "https://byo-ntp.github.io/tools/telegraf/install.sh" | sh
 ```
 
 ## ADMIRE

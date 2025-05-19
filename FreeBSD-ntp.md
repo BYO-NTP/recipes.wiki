@@ -56,12 +56,10 @@ Do we really want to run ntpd as root? It depends.
 - [ntpq](https://github.com/BYO-NTP/recipes/wiki/ntpq)
 - [telegraf](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-telegraf)
 
-# after an hour...
-```sh
-fetch https://raw.githubusercontent.com/BYO-NTP/recipes/refs/heads/master/tools/ntp-offset.sh
-chmod 755 ntp-offset.sh
-./ntp-offset.sh ...
-```
+## After an hour
+
+Measure your [offset](https://github.com/BYO-NTP/recipes/wiki/offset)
+
 
 ## OPTIMIZE
 
