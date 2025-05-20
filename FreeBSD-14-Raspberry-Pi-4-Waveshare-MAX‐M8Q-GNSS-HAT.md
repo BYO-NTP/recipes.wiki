@@ -86,7 +86,44 @@ gpiopps0: PPS input on gpio0 pin 18
 uart0: <PrimeCell UART (PL011)> mem 0x7e201000-0x7e2011ff irq 16 on simplebus0
 ```
 
-## 7. Install and Configure a ntp daemon
+## 7. save your refclock config
+
+### chrony, [drivers](https://chrony-project.org/doc/4.6.1/chrony.conf.html)
+
+```sh
+export NTP_REFCLOCKS=$(cat <<EO_CHRONY
+refclock SHM 0         refid NMEA precision 0.02 offset 0.052 noselect
+refclock PPS /dev/pps0 refid PPS  precision 4e-6 lock NMEA poll 2 trust
+EO_CHRONY
+)
+```
+
+### NTPsec, [NMEA](https://docs.ntpsec.org/latest/driver_nmea.html), [PPS](https://docs.ntpsec.org/latest/driver_pps.html)
+
+```sh
+export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
+refclock nmea refid NMEA minpoll 4 maxpoll 4 time2 0.108 baud 115200 mode 8 prefer
+refclock pps  refid PPS  minpoll 1 maxpoll 2 time1 0.0
+EO_NTPSEC
+)
+```
+
+### ntp
+
+### ntp, [NMEA](https://www.ntp.org/documentation/drivers/driver20/), [PPS](https://www.ntp.org/documentation/drivers/driver22/)
+
+```sh
+export NTP_REFCLOCKS=$(cat <<EO_NTP
+server 127.127.20.0 minpoll 4 maxpoll 4 mode 88 prefer
+fudge 127.127.20.0 refid NMEA time2 0.115
+
+server 127.127.22.0 minpoll 4 maxpoll 4
+fudge 127.127.22.0 refid PPS time1 0.0
+EO_NTP
+)
+```
+
+## 8. Install and Configure a ntp daemon
 
 Install your preferred NTP daemon. Then add the refclock line(s) below to the corresponding config file.
 
@@ -96,35 +133,6 @@ Install your preferred NTP daemon. Then add the refclock line(s) below to the co
 | NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec) | /usr/local/etc/ntp.conf |
 | ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-ntp) | /etc/ntp.conf |
 
-### chrony
-
-```
-# SHM & PPS, https://chrony-project.org/doc/4.6.1/chrony.conf.html
-refclock SHM 0         refid NMEA precision 0.02 offset 0.052 noselect
-refclock PPS /dev/pps0 refid PPS  precision 4e-6 lock NMEA poll 2 trust
-```
-
-### NTPsec
-
-```
-# NMEA, https://docs.ntpsec.org/latest/driver_nmea.html
-refclock nmea refid NMEA mode 8 prefer minpoll 4 maxpoll 4 time2 0.108 baud 115200 path /dev/cuau0
-
-# PPS, https://docs.ntpsec.org/latest/driver_pps.html
-refclock pps  refid PPS  minpoll 1 maxpoll 4 time1 0.0 ppspath /dev/pps0
-```
-
-### ntp
-
-```
-# NMEA, https://www.ntp.org/documentation/drivers/driver20/
-server 127.127.20.0 mode 88 prefer minpoll 4 maxpoll 4
-fudge 127.127.20.0 refid NMEA time2 0.115
-
-# PPS, https://www.ntp.org/documentation/drivers/driver22/
-server 127.127.22.0 minpoll 4 maxpoll 4
-fudge 127.127.22.0 refid PPS time1 0.0
-```
 
 ## References
 

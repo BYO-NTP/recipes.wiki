@@ -1,1 +1,0 @@
-Full instructions are [on Phil Randal's blog](https://www.philrandal.co.uk/blog/archives/2019/04/entry_213.html).

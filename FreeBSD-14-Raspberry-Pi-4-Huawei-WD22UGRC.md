@@ -23,10 +23,8 @@ Pins: 1 ANT 3V3, 2 3V3/VCC, 3 TXD, 4 NC, 5 RXD, 6 TP1/1PPS, 7 NC TP2, 8 GND
 And this photo shows it all wired up:
 
 
-
 - https://pinout.xyz/pinout/uart
-- 
-
+-
 
 
 ## 3. Program the LEA-M8T unit
@@ -140,7 +138,52 @@ Add the `ntpd` user to the `dialer` group, to grant permission to access the ser
 pw groupmod dialer -m ntpd
 ```
 
-## 6. Install and Configure a ntp daemon
+## 6. save your refclock config
+
+### chrony
+
+```sh
+export NTP_REFCLOCKS=$(cat <<EO_CHRONY
+refclock SHM 0 refid NMEA offset 0.140 precision 0.02
+refclock PPS /dev/pps0 refid PPS lock NMEA trust poll 2 precision 4e-7
+EO_CHRONY
+)
+```
+
+### NTPsec, [NMEA driver](https://docs.ntpsec.org/latest/driver_nmea.html)
+
+```sh
+export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
+refclock nmea refid NMEA minpoll 4 maxpoll 4 time2 0.135 prefer mode 8 baud 115200
+refclock pps  refid PPS  minpoll 4 maxpoll 4 time1 0.101
+EO_NTPSEC
+)
+```
+
+### ntp
+
+```sh
+export NTP_REFCLOCKS=$(cat <<EO_NTP
+server 127.127.20.0 minpoll 4 maxpoll 4 mode 88 prefer
+fudge  127.127.20.0 refid NMEA time2 0.134 minjitter 0.3
+
+server 127.127.22.0 minpoll 4 maxpoll 4
+fudge  127.127.22.0 refid PPS time1 0.098 minjitter 0.01
+EO_NTP
+)
+```
+
+Alternatively, using the GPSD-NG driver:
+
+```sh
+export NTP_REFCLOCKS=$(cat <<EO_NTPNG
+server 127.127.46.0 mode 1 prefer
+fudge 127.127.46.0 refid PPS time1 0.0 time2 0.120 stratum 6
+EO_NTPNG
+)
+```
+
+## 7. Install and Configure a ntp daemon
 
 Install your preferred [NTP daemon](https://github.com/BYO-NTP/recipes/wiki/ntpd). Then add the refclock line(s) below to the corresponding config file.
 
@@ -151,38 +194,7 @@ Install your preferred [NTP daemon](https://github.com/BYO-NTP/recipes/wiki/ntpd
 | ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-ntp) | /etc/ntp.conf |
 
 
-### chrony
-
-```
-refclock SHM 0 refid NMEA offset 0.140 precision 0.02
-refclock PPS /dev/pps0 refid PPS lock NMEA trust poll 2 precision 4e-7
-```
-
-### NTPsec, [NMEA driver](https://docs.ntpsec.org/latest/driver_nmea.html)
-
-```
-refclock nmea refid NMEA prefer mode 8 baud 115200 time2 0.135
-refclock pps  refid PPS minpoll 4 maxpoll 4 time1 0.101
-```
-
-### ntp
-
-```
-server 127.127.20.0 mode 88 prefer minpoll 4 maxpoll 4
-fudge  127.127.20.0 refid NMEA time2 0.134 minjitter 0.3
-
-server 127.127.22.0 minpoll 4 maxpoll 4
-fudge  127.127.22.0 refid PPS time1 0.098 minjitter 0.01
-```
-
-Alternatively, using the GPSD-NG driver:
-
-```
-server 127.127.46.0 mode 1 prefer
-fudge 127.127.46.0 refid PPS time1 0.0 time2 0.120 stratum 6
-```
-
-## 7. Monitor it
+## 8. Monitor it
 
 I use [telegraf](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-telegraf) + influxdb + grafana.
 

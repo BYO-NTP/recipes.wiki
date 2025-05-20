@@ -74,7 +74,7 @@ udevadm control --reload-rules
 udevadm trigger
 ```
 
-## 5. Verify PPS is working:
+## 5. Verify PPS is working
 
 ```sh
 apt install -y pps-tools
@@ -98,7 +98,7 @@ source 0 - assert 1747026176.000000660, sequence: 4757 - clear  1747023968.10002
 ^C
 ```
 
-## 6. store your config
+## 6. save your refclock config
 
 ### chrony, [drivers](https://chrony-project.org/doc/4.6.1/chrony.conf.html)
 
@@ -110,18 +110,17 @@ EO_CHRONY
 )
 ```
 
-### NTPsec, [NMEA](https://docs.ntpsec.org/latest/driver_nmea.html), [PPS](https://docs.ntpsec.org/latest/driver_pps.html)
+### NTPsec, driver [NMEA](https://docs.ntpsec.org/latest/driver_nmea.html), [PPS](https://docs.ntpsec.org/latest/driver_pps.html)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
-refclock nmea refid NMEA minpoll 2 maxpoll 4 prefer mode 8 baud 115200 time2 0.125
-refclock pps  refid PPS  minpoll 2 maxpoll 4
+refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.125 prefer mode 8 baud 115200
+refclock pps  refid PPS  minpoll 1 maxpoll 2
 EO_NTPSEC
 )
-curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```
 
-### ntp, [NMEA](https://www.ntp.org/documentation/drivers/driver20/), [PPS](https://www.ntp.org/documentation/drivers/driver22/)
+### ntp, driver [NMEA](https://www.ntp.org/documentation/drivers/driver20/), [PPS](https://www.ntp.org/documentation/drivers/driver22/)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP
@@ -134,7 +133,7 @@ EO_NTP
 )
 ```
 
-## 6. Install and Configure a NTP daemon
+## 7. Install and Configure a NTP daemon
 
 Install your preferred NTP daemon. Then add the refclock line(s) below to the corresponding config file.
 
