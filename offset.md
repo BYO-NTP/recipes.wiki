@@ -21,7 +21,6 @@ No matching records
 ### After at least an hour
 
 ```sh
-cd
 🌀 ➜ ./ntp-offset.sh PPS
 Calculating offset for PPS in /var/log/chrony/statistics.log
 0.0100531 ms
