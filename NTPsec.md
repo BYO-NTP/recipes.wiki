@@ -57,7 +57,10 @@ make install clean
 
 ### Linux build from source
 
-Current state: FUBAR. After installing the newer NTPsec, it won't work with ntpq due to the python library version mismatches.
+Current state: FUBAR. After installing the newer NTPsec, it won't work with ntpq due to the python library version mismatches. Which is dreadfully difficult if you want to:
+
+- build NTPsec with the gpsd JSON driver. 😮‍💨
+- build NTPsec newer than 1.2.2 (2022-12-28) in 2025
 
 ```sh
 git clone --depth=1 https://github.com/ntpsec/ntpsec.git

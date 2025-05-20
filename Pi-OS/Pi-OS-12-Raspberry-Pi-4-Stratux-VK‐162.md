@@ -2,6 +2,21 @@
 
 ## 2. Plug the VK-162 into a USB port
 
+- symlink /dev/ttyACM0 to /dev/gps0
+- configure the USB serial port for low latency
+
+```sh
+apt install -y setserial
+/bin/setserial /dev/ttyACM0 low_latency
+cat > /etc/udev/rules.d/10-gps.rules <<EOL
+KERNEL=="ttyACM0", SYMLINK+="gps0", GROUP="dialout", MODE="0660"
+KERNEL=="ttyACM0", RUN+="/bin/setserial /dev/ttyACM0 low_latency"
+EOL
+
+udevadm control --reload-rules
+udevadm trigger
+```
+
 ## 3. save your refclock config
 
 ### chrony, [drivers](https://chrony-project.org/doc/4.6.1/chrony.conf.html)
@@ -38,6 +53,6 @@ Install a NTP daemon. Then add the refclock line(s) below to the corresponding c
 
 | Daemon | install | config file |
 | ------ | ------- | ----------- |
-| chrony | [chrony](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-chrony) | /etc/chrony/chrony.conf |
+| chrony | [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony) | /etc/chrony/chrony.conf |
 | NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec) | /etc/ntpsec/ntp.conf |
-| ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-ntp)       | /etc/ntp.conf |
+| ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp)       | /etc/ntp.conf |

@@ -37,33 +37,51 @@ curl -sS https://byo-ntp.github.io/tools/zsh/install.sh | sh
 
 ## OPTIMIZE
 
-If you aren't using bluetooth & WiFi, disable them entirely.
+```sh
+systemctl disable systemd-timesyncd.service
+```
+
+If you aren't using bluetooth, disable it entirely.
 
 ```sh
-for i in avahi-daemon alsa-state bluetooth triggerhappy hciuart; do
-	systemctl disable $i.service; systemctl stop $i.service;
+for i in alsa-state bluetooth triggerhappy hciuart; do
+	systemctl stop $i.service; systemctl disable $i.service
 done
 
-apt purge -y bluez bluez-firmware modemmanager wpasupplicant
-apt autoremove -y
-
+apt purge -y bluez bluez-firmware modemmanager
 grep -q '^dtoverlay=disable-bt' /boot/firmware/config.txt \
   || echo 'dtoverlay=disable-bt' >> /boot/firmware/config.txt
+```
 
+If you aren't using Wifi, banish it too:
+
+```sh
+apt purge -y wpasupplicant
 grep -q '^dtoverlay=disable-wifi' /boot/firmware/config.txt \
   || echo 'dtoverlay=disable-wifi' >> /boot/firmware/config.txt
+```
 
+Disable audio too:
 
-# disable audio
+```sh
 grep -q audio=on /boot/firmware/config.txt \
   && sed -i -e 's/audio=on/audio=off/' /boot/firmware/config.txt
+```
+
+Since this is a server with a static IP, we don't need Zeroconf:
+
+```sh
+systemctl disable avahi-daemon.service
+systemctl stop avahi-daemon.service
+purge -y avahi-daemon
 ```
 
 ## UPDATE
 
 ```sh
+apt autoremove -y
 apt update && apt -y upgrade
-apt autoremove
+apt autoremove -y
 ```
 
 ## References

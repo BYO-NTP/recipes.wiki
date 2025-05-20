@@ -5,7 +5,9 @@
 - configure your GNSS receiver to speak at 115200 baud.
   - unless using an ancient server, ignore the ntp overflow warnings
   - to prevent [gpsd](https://github.com/BYO-NTP/recipes/wiki/gpsd) from slowing it to 9600 baud, be sure to use `--passive`
-- if you can, configure it to only send RMC & ZDA messages.
+- if you can, configure it to only send necessary messages:
+  - with chrony + gpsd, at least RMC & ZDA messages
+  - for ntp or NTPsec, just ZDA
   - the rest are fun and interesting, but don't improve timekeeping
 - it it's a u-blox that ends with T (🎉), perform a Time Survey In.
 - enable the constellations optimal for your part of the world.
@@ -44,7 +46,8 @@ This site defines accuracy as the most inaccurate reading measured during a 12 h
 ## Optimizing
 
 - Conor Robinson, [Raspberry Pi NTP server](https://conorrobinson.ie/raspberry-pi-ntp-server-part-6/)
-
+- Pi 5 CPU GOVERNOR="performance". Other than boosting my CPU temperature from 42ºC to 52ºC, this did not reduce the PPS oscillations I see hovering around +/-5 µs. For reference, my homelab is in a sub-soil basement with very stable ambient temperatures.
+- nohz=off made no difference at all.
 
 ## HOWTO
 
@@ -103,4 +106,4 @@ oPPS(0)          .PPS.            0 l    1   16  377    0.000   +0.375   0.151
 
 - Phil Randal, [A Raspberry Pi Stratum 1 NTP Server](https://www.philrandal.co.uk/blog/archives/2019/04/entry_213.html)
 - [Advanced Ublox M8 tuning](https://github.com/tiagofreire-pt/rpi_uputronics_stratum1_chrony/blob/main/steps/advanced_ublox_m8_tuning.md)
-- 
+- pinout.xyz, [GPS boards](https://pinout.xyz/boards/#type=GPS)

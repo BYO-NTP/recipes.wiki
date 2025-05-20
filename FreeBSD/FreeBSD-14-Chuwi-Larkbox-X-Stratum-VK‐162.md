@@ -28,7 +28,7 @@ EO_CHRONY
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
-refclock nmea refid NMEA mode 8 minpoll 3 maxpoll 4 time2 0.051 baud 115200
+refclock nmea refid NMEA mode 8 minpoll 3 maxpoll 4 time2 0.051 baud 115200 prefer
 EO_NTPSEC
 )
 ```
@@ -43,14 +43,13 @@ EO_NTP
 )
 ```
 
-
 ## 5. Install and Configure a ntp daemon
 
 Install your preferred NTP daemon. Then add the refclock line(s) below to the corresponding config file.
 
 | Daemon | install | config file |
 | ------ | ------- | ----------- |
-| chrony | [chrony](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-chrony) | /usr/local/etc/chrony.conf |
+| chrony | [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony) | /usr/local/etc/chrony.conf |
 | NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec) | /usr/local/etc/ntp.conf |
-| ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-ntp) | /etc/ntp.conf |
+| ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp) | /etc/ntp.conf |
 

@@ -1,40 +1,38 @@
 ## INSTALL
 
-Install [gpsd](https://github.com/BYO-NTP/recipes/wiki/gpsd)
+### 1. Install [gpsd](https://github.com/BYO-NTP/recipes/wiki/gpsd)
 
-Install chrony:
+### 2. Install chrony
 
 ```sh
-test -d /etc/chrony || mkdir /etc/chrony
-test -d /var/log/chrony || mkdir /var/log/chrony
+pkg install -y chrony  # FreeBSD
 
-cat > /etc/chrony/chrony.conf <<EOCR
-server 1.pool.ntp.org iburst
-server 2.pool.ntp.org iburst
-server 3.pool.ntp.org
-
-# REFCLOCK(s) here
-
-keyfile /etc/chrony/chrony.keys
-driftfile /var/lib/chrony/chrony.drift
-ntsdumpdir /var/lib/chrony
-
-log tracking measurements statistics
-logdir /var/log/chrony
-
-maxupdateskew 100.0
-rtcsync
-makestep 1 3
-leapsectz right/UTC
-EOCR
-
-apt install -y chrony
-chown _chrony:_chrony /var/log/chrony
-service chrony restart
+apt install -y chrony  # Linux
 ```
 
+## CONFIGURE
 
-## TEST
+```sh
+curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
+```
+
+## START
+
+```sh
+service chronyd start  # FreeBSD
+
+service chrony restart # Linux
+```
+
+## VERIFY
+
+```sh
+chronyc tracking
+chronyc sources
+chronyc sourcestats
+```
+
+Tip: add `-v` to show a legend
 
 After adding the REFCLOCK line(s) and restarting chrony, see what chrony thinks of the new refclock:
 
@@ -64,3 +62,4 @@ Again, not bad!
 - [chrony.conf](https://chrony-project.org/doc/4.6.1/chrony.conf.html)
 - [NTP Pool Project](https://www.ntppool.org/en/use.html)
 - https://austinsnerdythings.com/2025/02/14/revisiting-microsecond-accurate-ntp-for-raspberry-pi-with-gps-pps-in-2025/
+- [Chronos Redux: On FreeBSD](https://srfilipek.medium.com/chronos-redux-on-freebsd-df79bc109c3f)

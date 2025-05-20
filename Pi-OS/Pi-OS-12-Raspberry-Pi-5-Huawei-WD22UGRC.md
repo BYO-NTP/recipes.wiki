@@ -53,21 +53,14 @@ In the **Interfacing Options** menu, choose **Serial Port**. Answer the question
 
 Reference: adafruit [pi-setup instructions](https://learn.adafruit.com/adafruit-ultimate-gps-hat-for-raspberry-pi/pi-setup)
 
-After rebooting, decrease the serial latency
+After rebooting, symlink /dev/ttyAMA0 to /dev/gps0 and configure the serial port for low latency.
 
 ```sh
 apt install -y setserial
 /bin/setserial /dev/ttyAMA0 low_latency
-cat > /etc/udev/rules.d/gps.rules <<EOR
-KERNEL=="ttyAMA0", RUN+="/bin/setserial /dev/ttyAMA0 low_latency"
-EOR
-```
-
-symlink /dev/ttyAMA0 to /dev/gps0
-
-```sh
-cat > /etc/udev/rules.d/99-gps.rules <<EOL
+cat > /etc/udev/rules.d/10-gps.rules <<EOL
 KERNEL=="ttyAMA0", SYMLINK+="gps0", GROUP="dialout", MODE="0660"
+KERNEL=="ttyAMA0", RUN+="/bin/setserial /dev/ttyAMA0 low_latency"
 EOL
 
 udevadm control --reload-rules
@@ -139,9 +132,9 @@ Install your preferred NTP daemon. Then add the refclock line(s) below to the co
 
 | Daemon | install | config file |
 | ------ | ------- | ----------- |
-| chrony | [chrony](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-chrony) | /etc/chrony/chrony.conf |
+| chrony | [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony) | /etc/chrony/chrony.conf |
 | NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec) | /etc/ntpsec/ntp.conf |
-| ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-ntp)       | /etc/ntp.conf |
+| ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp)       | /etc/ntp.conf |
 
 
 ## References

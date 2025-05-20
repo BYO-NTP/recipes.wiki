@@ -2,9 +2,26 @@
 
 ## 2. Plug the VK-162 into a available USB port
 
+When you plug in a USB device, FreeBSD emits a couple lines of text to the console and dmesg:
+
+```sh
+😈 ~ ❯ dmesg | grep -i gps
+ugen1.6: <u-blox AG - www.u-blox.com u-blox 7 - GPS/GNSS Receiver> at usbus1
+umodem0: <u-blox AG - www.u-blox.com u-blox 7 - GPS/GNSS Receiver, class 2/0, rev 1.10/1.00, addr 5> on usbus1
+```
+
+The device was attached with the `umodem` driver so we can read the docs for [umodem](https://man.freebsd.org/cgi/man.cgi?query=umodem&apropos=0&sektion=4&manpath=FreeBSD+14.2-RELEASE&arch=default&format=html) and determine that the USB device was attached at `/dev/cuaU*`.
+
+```sh
+😈 ➜ ls /dev/cuaU* 
+/dev/cuaU0      /dev/cuaU0.init /dev/cuaU0.lock
+```
+
+And there it is!
+
 ## 3. Set up /dev/gps0
 
-Create devfs links so that our NTP daemons and gpsd do not need any special configuration:
+Create devfs links so that our NTP daemons and maybe gpsd can find the GPS without any special configuration:
 
 ```sh
 grep -q gps0 /etc/devfs.conf || echo 'link    cuaU0 gps0' >> /etc/devfs.conf
@@ -26,7 +43,7 @@ EO_CHRONY
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
-refclock nmea mode 8 stratum 10 baud 115200 time2 0.054
+refclock nmea mode 8 baud 115200 time2 0.054 prefer
 EO_NTPSEC
 )
 ```
@@ -47,12 +64,16 @@ Install your preferred NTP daemon. Then add the refclock line(s) below to the co
 
 | Daemon | install | config file |
 | ------ | ------- | ----------- |
-| chrony | [chrony](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-chrony) | /usr/local/etc/chrony.conf |
+| chrony | [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony) | /usr/local/etc/chrony.conf |
 | NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec) | /usr/local/etc/ntp.conf |
-| ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-ntp) | /etc/ntp.conf |
+| ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp) | /etc/ntp.conf |
 
-## 6. Compare
+
+## REFERENCES
+
+- FreeBSD [umodem](https://man.freebsd.org/cgi/man.cgi?query=umodem&apropos=0&sektion=4&manpath=FreeBSD+14.2-RELEASE)
 
 These are typical results over a 12-hour period. 
 
 <img src="https://byo-ntp.github.io/recipes/img/VK-162/chuwi-bsd-u7-sec.png">
+

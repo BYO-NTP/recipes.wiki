@@ -40,18 +40,29 @@ The 2.5Gb NIC will be recognized with the newer driver:
 
 ```sh
 pkg install -y realtek-re-kmod
-sysrc -f /boot/loader.conf if_re_load="YES"
-sysrc -f /boot/loader.conf if_re_name="/boot/modules/if_re.ko"
+cat >> /boot/loader.conf <<EOSYS
+if_re_load="YES"
+if_re_name="/boot/modules/if_re.ko"
+hw.re.max_rx_mbuf_sz="2048"
+EOSYS
 
 DISABLED="($grep ^ifconfig_re0= /etc/rc.conf | grep txsum")
 if [ -z "$DISABLED" ]; then
-  sed -i '' -e '/^ifconfig_re0=/ s/"$/ -rxcsum -txcsum -tso4 -lro"/' /etc/rc.conf
+  ifconfig re0 -rxcsum -txcsum -rxcsum6 -txcsum6
+  ifconfig re1 -rxcsum -txcsum -rxcsum6 -txcsum6
+  sed -i '' -e '/^ifconfig_re0=/ s/"$/ -rxcsum -txcsum -lro"/' /etc/rc.conf
 fi
 
 DISABLED="$(grep ^ifconfig_re0_ipv6 /etc/rc.conf | grep sum6)"
 if [ -z "$DISABLED" ]; then
-  sed -i '' -e '/^ifconfig_re0_ipv6/ s/"$/ -rxcsum6 -txcsum6 -tso6"/' /etc/rc.conf
+  sed -i '' -e '/^ifconfig_re0_ipv6/ s/"$/ -rxcsum6 -txcsum6"/' /etc/rc.conf
 fi
+```
+
+### disable wifi
+
+```sh
+sysrc devmatch_blocklist="if_iwlwifi iwlwifi if_iwlwifi-Qu-b0-hr-b0 if_iwlwifi-Qu-c0-hr-b0 if_iwlwifi-QuZ-a0-hr-b0 if_iwlwifi-so-a0-hr-b0"
 ```
 
 ### update
