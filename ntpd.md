@@ -1,19 +1,12 @@
 ## NTP daemons
 
-To serve Stratum 1 level time data via NTP, there are 4 software packages available:
-
-- [chrony](https://chrony-project.org/)
-- [NTPsec](https://www.ntpsec.org)
-- [ntp](https://www.ntp.org/documentation/)
-- [OpenNTPD](https://www.openntpd.org)
-
-Various projects such as ntpd-rs and Ntimed are excluded due to lacking Reference Clock (gnss) support.
+To serve Stratum 1 level time data via NTP, there are 4 software packages available: [chrony](https://chrony-project.org/), [NTPsec](https://www.ntpsec.org), [ntp](https://www.ntp.org/documentation/), and [OpenNTPD](https://www.openntpd.org).
 
 ## CHOOSING
 
 Choosing a ntpd can be as simple as:
 
-1. Are you using Windows? If yes, use ntpd.
+1. Are you using Windows? If yes, use [ntpd](https://www.meinbergglobal.com/english/sw/ntp.htm).
 2. Are you using OpenBSD? If yes, use OpenNTPD.
 3. Does chrony support your OS (Unix-like)? If yes, probably use chrony.
 4. Does chrony's dependency on gpsd trouble you? If yes, use NTPsec.
@@ -22,7 +15,7 @@ Choosing a ntpd can be as simple as:
 
 ## CONFIG
 
-- The suggested NTP configurations attempt to have consistently reported refid's. Often this means configuring PPS separately from NMEA, when they could be collapsed. Splitting them has the handy benefit of being able to see how each is performing.
+- The suggested NTP configurations attempt to have consistently reported `refid`s. Often this means configuring PPS separately from NMEA, when they could be collapsed. Splitting them has the handy benefit of being able to see how each is performing.
 
 - specific names are better, bonus points for consistentcy
   - better names: NMEA, PPS, GPSD_JSON
@@ -81,3 +74,7 @@ Ways to avoid losing our peer are:
   - [Troubleshooting](https://www.ntp.org/ntpfaq/ntp-s-trouble/)
 - NTPsec, [Miscellaneous Commands and Options](https://docs.ntpsec.org/latest/miscopt.html)
 - chrony-project.org: A very technical [Comparison of NTP implementations](https://chrony-project.org/comparison.html) of the 4 is available on the chrony web site.
+
+## Citations
+
+1. Projects such as [ntpd-rs](https://github.com/pendulum-project/ntpd-rs) and [Ntimed](https://github.com/bsdphk/Ntimed) are excluded due to lack of Reference Clock (gnss) support.
