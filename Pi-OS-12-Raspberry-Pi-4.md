@@ -35,13 +35,6 @@ For a great shell, try a well-configured `zsh`:
 curl -sS https://byo-ntp.github.io/tools/zsh/install.sh | sh
 ```
 
-## UPDATE
-
-```sh
-apt update && apt -y upgrade
-apt autoremove
-```
-
 ## OPTIMIZE
 
 If you aren't using bluetooth & WiFi, disable them entirely.
@@ -54,16 +47,23 @@ done
 apt purge -y bluez bluez-firmware modemmanager wpasupplicant
 apt autoremove -y
 
-grep '^dtoverlay=disable-bt' /boot/firmware/config.txt \
+grep -q '^dtoverlay=disable-bt' /boot/firmware/config.txt \
   || echo 'dtoverlay=disable-bt' >> /boot/firmware/config.txt
 
-grep '^dtoverlay=disable-wifi' /boot/firmware/config.txt \
+grep -q '^dtoverlay=disable-wifi' /boot/firmware/config.txt \
   || echo 'dtoverlay=disable-wifi' >> /boot/firmware/config.txt
 
 
 # disable audio
-grep audio=on /boot/firmware/config.txt \
+grep -q audio=on /boot/firmware/config.txt \
   && sed -i -e 's/audio=on/audio=off/' /boot/firmware/config.txt
+```
+
+## UPDATE
+
+```sh
+apt update && apt -y upgrade
+apt autoremove
 ```
 
 ## References

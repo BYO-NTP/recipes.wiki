@@ -54,11 +54,18 @@ verify PPS is working
 
 ```sh
 apt install -y pps-tools
+lsmod | grep pps
+```
 
-# lsmod | grep pps
+```
 pps_gpio               12288  0
+```
 
-# ppstest /dev/pps0   # Control-C to cancel
+```sh
+ppstest /dev/pps0   # Control-C to cancel
+```
+
+```
 trying PPS source "/dev/pps0"
 found PPS source "/dev/pps0"
 ok, found 1 source(s), now start fetching data...
