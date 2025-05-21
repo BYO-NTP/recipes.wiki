@@ -1,27 +1,12 @@
 ## INSTALL
 
-### FreeBSD
-
-```sh
-pkg install -y ntpsec
-```
-
-### Pi OS / Debian / Linux
-
-```sh
-apt install -y ntpsec
-systemctl stop ntpsec
-```
-
-## CONFIGURE
-
-Generate a customized ntp.conf and other system configuration for NTPsec.
+Install, configure, and start NTPsec.
 
 ```sh
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```
 
-## START
+## RESTART
 
 ### FreeBSD
 
