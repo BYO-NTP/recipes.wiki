@@ -16,12 +16,12 @@ exit; exit  # disconnect
 ssh root@pi4
 ```
 
-### localize
+### serverize
 
 ```sh
 systemctl stop systemd-hostnamed
 systemctl disable systemd-hostnamed
-hostname pi4.example.com         # customize this
+hostname pi4.example.com           # customize this
 echo $(hostname) > /etc/hostname
 
 echo "
@@ -29,13 +29,22 @@ Welcome to $(hostname)!
 " > /etc/motd
 ```
 
-For a great shell, try a well-configured `zsh`:
+## UPDATE
+
+```sh
+apt update && apt -y upgrade
+apt autoremove -y
+```
+
+## OPTIMIZE
+
+For a great shell, try a well-configured `zsh` + starship:
 
 ```sh
 curl -sS https://byo-ntp.github.io/tools/zsh/install.sh | sh
 ```
 
-## OPTIMIZE
+Disable timesyncd:
 
 ```sh
 systemctl disable systemd-timesyncd.service
@@ -73,16 +82,10 @@ Since this is a server with a static IP, we don't need Zeroconf:
 ```sh
 systemctl disable avahi-daemon.service
 systemctl stop avahi-daemon.service
-purge -y avahi-daemon
-```
-
-## UPDATE
-
-```sh
-apt autoremove -y
-apt update && apt -y upgrade
+apt purge -y avahi-daemon
 apt autoremove -y
 ```
+
 
 ## References
 

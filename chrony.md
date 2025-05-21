@@ -8,6 +8,8 @@
 curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 ```
 
+May the [source](https://github.com/BYO-NTP/tools/blob/main/chrony/install.sh) be with you.
+
 ## START
 
 ```sh

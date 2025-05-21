@@ -56,7 +56,7 @@ The default CPU governer on Pi OS 12 is `ondemand`. Quite a few build recipes su
 
 <img src="https://byo-ntp.github.io/recipes/img/LEA-M8T/linux-cpu-governers.jpeg" alt="graph of NTP server accuracy with CPU governers ondemand, performance, and powersave">
 
-The biggest difference is that `performance` boosted the CPU temperature from 42ºC to 52ºC by locking the CPU frequency at 2.4GHz. It also improved my accuracy from 4 µs to 3 µs during a 12-hour measurement window, by avoiding the occasional oscillations that went 1 µs wider. This aroused my curiosity so I also tested `powersave`, which is the best of both worlds: the CPU ran 10ºC cooler (probably longer lasting) **and** it avoided those wider oscillations. It seems that 1.5GHz is plenty adequate for the needs of ntpd.
+The biggest difference is that `performance` boosted the CPU temperature from 42ºC to 52ºC by locking the CPU frequency at 2.4GHz. It also improved my accuracy from 4 µs to 3 µs during a 12-hour measurement window, by avoiding the occasional oscillations that went 1 µs wider. This aroused my curiosity so I also tested `powersave`, which is the best of both worlds: the CPU ran 10ºC cooler (probably longer lasting) **and** it avoided those wider oscillations. It seems that 1.5GHz is plenty adequate for the needs of ntpd and it's the CPU frequency variation that affects precision.
 
 ### nohz=off
 

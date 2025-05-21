@@ -12,34 +12,35 @@ enable_uart=1
 EOWV
 ```
 
-## 3. Configure the serial port
+## 3. Prepare the Serial & enable PPS
 
-Liberate the serial port from the console:
+```sh
+apt install -y pps-tools setserial
+
+grep -q pps-gpio /boot/firmware/config.txt || cat >> /boot/firmware/config.txt <<EOWD
+
+# Huawei WD22UGRC board w/LEA-M8T
+dtoverlay=pps-gpio,gpiopin=18
+enable_uart=1
+
+EOWD
+```
+
+Liberate the serial port from the console, create the symlink to /dev/gps0, and enable `low_latency` on the serial port:
 
 ```sh
 systemctl disable --now serial-getty@ttyAMA0.service
-raspi-config
-```
+raspi-config nonint do_serial_cons 0
+raspi-config nonint do_serial_hw 1
 
-In the **Interfacing Options** menu, choose **Serial Port**. Answer the questions: Login Shell (no) Hardware (yes). Ok, Finish, Reboot.
-
-Reference: adafruit [pi-setup instructions](https://learn.adafruit.com/adafruit-ultimate-gps-hat-for-raspberry-pi/pi-setup)
-
-After rebooting:
-
-- symlink /dev/ttyAMA0 to /dev/gps0
-- configure the serial port for low latency
-
-```sh
-apt install -y setserial
-/bin/setserial /dev/ttyAMA0 low_latency
 cat > /etc/udev/rules.d/10-gps.rules <<EOL
+# symlink /dev/ttyAMA0 to /dev/gps0
 KERNEL=="ttyAMA0", SYMLINK+="gps0", GROUP="dialout", MODE="0660"
+
+# configure the serial port for low latency.
 KERNEL=="ttyAMA0", RUN+="/bin/setserial /dev/ttyAMA0 low_latency"
 EOL
-
-udevadm control --reload-rules
-udevadm trigger
+reboot
 ```
 
 ## 4. Verify

@@ -2,81 +2,66 @@
 
 ## 1. [Install Pi OS 12](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Raspberry-Pi-5)
 
-## 2. Assemble the WD22UGRC
+There's a [Bill of Materials](#Bill-of-Materials) and [assembly](#assembly) instructions below.
 
-#### Bill of Materials
+## 2. Configure the LEA-M8T
 
-| Item   | Vendor(s) | Cost  |
-| ------ | ------ | ------: |
-| Huawei WD22UGRC GPS module | [eBay](https://www.ebay.com/sch/i.html?_nkw=lea-m8t+huawei) | $25 |
-| SMA-F to SMB-F connector | [Amzn](https://www.amazon.com/dp/B00CVR4NN0) | $5 |
-| Active GPS Antenna | [Amzn](https://www.amazon.com/dp/B083D59N55) | $11 |
-| 2P-F to 1P-F 2mm to 2.54mm Jumper wires | [Amzn](https://www.amazon.com/dp/B07FM72VBF) | $8 |
-| **Total** |      | **$49** |
+- Use [gpsctl](https://github.com/BYO-NTP/recipes/wiki/gpsctl)
+- Connect to a Windows computer that has u-blox u-center installed. Configure your device per recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
 
-The Huawei GNSS module has a LEA-M8T chip which supports GPS, Galileo, Beidou, and GLONASS. 
+## 3. Configure the Serial port
 
-This photo shows the pinouts on the board. Note that you MUST cross the TxD and RxD pins. If the module isn't spewing data, check that the pins are crossed.
+Liberate the serial port from the console, create a symlink to `/dev/gps0`, and enable `low_latency` on the serial port:
 
-Pins: 1 ANT 3V3, 2 3V3/VCC, 3 TXD, 4 NC, 5 RXD, 6 TP1/1PPS, 7 NC TP2, 8 GND
+```sh
+apt install -y setserial
+raspi-config nonint do_serial_cons 0
+raspi-config nonint do_serial_hw 1
+systemctl disable --now serial-getty@ttyAMA0.service
 
-<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/Huawei-WD22UGRC-LEA-M8T.jpg">
+cat > /etc/udev/rules.d/10-gps.rules <<EOL
+# symlink /dev/ttyAMA0 to /dev/gps0
+KERNEL=="ttyAMA0", SYMLINK+="gps0", GROUP="dialout", MODE="0660"
 
-- https://pinout.xyz/pinout/uart
+# configure the serial port for low latency.
+KERNEL=="ttyAMA0", RUN+="/bin/setserial /dev/ttyAMA0 low_latency"
+EOL
 
-
-## 3. Program the LEA-M8T unit
-
-Plug the USB adapter into a Windows computer that has u-blox u-center installed. Configure your device per recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
-
-
-## 4. Enable the Serial
-
+udevadm control --reload-rules
+# udevadm trigger
+# /bin/setserial /dev/ttyAMA0 low_latency
 ```
-cat >> /boot/firmware/config.txt <<EOWV
+
+## 4. Enable PPS
+
+```sh
+apt install -y pps-tools
+
+grep -q pps-gpio /boot/firmware/config.txt || cat >> /boot/firmware/config.txt <<EOWD
 
 # Huawei WD22UGRC board w/LEA-M8T
 dtoverlay=pps-gpio,gpiopin=18
 enable_uart=1
 
-EOWV
-```
-
-Liberate the serial port from the console:
-
-```sh
-systemctl disable --now serial-getty@ttyAMA0.service
-raspi-config
-```
-
-In the **Interfacing Options** menu, choose **Serial Port**. Answer the questions: Login Shell (no) Hardware (yes). Ok, Finish, Reboot.
-
-Reference: adafruit [pi-setup instructions](https://learn.adafruit.com/adafruit-ultimate-gps-hat-for-raspberry-pi/pi-setup)
-
-After rebooting, symlink /dev/ttyAMA0 to /dev/gps0 and configure the serial port for low latency.
-
-```sh
-apt install -y setserial
-/bin/setserial /dev/ttyAMA0 low_latency
-cat > /etc/udev/rules.d/10-gps.rules <<EOL
-KERNEL=="ttyAMA0", SYMLINK+="gps0", GROUP="dialout", MODE="0660"
-KERNEL=="ttyAMA0", RUN+="/bin/setserial /dev/ttyAMA0 low_latency"
-EOL
-
-udevadm control --reload-rules
-udevadm trigger
+EOWD
+reboot
 ```
 
 ## 5. Verify PPS is working
 
+Check that the PPS module loaded:
+
 ```sh
-apt install -y pps-tools
 lsmod | grep pps
 ```
+
+Success:
 
 ```
 pps_gpio               12288  0
 ```
+
+Test that PPS pulses are present:
 
 ```sh
 ppstest /dev/pps0   # Control-C to cancel
@@ -90,6 +75,8 @@ source 0 - assert 1747026175.000003161, sequence: 4756 - clear  1747023968.10002
 source 0 - assert 1747026176.000000660, sequence: 4757 - clear  1747023968.100025259, sequence: 2549
 ^C
 ```
+
+Note that if your GPS hasn't got a fix yet, you may need to wait up to 20 minutes before you get PPS output.
 
 ## 6. save your refclock config
 
@@ -150,5 +137,34 @@ Install your preferred NTP daemon. Then add the refclock line(s) below to the co
 
 <img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/pi5-pios-m8t-ntp.png">
 
-
 ## References
+
+- [raspi-config CLI](https://www.raspberrypi.com/documentation/computers/configuration.html#raspi-config-cli)
+- https://pinout.xyz/pinout/uart
+- adafruit [pi-setup instructions](https://learn.adafruit.com/adafruit-ultimate-gps-hat-for-raspberry-pi/pi-setup)
+
+### Bill of Materials
+
+| Item   | Vendor(s) | Cost  |
+| ------ | ------ | ------: |
+| Huawei WD22UGRC GPS module | [eBay](https://www.ebay.com/sch/i.html?_nkw=lea-m8t+huawei) | $25 |
+| SMA-F to SMB-F connector | [Amzn](https://www.amazon.com/dp/B00CVR4NN0) | $5 |
+| Active GPS Antenna, 30dB gain | [Amzn](https://www.amazon.com/dp/B083D59N55) | $11 |
+| 2P-F to 1P-F 2mm to 2.54mm Jumper wires | [Amzn](https://www.amazon.com/dp/B07FM72VBF) | $8 |
+| **Total** |      | **$49** |
+
+### ASSEMBLY
+
+The Huawei GNSS module has a LEA-M8T chip which supports GPS, Galileo, Beidou, and GLONASS. 
+
+This photo shows the pinouts on the board. Note that you MUST cross the TxD and RxD pins. If the module isn't spewing data, check that the pins are crossed.
+
+Pins: 1 ANT 3V3, 2 3V3/VCC, 3 TXD, 4 NC, 5 RXD, 6 TP1/1PPS, 7 NC TP2, 8 GND
+
+For science, and because my antenna said 3-5v, I also tested connecting 5V to the antenna pin and it works great!
+
+<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/Huawei-WD22UGRC-LEA-M8T.jpg">
+
+Fully assembled:
+
+<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg">

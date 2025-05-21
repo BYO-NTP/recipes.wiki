@@ -23,14 +23,14 @@
 - GNSS
   - GPS, BeiDou, Galileo
 - Messages (only)
-  - RMC
-  - ZDA
+  - chrony: RMC & ZDA
+  - ntp/NTPsec: ZDA
 - NAV5
   - Dynamic Model: 2 - Stationary
 - TMODE2
   - Time Mode: 2 - Fixed Mode
 - TP5
-  - Antenna Delay: do the $math
+  - Antenna Delay: do the math (eg: ~5 ns/meter)
   - TimePulse Alignment: UTC
 
 ### ntp.org recommendation(s)
