@@ -1,5 +1,9 @@
 ## Install
 
+```sh
+curl -sS https://byo-ntp.github.io/tools/gpsd/install.sh | sh
+```
+
 ### FreeBSD
 
 ```sh

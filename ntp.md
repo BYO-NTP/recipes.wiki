@@ -10,7 +10,9 @@ On Debian, installing `ntp` from packages will get you ntpsec. To run the canoni
 
 ## INSTALL & CONFIGURE
 
-Install ntp (Linux only), generate a customized ntp.conf, and other system configuration.
+- On Linux, installs ntp
+- generates a customized ntp.conf
+- system configuration as needed
 
 ```sh
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
@@ -19,7 +21,7 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ## START, TUNE & TEST
 
 ```sh
-systemctl start ntpd
+service ntpd start
 
 ntpq -c peers
 ```

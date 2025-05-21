@@ -18,6 +18,7 @@ apt install -y setserial
 raspi-config nonint do_serial_cons 0
 raspi-config nonint do_serial_hw 1
 systemctl disable --now serial-getty@ttyAMA0.service
+systemctl mask serial-getty@ttyAMA0.service
 
 cat > /etc/udev/rules.d/10-gps.rules <<EOL
 # symlink /dev/ttyAMA0 to /dev/gps0

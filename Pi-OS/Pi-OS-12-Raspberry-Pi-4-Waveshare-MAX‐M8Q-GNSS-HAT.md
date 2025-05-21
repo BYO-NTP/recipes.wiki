@@ -30,6 +30,7 @@ Liberate the serial port from the console, create the symlink to /dev/gps0, and 
 
 ```sh
 systemctl disable --now serial-getty@ttyAMA0.service
+systemctl mask serial-getty@ttyAMA0.service
 raspi-config nonint do_serial_cons 0
 raspi-config nonint do_serial_hw 1
 
@@ -104,11 +105,11 @@ EO_NTPSEC_SHM
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP
-server 127.127.20.0 minpoll 4 maxpoll 4 mode 88 prefer
-fudge 127.127.20.0 refid NMEA time2 0.115 minjitter 0.003
+server 127.127.20.0 minpoll 3 maxpoll 4 mode 88 prefer
+fudge  127.127.20.0 refid NMEA time2 0.047 minjitter 0.03
 
-server 127.127.22.0 minpoll 4 maxpoll 4
-fudge 127.127.22.0 refid PPS
+server 127.127.22.0 minpoll 1 maxpoll 2
+fudge  127.127.22.0 refid PPS
 EO_NTP
 )
 ```
