@@ -24,6 +24,12 @@ Set your Pi's FQDN:
 hostname pi4.example.com
 ```
 
+Cheat, and do everything below here FAST!
+
+```sh
+curl -sS https://byo-ntp.github.io/tools/pi5/install.sh | sh
+```
+
 Make it permanent:
 
 ```sh
