@@ -2,15 +2,7 @@
 
 ### 1. Install [gpsd](https://github.com/BYO-NTP/recipes/wiki/gpsd)
 
-### 2. Install chrony
-
-```sh
-pkg install -y chrony  # FreeBSD
-
-apt install -y chrony  # Linux
-```
-
-## CONFIGURE
+### 2. Install & Configure
 
 ```sh
 curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
