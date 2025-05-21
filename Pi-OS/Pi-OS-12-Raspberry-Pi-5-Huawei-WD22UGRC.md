@@ -84,8 +84,8 @@ Note that if your GPS hasn't got a fix yet, you may need to wait up to 20 minute
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
-refclock SHM 0 refid NMEA offset 0.120 precision 0.02
-refclock PPS /dev/pps0 refid PPS lock NMEA poll 2 precision 4e-7 trust
+refclock SHM 0         refid NMEA precision 0.03 poll 2 offset 0.120
+refclock PPS /dev/pps0 refid PPS  precision 4e-7 poll 2 lock NMEA trust
 EO_CHRONY
 )
 ```
