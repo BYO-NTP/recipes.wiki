@@ -62,10 +62,10 @@ Success:
 pps_gpio               12288  0
 ```
 
-Test that PPS pulses are present:
+Test that PPS pulses are present (Control-C to cancel):
 
 ```sh
-ppstest /dev/pps0   # Control-C to cancel
+ppstest /dev/pps0
 ```
 
 ```
