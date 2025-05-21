@@ -35,7 +35,7 @@
 
 ### ntp.org recommendation(s)
 
-- Emit only GN___ (combined NMEA) sentences (vs GP___) (https://www.ntp.org/documentation/drivers/driver20/)
+- Emit only GN___ (combined NMEA) sentences (vs GP___) [NMEA](https://www.ntp.org/documentation/drivers/driver20/)
 
 ## Accuracy
 
@@ -46,8 +46,7 @@ This site defines accuracy as the most inaccurate reading measured during a 12 h
 ## Optimizing
 
 - Conor Robinson, [Raspberry Pi NTP server](https://conorrobinson.ie/raspberry-pi-ntp-server-part-6/)
-- Pi 5 CPU GOVERNOR="performance". Other than boosting my CPU temperature from 42ºC to 52ºC, this did not reduce the PPS oscillations I see hovering around +/-5 µs. For reference, my homelab is in a sub-soil basement with very stable ambient temperatures.
-- nohz=off made no difference at all.
+- [Pi 5 optimizations](/BYO-NTP/recipes/wiki/Pi-OS-12-Raspberry-Pi-5)
 
 ## HOWTO
 

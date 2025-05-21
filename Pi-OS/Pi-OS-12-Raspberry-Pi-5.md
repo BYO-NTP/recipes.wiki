@@ -38,3 +38,24 @@ reboot
 
 ## References
 
+- [https://www.raspberrypi.com](https://www.raspberrypi.com)
+- [Pi OS](https://www.raspberrypi.com/software/operating-systems/)
+- [config.txt](https://www.raspberrypi.com/documentation/computers/config_txt.html)
+
+## OPTIMIZATION
+
+### Ambient Temperature
+
+There's plenty of anecdotal evidence that temperature plays a role in the ultimate precision of a well-configured NTP server. My homelab is in an earth-coupled basement where the temperatures is very stable, with one exception: once or twice a day the cooling dehumidifier (aka: heat pump water heater) kicks on. This is visible in the CPU graph below.
+
+### CPU speed
+
+The default CPU governer on Pi OS 12 is `ondemand`. Quite a few build recipes suggest switching it to `performance`. In my testing, it did make a small improvement:
+
+<img src="https://byo-ntp.github.io/recipes/img/LEA-M8T/linux-cpu-governers.jpeg" alt="graph of NTP server accuracy with CPU governers ondemand, performance, and powersave">
+
+The biggest difference is that `performance` boosted the CPU temperature from 42ºC to 52ºC by locking the CPU frequency at 2.4GHz. It also improved my accuracy from 4 µs to 3 µs during a 12-hour measurement window, by avoiding the occasional oscillations that went 1 µs wider. This aroused my curiosity so I also tested `powersave`, which is the best of both worlds: the CPU ran 10ºC cooler (probably longer lasting) **and** it avoided those wider oscillations. It seems that 1.5GHz is plenty adequate for the needs of ntpd.
+
+### nohz=off
+
+- this config option made no difference at all for me.

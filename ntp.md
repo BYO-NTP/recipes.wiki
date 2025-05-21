@@ -34,7 +34,7 @@ After an hour or six, measure your [offset](https://github.com/BYO-NTP/recipes/w
 
 ## References
 
-- ntp
+- [ntp](https://www.ntp.org/documentation/)
   - [gpsd-ng driver](https://www.ntp.org/documentation/drivers/driver46/)
   - [nmea driver](https://www.ntp.org/documentation/drivers/driver20/)
   - [Configuring NMEA Refclocks NEO-M8T](https://support.ntp.org/Support/ConfiguringNMEARefclocks#A_181BLOX_NEO_45M8T)
