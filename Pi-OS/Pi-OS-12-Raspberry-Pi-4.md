@@ -11,17 +11,24 @@ Note: it is _normal_ for the Pi to reboot several times as it configures itself.
 ```sh
 ssh pi4
 sudo su -
-cat ~SUDO_USER/.ssh/authorized_keys > ~root/.ssh/authorized_keys
+cat ~$SUDO_USER/.ssh/authorized_keys > ~root/.ssh/authorized_keys
 exit; exit  # disconnect
 ssh root@pi4
 ```
 
 ### serverize
 
+Set your Pi's FQDN:
+
+```sh
+hostname pi4.example.com
+```
+
+Make it permanent:
+
 ```sh
 systemctl stop systemd-hostnamed
 systemctl disable systemd-hostnamed
-hostname pi4.example.com           # customize this
 echo $(hostname) > /etc/hostname
 
 echo "
