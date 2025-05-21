@@ -46,7 +46,7 @@ This site defines accuracy as the most inaccurate reading measured during a 12 h
 ## Optimizing
 
 - Conor Robinson, [Raspberry Pi NTP server](https://conorrobinson.ie/raspberry-pi-ntp-server-part-6/)
-- [Pi 5 optimizations](/BYO-NTP/recipes/wiki/Pi-OS-12-Raspberry-Pi-5)
+- [Pi 5 optimizations](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Raspberry-Pi-5#optimization)
 
 ## HOWTO
 

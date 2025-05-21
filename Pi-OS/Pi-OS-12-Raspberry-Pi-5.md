@@ -48,6 +48,8 @@ reboot
 
 There's plenty of anecdotal evidence that temperature plays a role in the ultimate precision of a well-configured NTP server. My homelab is in an earth-coupled basement where the temperatures is very stable, with one exception: once or twice a day the cooling dehumidifier (aka: heat pump water heater) kicks on. This is visible in the CPU graph below.
 
+<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/pi5-pios-m8t-ntp.png">
+
 ### CPU speed
 
 The default CPU governer on Pi OS 12 is `ondemand`. Quite a few build recipes suggest switching it to `performance`. In my testing, it did make a small improvement:
