@@ -29,8 +29,6 @@ KERNEL=="ttyAMA0", RUN+="/bin/setserial /dev/ttyAMA0 low_latency"
 EOL
 
 udevadm control --reload-rules
-# udevadm trigger
-# /bin/setserial /dev/ttyAMA0 low_latency
 ```
 
 ## 4. Enable PPS
