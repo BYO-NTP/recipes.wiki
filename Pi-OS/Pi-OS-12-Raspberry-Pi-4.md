@@ -45,13 +45,7 @@ apt autoremove -y
 
 ## OPTIMIZE
 
-For a great shell, try a well-configured `zsh` + starship:
-
-```sh
-curl -sS https://byo-ntp.github.io/tools/zsh/install.sh | sh
-```
-
-Disable timesyncd:
+We're about to have Stratum 1, we have no use for timesyncd:
 
 ```sh
 systemctl disable systemd-timesyncd.service
@@ -93,6 +87,11 @@ apt purge -y avahi-daemon
 apt autoremove -y
 ```
 
+For a great shell, try a well-configured `zsh` + starship:
+
+```sh
+curl -sS https://byo-ntp.github.io/tools/zsh/install.sh | sh
+```
 
 ## References
 
