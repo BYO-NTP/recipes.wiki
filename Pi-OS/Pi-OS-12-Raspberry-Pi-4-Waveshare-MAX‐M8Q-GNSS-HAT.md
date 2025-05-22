@@ -56,8 +56,10 @@ lsmod | grep pps
 pps_gpio               12288  0
 ```
 
+Verify PPS is working (Control-C to cancel)
+
 ```sh
-ppstest /dev/pps0   # Control-C to cancel
+ppstest /dev/pps0
 ```
 
 ```
@@ -69,6 +71,7 @@ source 0 - assert 1747026176.000000660, sequence: 4757 - clear  1747023968.10002
 ^C
 ```
 
+Hooray!
 
 ### chrony, [drivers](https://chrony-project.org/doc/4.6.1/chrony.conf.html)
 
