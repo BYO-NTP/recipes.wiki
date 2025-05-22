@@ -1,6 +1,12 @@
 ## INSTALL
 
-### 1. Install [gpsd](https://github.com/BYO-NTP/recipes/wiki/gpsd)
+### 1. gpsd
+
+```sh
+curl -sS https://byo-ntp.github.io/tools/gpsd/install.sh | sh
+```
+
+[manual instructions](https://github.com/BYO-NTP/recipes/wiki/gpsd), [source code](https://github.com/BYO-NTP/tools/blob/main/gpsd/install.sh), and [discussion](https://github.com/orgs/BYO-NTP/discussions/2).
 
 ### 2. Install & Configure
 
@@ -8,7 +14,7 @@
 curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 ```
 
-May the [source](https://github.com/BYO-NTP/tools/blob/main/chrony/install.sh) be with you.
+[source code](https://github.com/BYO-NTP/tools/blob/main/chrony/install.sh), [discussion](https://github.com/orgs/BYO-NTP/discussions/3)
 
 ## RESTART
 

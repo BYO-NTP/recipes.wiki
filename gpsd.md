@@ -1,10 +1,14 @@
-## Install
+## INSTALL
+
+### AUTO
 
 ```sh
 curl -sS https://byo-ntp.github.io/tools/gpsd/install.sh | sh
 ```
 
-### FreeBSD
+### MANUAL
+
+#### FreeBSD
 
 ```sh
 sysrc gpsd_enable=YES
@@ -16,7 +20,7 @@ service gpsd start
 ipcs -m # shows the shared memory segments
 ```
 
-### Pi OS
+#### Pi OS
 
 ```sh
 apt install -y gpsd

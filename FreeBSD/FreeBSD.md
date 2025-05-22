@@ -20,6 +20,14 @@ ntpdate pool.ntp.org
 test -e /etc/localtime || tzsetup
 ```
 
+### CURL
+
+```sh
+pkg install -y curl
+```
+
+This is primarily helpful for the documentation author. One could instead, substitue the command `curl -sS` with `fetch -o -` when the former is encountered.
+
 ### TTYS
 
 Disable needless ttys:
