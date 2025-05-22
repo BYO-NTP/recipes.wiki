@@ -49,7 +49,6 @@ reboot
 verify PPS is working
 
 ```sh
-apt install -y pps-tools
 lsmod | grep pps
 ```
 
