@@ -46,4 +46,4 @@ Insert the SD card into the Pi 5 and boot onto it.
 
 ## CONFIGURE
 
-Finish the installation by continuing from the [CONFIGURE section of the Pi 4](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Raspberry-Pi-4#configure) page.
+Finish the installation by continuing from the [CONFIGURE section of the Pi 4](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4#configure) page.

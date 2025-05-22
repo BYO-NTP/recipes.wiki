@@ -2,7 +2,7 @@ Welcome to the BYO-NTP wiki!
 
 BYO-NTP is a resource for builders and aspiring builders of Network Time Protocol servers.
 
-Many of the pages in this wiki are referenced from the [BYO-NTP search tool](https://byo-ntp.github.io/recipes/). Therefore, do not change their names.
+Some pages in this wiki are referenced from the [BYO-NTP search tool](https://byo-ntp.github.io/recipes/). Therefore, please do not change their names.
 
 Build pages should have a link to a Discussion page about *that* page. Feel free to add any that are missing.
 

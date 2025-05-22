@@ -1,4 +1,4 @@
-## 1. [Install Pi OS 12](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Raspberry-Pi-4)
+## 1. [Install Pi OS 12](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-4)
 
 ## 2. Prepare the Serial & enable PPS
 

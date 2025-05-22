@@ -25,6 +25,12 @@ service ntpsec start
 1. Use [ntpq](https://github.com/BYO-NTP/recipes/wiki/ntpq) commands
 2. Measure your [offset](https://github.com/BYO-NTP/recipes/wiki/offset)
 
+## DISABLE
+
+```sh
+systemctl stop ntpsec
+systemctl disable ntpsec
+```
 
 ## REBUILD / UPDATE / UPGRADE
 

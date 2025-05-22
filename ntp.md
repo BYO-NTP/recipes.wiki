@@ -22,6 +22,13 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 - install [telegraf](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-telegraf)
 - After an hour or three, measure your [offset](https://github.com/BYO-NTP/recipes/wiki/offset) and update your config.
 
+## DISABLE
+
+```sh
+systemctl stop ntpd
+systemctl disable ntpd
+```
+
 ## References
 
 - [ntp](https://www.ntp.org/documentation/)

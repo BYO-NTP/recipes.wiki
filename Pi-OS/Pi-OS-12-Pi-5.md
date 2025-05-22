@@ -1,6 +1,6 @@
 ## INSTALL
 
-### 1. Follow [installing Pi OS on a Pi 4](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Raspberry-Pi-4)
+### 1. Follow [installing Pi OS on a Pi 4](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-4)
 
 ### 2. Statically assign your IPv4 address
 
