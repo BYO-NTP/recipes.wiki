@@ -9,7 +9,6 @@ grep -q pps-gpio /boot/firmware/config.txt || cat >> /boot/firmware/config.txt <
 
 # Waveshare MAX-M8Q GNSS hat
 dtoverlay=pps-gpio,gpiopin=18
-enable_uart=1
 
 EOWV
 ```
@@ -20,7 +19,7 @@ Liberate the serial port from the console, create the symlink to /dev/gps0, and 
 systemctl disable --now serial-getty@ttyAMA0.service
 systemctl mask serial-getty@ttyAMA0.service
 raspi-config nonint do_serial_cons 0
-raspi-config nonint do_serial_hw 1
+raspi-config nonint do_serial_hw 0
 
 cat > /etc/udev/rules.d/10-gps.rules <<EOL
 # symlink /dev/ttyAMA0 to /dev/gps0
