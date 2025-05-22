@@ -1,13 +1,7 @@
-## 0. SPECS
+| date | server | os | gnss | daemon |
+| ---- | ------ | --- | --- | ----- |
+| 2025-05-12 | Chuwi Larkbox X | FreeBSD 14.2 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony, NTPsec, ntp |
 
-| item   | detail   |
-| -------| ------------ |
-| date  | 2025-05-12 |
-| server | Chuwi Larkbox X |
-| OS     | FreeBSD 14.2 |
-| gnss   | Huawei WD22UGRC |
-| gnss module | u-blox LEA-M8T |
-| daemon(s) | chrony, NTPsec, ntp |
 
 ## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Chuwi-Larkbox-X)
 
