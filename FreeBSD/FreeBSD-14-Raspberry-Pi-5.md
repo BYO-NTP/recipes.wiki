@@ -19,26 +19,27 @@ If you're not doing this part on a macOS system, adjust /Volumes/EFI to match wh
 - edit /Volumes/EFI/config.txt to be this:
 
 ```ini
-[all]
+[pi5]
+armstub=RPI_EFI.fd
+device_tree_address=0x1f0000
+device_tree_end=0x210000
+framebuffer_depth=32
+disable_overscan=1
+usb_max_current_enable=1
+force_turbo=0
+
+[pi4]
 arm_64bit=1
+hdmi_safe=1
+armstub=armstub8-gic.bin
+
 dtparam=audio=on,i2c_arm=on,spi=on
 dtoverlay=mmc
 dtoverlay=disable-bt
 device_tree_address=0x4000
 kernel=u-boot.bin
 
-[pi4]
-hdmi_safe=1
-armstub=armstub8-gic.bin
-
-[pi5]
-armstub=RPI_EFI.fd
-device_tree_address=0x1f0000
-device_tree_end=0x210000
-framebuffer_depth=32
-framebuffer_ignore_alpha=1
-disable_overscan=1
-usb_max_current_enable=1
+[all]
 ```
 
 Insert the SD card into the Pi 5 and boot onto it.
