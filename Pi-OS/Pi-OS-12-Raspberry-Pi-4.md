@@ -11,6 +11,7 @@ Note: it is _normal_ for the Pi to reboot several times as it configures itself.
 ```sh
 ssh pi4
 sudo su -
+# customize this!
 cat ~MY_USERNAME/.ssh/authorized_keys > ~root/.ssh/authorized_keys
 exit; exit  # disconnect
 ssh root@pi4
