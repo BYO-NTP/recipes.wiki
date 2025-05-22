@@ -1,29 +1,17 @@
 ## 1. [Install Pi OS 12](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Raspberry-Pi-4)
 
-## 2. Enable the GNSS HAT
+## 2. Prepare the Serial & enable PPS
 
-```
-cat >> /boot/firmware/config.txt <<EOWV
+```sh
+apt install -y pps-tools setserial
+
+grep -q pps-gpio /boot/firmware/config.txt || cat >> /boot/firmware/config.txt <<EOWV
 
 # Waveshare MAX-M8Q GNSS hat
 dtoverlay=pps-gpio,gpiopin=18
 enable_uart=1
 
 EOWV
-```
-
-## 3. Prepare the Serial & enable PPS
-
-```sh
-apt install -y pps-tools setserial
-
-grep -q pps-gpio /boot/firmware/config.txt || cat >> /boot/firmware/config.txt <<EOWD
-
-# Huawei WD22UGRC board w/LEA-M8T
-dtoverlay=pps-gpio,gpiopin=18
-enable_uart=1
-
-EOWD
 ```
 
 Liberate the serial port from the console, create the symlink to /dev/gps0, and enable `low_latency` on the serial port:
