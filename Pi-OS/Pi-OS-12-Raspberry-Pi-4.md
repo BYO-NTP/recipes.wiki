@@ -26,12 +26,14 @@ systemctl stop systemd-hostnamed
 systemctl disable systemd-hostnamed
 hostname pi4.example.com
 ```
-
-Cheat, and do everything below here FAST!
+----
+Cheat, and do everything below here with a lot less copy/paste!
 
 ```sh
 curl -sS https://byo-ntp.github.io/tools/pi5/install.sh | sh
+curl -sS https://byo-ntp.github.io/tools/zsh/install.sh | sh
 ```
+----
 
 Make it permanent:
 
