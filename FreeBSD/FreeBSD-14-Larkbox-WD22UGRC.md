@@ -3,7 +3,7 @@
 | 2025-05-12 | Chuwi Larkbox X | FreeBSD 14.2 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony, NTPsec, ntp |
 
 
-## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Chuwi-Larkbox-X)
+## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Chuwi-Larkbox)
 
 ## 2. Assemble the WD22UGRC
 

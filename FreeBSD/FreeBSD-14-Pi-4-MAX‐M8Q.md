@@ -1,3 +1,7 @@
+| date | server | os | gnss | daemon |
+| ---- | ------ | --- | --- | ----- |
+| 2025-05 | Raspberry Pi 4 | FreeBSD 14.2 | Waveshare MAX-M8Q | chrony, NTPsec, ntp |
+
 <a href="https://byo-ntp.github.io/recipes/img/MAX-M8Q/waveshare-max-m8q-land.jpeg"><img src="https://byo-ntp.github.io/recipes/img/MAX-M8Q/waveshare-max-m8q-land.jpeg" width="500" alt="Pi 4 with Waveshare MAX-M8Q hat assembled"></a>
 
 ## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4)

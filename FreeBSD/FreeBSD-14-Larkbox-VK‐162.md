@@ -1,4 +1,8 @@
-## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Larkbox-X)
+| date | server | os | gnss | daemon |
+| ---- | ------ | --- | --- | ----- |
+| 2025-05 | Chuwi Larkbox X | FreeBSD 14.2 | Stratux VK-162<br>u-blox 7 | chrony, NTPsec, ntp |
+
+## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Larkbox)
 
 ## 2. Plug the VK-162 into a available USB port
 
