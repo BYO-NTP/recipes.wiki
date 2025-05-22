@@ -3,11 +3,14 @@
 - [ntpq](/BYO-NTP/recipes/wiki/ntpq)
 - [gpsd](/BYO-NTP/recipes/wiki/gpsd)
 - [offset](/BYO-NTP/recipes/wiki/offset)
-- Pi 4|5
+- Pi 4
   - [Pi OS](/BYO-NTP/recipes/wiki/Pi-OS-12-Raspberry-Pi-4): [VK-162](/BYO-NTP/recipes/wiki/Pi-OS-12-Raspberry-Pi-4-Stratux-VK%E2%80%90162), [M8Q](/BYO-NTP/recipes/wiki/Pi-OS-12-Raspberry-Pi-4-Waveshare-MAX%E2%80%90M8Q-GNSS-HAT), [M8T](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Raspberry-Pi-5-Huawei-WD22UGRC)
   - [FreeBSD](/BYO-NTP/recipes/wiki/FreeBSD-14-Raspberry-Pi-4): [VK-162](/BYO-NTP/recipes/wiki/FreeBSD-14-Raspberry-Pi-4-Stratux-VK%E2%80%90162), [M8Q](/BYO-NTP/recipes/wiki/FreeBSD-14-Raspberry-Pi-4-Waveshare-MAX%E2%80%90M8Q-GNSS-HAT)
   - [UARTS](/BYO-NTP/recipes/wiki/Pi-UART), [u-boot](/BYO-NTP/recipes/wiki/U-boot)
-- Pi 5, [Pi OS](/BYO-NTP/recipes/wiki/Pi-OS-12-Raspberry-Pi-5), [FreeBSD](/BYO-NTP/recipes/wiki/FreeBSD-14-Raspberry-Pi-5)
+- Pi 5
+  - [Pi OS](/BYO-NTP/recipes/wiki/Pi-OS-12-Raspberry-Pi-5)
+  - [FreeBSD](/BYO-NTP/recipes/wiki/FreeBSD-14-Raspberry-Pi-5): [VK-162](/BYO-NTP/recipes/wiki/FreeBSD-14-Raspberry-Pi-5-Stratux-VK%E2%80%90162), [M8Q](/BYO-NTP/recipes/wiki/FreeBSD-14-Raspberry-Pi-5-Waveshare-MAX%E2%80%90M8Q-GNSS-HAT)
+
 - Larkbox X
   - [FreeBSD](/BYO-NTP/recipes/wiki/FreeBSD-14-Chuwi-Larkbox-X): VK-162, [M8T](/BYO-NTP/recipes/wiki/FreeBSD-14-Chuwi-Larkbox-X-Huawei-WD22UGRC)
   - Windows: VK-162, M8T
