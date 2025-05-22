@@ -1,16 +1,15 @@
+
 - [gnss](/BYO-NTP/recipes/wiki/gnss), [ntpd](/BYO-NTP/recipes/wiki/ntpd)
 - [ntp](/BYO-NTP/recipes/wiki/ntp), [NTPsec](/BYO-NTP/recipes/wiki/NTPsec), [Chrony](/BYO-NTP/recipes/wiki/chrony)
 - [ntpq](/BYO-NTP/recipes/wiki/ntpq)
 - [gpsd](/BYO-NTP/recipes/wiki/gpsd)
 - [offset](/BYO-NTP/recipes/wiki/offset)
-- Pi 4
-  - [Pi OS](/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-4): [VK-162](/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-4-VK%E2%80%90162), [M8Q](/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-4-Waveshare-MAX%E2%80%90M8Q-GNSS-HAT), [M8T](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-5-WD22UGRC)
-  - [FreeBSD](/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4): [VK-162](/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4-VK%E2%80%90162), [M8Q](/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4-Waveshare-MAX%E2%80%90M8Q)
-  - [UARTS](/BYO-NTP/recipes/wiki/Pi-UART), [u-boot](/BYO-NTP/recipes/wiki/U-boot)
-- Pi 5
-  - [Pi OS](/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-5)
-  - [FreeBSD](/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-5): [VK-162](/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-5-VK%E2%80%90162), [M8Q](/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-5-Waveshare-MAX%E2%80%90M8Q)
-
-- Larkbox X
-  - [FreeBSD](/BYO-NTP/recipes/wiki/FreeBSD-14-Larkbox-X): VK-162, [M8T](/BYO-NTP/recipes/wiki/FreeBSD-14-Larkbox-WD22UGRC)
+- Pi 4 - [Pi OS](/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-4), [FreeBSD](/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4)
+  - Pi OS: [VK-162](/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-4-VK%E2%80%90162), [M8Q](/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-4-Waveshare-MAX%E2%80%90M8Q-GNSS-HAT), [M8T](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-5-WD22UGRC)
+  - FreeBSD: [VK-162](/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4-VK%E2%80%90162), [M8Q](/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4-Waveshare-MAX%E2%80%90M8Q)
+  - [UARTS](/BYO-NTP/recipes/wiki/Pi#UARTs)
+- Pi 5 - [Pi OS](/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-5), [FreeBSD](/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-5)
+  - FreeBSD: [VK-162](/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-5-VK%E2%80%90162), [M8Q](/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-5-Waveshare-MAX%E2%80%90M8Q)
+- Larkbox X - [FreeBSD](/BYO-NTP/recipes/wiki/FreeBSD-14-Larkbox-X)
+  - FreeBSD: VK-162, [M8T](/BYO-NTP/recipes/wiki/FreeBSD-14-Larkbox-WD22UGRC)
   - Windows: VK-162, M8T

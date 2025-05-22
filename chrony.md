@@ -54,6 +54,7 @@ Again, not bad!
 
 - [chrony](https://chrony-project.org)
 - [chrony.conf](https://chrony-project.org/doc/4.6.1/chrony.conf.html)
+- [GNSS drivers](https://chrony-project.org/doc/4.6.1/chrony.conf.html)
 - [NTP Pool Project](https://www.ntppool.org/en/use.html)
 - Austin's Nerdy Things, [Revisiting Microsecond Accurate NTP in 2025](https://austinsnerdythings.com/2025/02/14/revisiting-microsecond-accurate-ntp-for-raspberry-pi-with-gps-pps-in-2025/)
 - [Chronos Redux: On FreeBSD](https://srfilipek.medium.com/chronos-redux-on-freebsd-df79bc109c3f)

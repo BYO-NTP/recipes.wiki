@@ -8,11 +8,9 @@
 
 ## 2. [Install a silent u-boot](https://github.com/msimerson/BYO-NTP/wiki/FreeBSD-u-boot-silent)
 
-The FreeBSD PI image reasonably defaults to booting on the console, which is useful without a KVM. If the shiny new MAX-M8Q GNSS hat is installed before preparing FreeBSD to ignore console input, then the hat will be spewing data on the console. That will first interrupt u-boot and prevent booting. Once u-boot is patched, the hat will interrupt the [FreeBSD boot loader](https://man.freebsd.org/cgi/man.cgi?query=loader.conf).
-
 ## 3. Reserve the UART for GNSS
 
-Tell the boot loader to ignore console input:
+Tell the boot loader to ignore console input. When doing build testing, I perform this step by attaching the SD card to VM running FreeBSD.
 
 ```sh
 sysrc -f /boot/loader.conf autoboot_delay=-1
@@ -92,7 +90,7 @@ uart0: <PrimeCell UART (PL011)> mem 0x7e201000-0x7e2011ff irq 16 on simplebus0
 
 ## 7. save your refclock config
 
-### chrony, [drivers](https://chrony-project.org/doc/4.6.1/chrony.conf.html)
+### chrony
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
@@ -102,7 +100,7 @@ EO_CHRONY
 )
 ```
 
-### NTPsec, [NMEA](https://docs.ntpsec.org/latest/driver_nmea.html), [PPS](https://docs.ntpsec.org/latest/driver_pps.html)
+### NTPsec
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
@@ -113,8 +111,6 @@ EO_NTPSEC
 ```
 
 ### ntp
-
-### ntp, [NMEA](https://www.ntp.org/documentation/drivers/driver20/), [PPS](https://www.ntp.org/documentation/drivers/driver22/)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP

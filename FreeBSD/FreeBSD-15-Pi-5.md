@@ -1,3 +1,7 @@
+| date | server | os |
+| ---- | ------ | --- |
+| 2025 | [Raspberry Pi 5](https://www.raspberrypi.com/products/raspberry-pi-5/) | [FreeBSD](https://www.freebsd.org) 15 |
+
 ## INSTALL
 
 The Pi 5 is not yet supported by FreeBSD but there's a mostly working workaround. You'll need a USB Ethernet adapter or an Ethernet hat. See details at the [FreeBSD Forums](https://forums.freebsd.org/threads/raspberry-pi-5-status.91406/page-3#post-687889). With that caveat out of the way...onwards!
@@ -10,7 +14,7 @@ fetch https://download.freebsd.org/snapshots/arm64/aarch64/ISO-IMAGES/15.0/$PI_I
 xzcat $PI_IMG | sudo dd of=/dev/disk4 status=progress
 ```
 
-### add PI 5 support
+### UEFI
 
 If you're not doing this part on a macOS system, adjust /Volumes/EFI to match where the EFI partition is mounted on your OS.
 
@@ -46,4 +50,23 @@ Insert the SD card into the Pi 5 and boot onto it.
 
 ## CONFIGURE
 
-Finish the installation by continuing from the [CONFIGURE section of the Pi 4](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4#configure) page.
+### remote login
+
+Set up root user w/ssh key access and disable password logins.
+
+```sh
+ssh-copy-id -i ~/.ssh/id_ed25519 freebsd@pi4  # pass: freebsd
+ssh freebsd@pi4
+su -  # password: root
+passwd root  # set the root password
+mv /home/freebsd/.ssh /root/ && chown -R root:wheel /root/.ssh
+sysrc sshd_flags="-o PermitRootLogin=without-password -o KbdInteractiveAuthentication=no"
+service sshd restart
+exit; exit  # disconnect
+ssh root@pi4
+rmuser -y freebsd
+```
+
+### localize
+
+Pick and choose from the [FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD) settings page. Some settings are fairly important (like updating).

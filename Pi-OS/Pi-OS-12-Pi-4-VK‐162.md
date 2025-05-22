@@ -23,7 +23,7 @@ udevadm trigger
 
 ## 3. save your refclock config
 
-### chrony, [drivers](https://chrony-project.org/doc/4.6.1/chrony.conf.html)
+### chrony
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
@@ -32,7 +32,7 @@ EO_CHRONY
 )
 ```
 
-### NTPsec, driver [NMEA](https://docs.ntpsec.org/latest/driver_nmea.html)
+### NTPsec
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
@@ -41,7 +41,7 @@ EO_NTPSEC
 )
 ```
 
-### ntp, driver [NMEA](https://www.ntp.org/documentation/drivers/driver20/), [PPS](https://www.ntp.org/documentation/drivers/driver22/)
+### ntp
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP

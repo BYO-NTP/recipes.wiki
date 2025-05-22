@@ -83,7 +83,7 @@ Note that if your GPS hasn't got a fix yet, you may need to wait up to 20 minute
 
 ## 6. save your refclock config
 
-### chrony, [drivers](https://chrony-project.org/doc/4.6.1/chrony.conf.html)
+### chrony
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
@@ -93,7 +93,7 @@ EO_CHRONY
 )
 ```
 
-### NTPsec, driver [NMEA](https://docs.ntpsec.org/latest/driver_nmea.html), [PPS](https://docs.ntpsec.org/latest/driver_pps.html)
+### NTPsec
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
@@ -103,7 +103,7 @@ EO_NTPSEC
 )
 ```
 
-### ntp, driver [NMEA](https://www.ntp.org/documentation/drivers/driver20/), [PPS](https://www.ntp.org/documentation/drivers/driver22/)
+### ntp
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP

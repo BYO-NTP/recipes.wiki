@@ -32,8 +32,10 @@ systemctl disable ntpd
 ## References
 
 - [ntp](https://www.ntp.org/documentation/)
-  - [gpsd-ng driver](https://www.ntp.org/documentation/drivers/driver46/)
-  - [nmea driver](https://www.ntp.org/documentation/drivers/driver20/)
+  - drivers
+    - [nmea](https://www.ntp.org/documentation/drivers/driver20/)
+    - [PPS](https://www.ntp.org/documentation/drivers/driver22/)
+    - [gpsd-ng](https://www.ntp.org/documentation/drivers/driver46/)
   - [Configuring NMEA Refclocks NEO-M8T](https://support.ntp.org/Support/ConfiguringNMEARefclocks#A_181BLOX_NEO_45M8T)
   - [Debugging Reference Clock Drivers](https://www.ntp.org/documentation/4.2.8-series/rdebug/)
   - [Clock Discipline Operations](https://www.ntp.org/documentation/4.2.8-series/discipline/)

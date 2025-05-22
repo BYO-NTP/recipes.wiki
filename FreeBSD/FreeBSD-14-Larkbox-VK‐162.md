@@ -28,7 +28,7 @@ EO_CHRONY
 )
 ```
 
-### NTPsec, driver [NMEA](https://docs.ntpsec.org/latest/driver_nmea.html)
+### NTPsec
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC

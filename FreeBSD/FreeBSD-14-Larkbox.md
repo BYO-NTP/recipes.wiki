@@ -1,6 +1,8 @@
-## Chuwi LarkBox X
+| date | server | os |
+| ---- | ------ | --- |
+| 2025 | [Chuwi Larkbox X](https://us.chuwi.com/products/larkbox-x) | [FreeBSD](https://www.freebsd.org) 14.2 |
 
-## INSTALL FreeBSD
+## INSTALL
 
 (from memory)
 
@@ -46,7 +48,7 @@ if_re_name="/boot/modules/if_re.ko"
 hw.re.max_rx_mbuf_sz="2048"
 EOSYS
 
-DISABLED="($grep ^ifconfig_re0= /etc/rc.conf | grep txsum")
+DISABLED="$(grep ^ifconfig_re0= /etc/rc.conf | grep txsum)"
 if [ -z "$DISABLED" ]; then
   ifconfig re0 -rxcsum -txcsum -rxcsum6 -txcsum6
   ifconfig re1 -rxcsum -txcsum -rxcsum6 -txcsum6
@@ -107,7 +109,7 @@ EOF
 pkg upgrade -y
 ```
 
-### Install and pimp out zsh (just a little)
+### Install and configure zsh
 
 ```sh
 curl -sS https://byo-ntp.github.io/tools/zsh/install.sh | sh
@@ -115,13 +117,12 @@ curl -sS https://byo-ntp.github.io/tools/zsh/install.sh | sh
 
 ### Add ports
 
-If you need to build any software from ports, install the ports tree:
+If needed, install the ports tree:
 
 ```sh
 pkg install -y git-lite
 git clone https://github.com/freebsd/freebsd-ports.git /usr/ports/
 ```
-
 
 ## References
 

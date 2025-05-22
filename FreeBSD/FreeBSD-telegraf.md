@@ -8,7 +8,10 @@ fetch -o - "https://byo-ntp.github.io/tools/telegraf/install.sh" | sh
 Run the temperature.sh script and see many of cpu, cpu frequency, disk, and gpu work:
 
 ```sh
-# /usr/local/sbin/temperature.sh all
+/usr/local/sbin/temperature.sh all
+```
+
+```
 cpu,host=pi4.example.com freq0=600
 cpu,host=pi4.example.com temp0=45.764
 gpu,host=pi4.example.com temp=46.2

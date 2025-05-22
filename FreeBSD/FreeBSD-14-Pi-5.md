@@ -1,6 +1,10 @@
+| date | server | os |
+| ---- | ------ | --- |
+| 2025 | [Raspberry Pi 5](https://www.raspberrypi.com/products/raspberry-pi-5/) | [FreeBSD](https://www.freebsd.org) 14.2 |
+
 ## INSTALL
 
-The Pi 5 is not yet supported by FreeBSD but there's a mostly working workaround. You'll need a USB Ethernet adapter or an Ethernet hat. See details at the [FreeBSD Forums](https://forums.freebsd.org/threads/raspberry-pi-5-status.91406/page-3#post-687889). With that caveat out of the way...onwards!
+The Pi 5 is not yet supported by FreeBSD but there's a mostly working workaround. You'll need a USB Ethernet adapter or an Ethernet hat for connectivity. See details at the [FreeBSD Forums](https://forums.freebsd.org/threads/raspberry-pi-5-status.91406/page-3#post-687889). With that caveat out of the way...onwards!
 
 Write the latest release of [FreeBSD](https://www.freebsd.org) 14 to a SD card.
 
@@ -46,4 +50,32 @@ Insert the SD card into the Pi 5 and boot onto it.
 
 ## CONFIGURE
 
-Finish the installation by continuing from the [CONFIGURE section of the Pi 4](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4#configure) page.
+### remote login
+
+Set up root user w/ssh key access and disable password logins.
+
+```sh
+ssh-copy-id -i ~/.ssh/id_ed25519 freebsd@pi5  # pass: freebsd
+ssh freebsd@pi5
+su -  # password: root
+passwd root  # set the root password
+mv /home/freebsd/.ssh /root/ && chown -R root:wheel /root/.ssh
+sysrc sshd_flags="-o PermitRootLogin=without-password -o KbdInteractiveAuthentication=no"
+service sshd restart
+exit; exit  # disconnect
+ssh root@pi5
+rmuser -y freebsd
+```
+
+### localize
+
+Pick and choose from the [FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD) settings page. Some settings are fairly important (like updating).
+
+Add this to config.txt so my HD KVM switch works better:
+
+```sh
+cat >> /boot/efi/config <<EOUSB
+# avoid USB resets
+usb_max_current_enable=1
+EOUSB
+```

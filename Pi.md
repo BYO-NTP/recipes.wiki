@@ -1,4 +1,15 @@
-## Raspberry PI UARTs
+
+## Raspberry Pi
+
+### Model Info
+
+```sh
+cat /sys/firmware/devicetree/base/model
+```
+
+### UARTs
+
+UART is fancy term for a serial port. In the olden days, we used serial ports to connect to modems and get on the internet.
 
 and settings for them
 
@@ -19,3 +30,7 @@ and settings for them
 - miniuart-bt: Switches Bluetooth to mini UART, makes UART0 the primary. **DONT** use unless you *need* bluetooth.
 - disable-bt: Disables Bluetooth, makes UART0 the primary. Use with `systemctl disable hciuart`
 - enable_uart: Default values for Pi 4 (0) and Pi 5 (1)
+
+## REFERENCE
+
+- wikipedia [UART](https://en.wikipedia.org/wiki/Universal_asynchronous_receiver-transmitter)

@@ -64,7 +64,7 @@ source 0 - assert 1747026176.000000660, sequence: 4757 - clear  1747023968.10002
 
 Hooray!
 
-### chrony, [drivers](https://chrony-project.org/doc/4.6.1/chrony.conf.html)
+### chrony
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
@@ -74,7 +74,7 @@ EO_CHRONY
 )
 ```
 
-### NTPsec, drivers [NMEA](https://docs.ntpsec.org/latest/driver_nmea.html) & [PPS](https://docs.ntpsec.org/latest/driver_pps.html)
+### NTPsec
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
@@ -94,7 +94,7 @@ EO_NTPSEC_SHM
 )
 ```
 
-### ntp, drivers [NMEA](https://www.ntp.org/documentation/drivers/driver20/) & [PPS](https://www.ntp.org/documentation/drivers/driver22/)
+### ntp
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP

@@ -3,7 +3,7 @@
 | 2025-05-12 | Chuwi Larkbox X | FreeBSD 14.2 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony, NTPsec, ntp |
 
 
-## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Chuwi-Larkbox)
+## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Larkbox)
 
 ## 2. Assemble the WD22UGRC
 
@@ -109,7 +109,7 @@ EO_CHRONY
 )
 ```
 
-### NTPsec, driver [NMEA](https://docs.ntpsec.org/latest/driver_nmea.html)
+### NTPsec
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
