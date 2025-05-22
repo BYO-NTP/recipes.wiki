@@ -86,5 +86,4 @@ pkg upgrade -y
 ## References
 
 - FreeBSD [14.2 download images](https://download.freebsd.org/releases/arm64/aarch64/ISO-IMAGES/14.2/)
-- [Zsh + Starship](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-zsh-starship)
 - [Linux/FreeBSD + DTS overlay](https://mywushublog.com/2020/04/stratum-1-raspberry-pi-time-server/)
