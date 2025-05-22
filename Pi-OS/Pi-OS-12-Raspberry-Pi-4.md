@@ -22,6 +22,8 @@ ssh root@pi4
 Set your Pi's FQDN:
 
 ```sh
+systemctl stop systemd-hostnamed
+systemctl disable systemd-hostnamed
 hostname pi4.example.com
 ```
 
@@ -34,8 +36,6 @@ curl -sS https://byo-ntp.github.io/tools/pi5/install.sh | sh
 Make it permanent:
 
 ```sh
-systemctl stop systemd-hostnamed
-systemctl disable systemd-hostnamed
 echo $(hostname) > /etc/hostname
 
 echo "
