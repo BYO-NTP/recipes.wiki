@@ -1,3 +1,7 @@
+| date | server | os | gnss | daemon |
+| ---- | ------ | --- | --- | ----- |
+| 2025-05 | Raspberry Pi 4 | Pi OS 12 | Waveshare MAX-M8Q | chrony, NTPsec, ntp |
+
 ## 1. [Install Pi OS 12](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-4)
 
 ## 2. Prepare the Serial & enable PPS

@@ -1,3 +1,7 @@
+| date | server | os | gnss | daemon |
+| ---- | ------ | --- | --- | ----- |
+| 2025-05 | Raspberry Pi 4 | Pi OS 12 | Sratux VK-162 | chrony, NTPsec, ntp |
+
 ## 1. [Install Pi OS](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-4)
 
 ## 2. Plug the VK-162 into a USB port
