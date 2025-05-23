@@ -1,5 +1,5 @@
 | date | server | os | gnss | daemon | accuracy | 🗣️ |
-| ---- | ------ | --- | --- | ----- |
+| ---- | ------ | --- | --- | ----- | --------- | --- |
 | 2025-05 | Raspberry Pi 4 | FreeBSD 14.2 | Waveshare MAX-M8Q | chrony, NTPsec, ntp | 4.6 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/1) |
 
 <a href="https://byo-ntp.github.io/recipes/img/MAX-M8Q/waveshare-max-m8q-land.jpeg"><img src="https://byo-ntp.github.io/recipes/img/MAX-M8Q/waveshare-max-m8q-land.jpeg" width="500" alt="Pi 4 with Waveshare MAX-M8Q hat assembled"></a>
