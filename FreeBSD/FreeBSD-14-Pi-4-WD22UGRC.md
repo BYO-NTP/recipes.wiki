@@ -1,6 +1,6 @@
-| date | server | os | gnss | daemon |
-| ---- | ------ | --- | --- | ----- |
-| 2025-05 | Raspberry Pi 4 | FreeBSD 14.2 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony, NTPsec, ntp |
+| date | server | os | gnss | daemon | accuracy | 🗣️ |
+| ---- | ------ | --- | --- | ----- | -------- | -- |
+| 2025-05 | Raspberry Pi 4 | FreeBSD 14.2 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony<br>NTPsec<br>ntp | 4.6 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/10) |
 
 ## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4)
 
