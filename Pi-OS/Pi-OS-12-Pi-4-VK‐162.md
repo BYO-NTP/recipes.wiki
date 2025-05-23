@@ -51,12 +51,6 @@ EO_NTP
 )
 ```
 
-## 4. Install and Configure a NTP daemon
+## 4. Install a NTP daemon
 
-Install a NTP daemon. Then add the refclock line(s) below to the corresponding config file.
-
-| Daemon | install | config file |
-| ------ | ------- | ----------- |
-| chrony | [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony) | /etc/chrony/chrony.conf |
-| NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec) | /etc/ntpsec/ntp.conf |
-| ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp)       | /etc/ntp.conf |
+[chrony](https://github.com/BYO-NTP/recipes/wiki/chrony), [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec), or [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp).

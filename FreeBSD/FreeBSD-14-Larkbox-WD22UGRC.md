@@ -121,18 +121,9 @@ EO_NTP_NG
 )
 ```
 
-## 7. Install a ntp daemon
+## 7. Install a NTP daemon
 
-Install your [NTP daemon](https://github.com/BYO-NTP/recipes/wiki/ntpd):
-
-| Daemon | install | config file |
-| ------ | ------- | ----------- |
-| chrony | [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony) | /usr/local/etc/chrony.conf |
-| NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec) | /usr/local/etc/ntp.conf |
-| ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp) | /etc/ntp.conf |
-
-
-
+[chrony](https://github.com/BYO-NTP/recipes/wiki/chrony), [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec), or [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp).
 
 ## References
 

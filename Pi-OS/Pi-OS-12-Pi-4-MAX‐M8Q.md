@@ -1,7 +1,7 @@
-| date | server | os | gnss | daemon |
-| ---- | ------ | --- | --- | ----- |
-| 2025-05 | Raspberry Pi 4 | Pi OS 12 | Waveshare MAX-M8Q | chrony, NTPsec, ntp |
-| 2025-05 | Raspberry Pi 5 | Pi OS 12 | Waveshare MAX-M8Q | chrony, NTPsec, ntp |
+| date | server | os | gnss | daemon | 🎯 | 🗣️ |
+| ---- | ------ | --- | --- | ----- | --- | --- |
+| 2025-05 | Raspberry Pi 4 | Pi OS 12 | Waveshare MAX-M8Q | chrony, NTPsec, ntp | 2.8 µs| [discuss](https://github.com/orgs/BYO-NTP/discussions/11) |
+| 2025-05 | Raspberry Pi 5 | Pi OS 12 | Waveshare MAX-M8Q | chrony, NTPsec, ntp | 0.7 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/11) |
 
 ## 1. INSTALL Pi OS
 
@@ -22,14 +22,18 @@ dtoverlay=pps-gpio,gpiopin=18
 EOWV
 ```
 
-Liberate the serial port from the console, create the symlink to /dev/gps0, and enable `low_latency` on the serial port:
+Liberate the serial port from the console:
 
 ```sh
 systemctl disable --now serial-getty@ttyAMA0.service
 systemctl mask serial-getty@ttyAMA0.service
 raspi-config nonint do_serial_cons 0
 raspi-config nonint do_serial_hw 0
+```
 
+Create the symlink to /dev/gps0 and enable `low_latency` on the serial port:
+
+```sh
 cat > /etc/udev/rules.d/10-gps.rules <<EOL
 # symlink /dev/ttyAMA0 to /dev/gps0
 KERNEL=="ttyAMA0", SYMLINK+="gps0", GROUP="dialout", MODE="0660"
@@ -43,7 +47,7 @@ reboot
 
 ## 3. VERIFY
 
-verify PPS is working
+verify the PPS module loaded:
 
 ```sh
 lsmod | grep pps
@@ -117,16 +121,9 @@ EO_NTP
 )
 ```
 
-## 6. INSTALL NTP daemon
+## 6. Install a NTP daemon
 
-Install your preferred NTP daemon:
-
-| Daemon | install | config file |
-| ------ | ------- | ----------- |
-| chrony | [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony) | /etc/chrony/chrony.conf |
-| NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec) | /etc/ntpsec/ntp.conf |
-| ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp)       | /etc/ntp.conf |
-
+[chrony](https://github.com/BYO-NTP/recipes/wiki/chrony), [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec), or [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp).
 
 ## References
 
