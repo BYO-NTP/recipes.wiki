@@ -37,7 +37,7 @@ In this case, dns1, a remote server on the LAN (note the small delay) is the sys
 
 After starting ntpd, it can take 15 minutes to "settle in." That can be reduced to nearer 30 seconds when at least 2 good NTP servers have iburst enabled. After ntpd has selected a ticker, it will start listening to the GPS unit and attempt to sync the PPS signal with the NMEA stream. If it succeeds, the refclock gets the `o` prefix in the `ntpq -p` output.
 
-```sh
+```console
 😈 ➜ ntpq -p
      remote           refid      st t when poll reach   delay   offset  jitter
 ==============================================================================
@@ -48,7 +48,7 @@ oGPS_NMEA(0)     .NMEA.           0 l    -   64  377    0.000  +100.00   0.196
 
 Additional PPS data can be found in other ntpq sections:
 
-```sh
+```console
 😈 ➜ ntpq -c kerninfo | grep pps
 kernel status:         pll ppsfreq ppstime ppssignal nano
 pps frequency:         37.9837
@@ -64,7 +64,7 @@ stratum=0, refid=NMEA, flags=5
 
 If your clock is seen but ntpd is not discliplining your machines clock, check the associations:
 
-```sh
+```console
 😈 ➜ ntpq -c as
 ind assid status  conf reach auth condition  last_event cnt
 ===========================================================
@@ -75,7 +75,7 @@ ind assid status  conf reach auth condition  last_event cnt
 
 Ahah, a clock_alarm. I don't know what that means but restarting ntpd resolved it.
 
-```sh
+```console
 😈 ➜ ntpq -c as
 ind assid status  conf reach auth condition  last_event cnt
 ===========================================================
