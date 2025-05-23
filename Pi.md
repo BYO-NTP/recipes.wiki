@@ -17,11 +17,11 @@ There's plenty of anecdotal evidence that temperature plays a role in the ultima
 
 ### CPU speed
 
-The default CPU governer on Pi OS 12 is `ondemand`. Quite a few build recipes suggest switching it to `performance`. In my testing, it did make a small improvement:
+The default CPU governer on the Pi 4 and Pi 5 with Pi OS 12 is `ondemand`. Quite a few build recipes suggest switching it to `performance`. In my testing, it did make a small improvement:
 
 <img src="https://byo-ntp.github.io/recipes/img/LEA-M8T/linux-cpu-governers.jpeg" alt="graph of NTP server accuracy with CPU governers ondemand, performance, and powersave">
 
-The biggest difference is that `performance` boosted the CPU temperature from 42ºC to 52ºC by locking the CPU frequency at 2.4GHz. It also improved my accuracy from 4 µs to 3 µs during a 12-hour measurement window, by avoiding the occasional oscillations that went 1 µs wider. This aroused my curiosity so I also tested `powersave`, which is the best of both worlds: the CPU ran 10ºC cooler (longer lasting) **and** it avoided those wider oscillations. It seems that 1.5GHz is plenty adequate for ntpd and the CPU frequency variation that affects precision.
+The biggest difference is that `performance` boosted the CPU temperature from 42ºC to 52ºC by locking the CPU frequency at 2.4GHz. It also improved my accuracy from 4 µs to 3 µs during a 12-hour measurement window, by avoiding the occasional oscillations that went 1 µs wider. This aroused my curiosity so I also tested `powersave`: the CPU ran 10ºC cooler (longer lasting) **and** it avoided those wider oscillations. It seems that it's the CPU frequency variation that is affecting precision.
 
 ### nohz=off
 

@@ -18,10 +18,20 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 
 ## DISABLE
 
+### FreeBSD
+
+```sh
+service ntpd stop
+sysrc ntpd_enable=NO
+```
+
+### Linux
+
 ```sh
 systemctl stop ntpd
 systemctl disable ntpd
 ```
+
 
 ## References
 

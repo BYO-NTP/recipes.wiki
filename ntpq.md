@@ -1,5 +1,7 @@
 ## USAGE
 
+There's a [legend](#LEGEND) below, to help interpret the output.
+
 This is a host running NTPsec with a $12 VK-162 USB GPS
 
 ```sh
@@ -29,7 +31,7 @@ This is a Pi 4 running NTPsec with a GPS hat:
 oPPS(0)                     .PPS.            0 l    -    4  377   0.0000  -0.0001   0.0017
 ```
 
-In this case, dns1, a remote server on the LAN (note the small delay) is the system peer and the PPS source is active and disciplining the system clock. All three of the other sources are `+` candidates to be the system peer.
+In this case, dns1, a remote server on the LAN (note the small delay) is the system peer and the PPS source is active and disciplining the system clock. All three of the other sources are `+` candidates to be the system peer. This is ideal as it'll keep us from losing our PPS sync. See also, [mindist](https://github.com/BYO-NTP/recipes/wiki/ntpd#mindist-ntpsec).
 
 ### Debugging PPS
 
@@ -98,7 +100,7 @@ On macOS, run this command (with a valid hostname) in a new Terminal.app window:
 printf '\e[8;9;80t'; ssh -t pi5.local watch -n3 ntpq -c peer
 ```
 
-If the remote is FreeBSD, install the gnu-watch package and use by that name (there's already a differnt 'watch' utility on FreeBSD).
+If the remote is FreeBSD, install the gnu-watch package and use by that name (there's already a different 'watch' utility on FreeBSD).
 
 ## References
 

@@ -21,10 +21,9 @@ Choosing a ntpd can be as simple as:
   - better names: NMEA, PPS, GPSD_JSON
   - ambigious names:
     - GPS: was it GPS, Beidou, or Galileo? Was it NMEA or PPS?
+- [ntp clock commands & options](https://www.ntp.org/documentation/4.2.8-series/clockopt/)
 
-
-
-### [ntp clock commands & options](https://www.ntp.org/documentation/4.2.8-series/clockopt/)
+### minjitter
 
 minjitter is the minimum allowed jitter (in seconds) for a reference clock.
 If a time source reports jitter lower than this, NTP will treat it as if it were equal to minjitter.
@@ -77,4 +76,4 @@ Ways to avoid losing our peer are:
 
 ## Citations
 
-1. Projects such as [ntpd-rs](https://github.com/pendulum-project/ntpd-rs) and [Ntimed](https://github.com/bsdphk/Ntimed) are excluded due to lack of Reference Clock (gnss) support.
+1. Projects such as [ntpd-rs](https://github.com/pendulum-project/ntpd-rs) and [Ntimed](https://github.com/bsdphk/Ntimed) are excluded due to being abandonware or lack of Reference Clock (gnss) support.

@@ -17,7 +17,7 @@ apt-get remove fake-hwclock -y
 
 ## CONFIGURE
 
-FreeBSD & Linux users get to skip adding any sensors to OpenNTPD as it open supports GPS units via the OpenBSD sensors implementation.
+FreeBSD & Linux users get to skip adding any sensors to OpenNTPD as it only supports GPS units via the OpenBSD sensors implementation.
 
 ## References
 

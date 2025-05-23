@@ -30,6 +30,15 @@ service ntpsec restart
 
 ## DISABLE
 
+### FreeBSD
+
+```sh
+service ntpd stop
+sysrc ntpd_enable=NO
+```
+
+### Linux
+
 ```sh
 systemctl stop ntpsec
 systemctl disable ntpsec
@@ -39,12 +48,11 @@ systemctl disable ntpsec
 
 Should it be necessary to build/rebuild NTPsec from sources, these should help.
 
-### FreeBSD Ports
+### FreeBSD [Ports](https://github.com/BYO-NTP/recipes/wiki/FreeBSD#PORTS)
 
 ```sh
-pkg install -y git-lite portconfig bison pkgconf
-test -f /usr/ports/UPDATING || git clone https://github.com/freebsd/freebsd-ports.git /usr/ports
 cd /usr/ports/net/ntpsec
+pkg install -y portconfig bison pkgconf
 git pull
 make install clean
 ```
@@ -69,7 +77,6 @@ PYTHONARCHDIR=/usr/lib/python3/dist-packages
 --pythondir=/usr/lib/python3.11/dist-packages \
 --pythonarchdir=/usr/lib/python3.11/dist-packages
 ```
-
 
 ## References
 
