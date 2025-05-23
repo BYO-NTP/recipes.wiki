@@ -1,6 +1,6 @@
 | date | server | os | gnss | daemon | accuracy | 🗣️ |
 | ---- | ------ | --- | --- | ----- | -------- | --- |
-| 2025-05 | Raspberry Pi 4 | FreeBSD 14.2 | Stratux VK-162<br>u-blox 7 | chrony, NTPsec, ntp | 1 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/9)  |
+| 2025-05 | Raspberry Pi 4 | FreeBSD 14.2 | Stratux VK-162, u-blox 7 | chrony<br>NTPsec<br>ntp | 1 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/9)  |
 
 ## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4)
 
