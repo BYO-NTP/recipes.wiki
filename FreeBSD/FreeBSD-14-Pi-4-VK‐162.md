@@ -1,4 +1,4 @@
-| date | server | os | gnss | daemon | accuracy | 🗣️ |
+| date | server | os | gnss | daemon | 🎯 | 🗣️ |
 | ---- | ------ | --- | --- | ----- | -------- | --- |
 | 2025-05 | Raspberry Pi 4 | FreeBSD 14.2 | Stratux VK-162<br>u-blox 7 | chrony<br>NTPsec<br>ntp | 1 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/9)  |
 

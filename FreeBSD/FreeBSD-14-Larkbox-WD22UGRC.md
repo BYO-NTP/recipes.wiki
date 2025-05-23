@@ -1,4 +1,4 @@
-| date | server | os | gnss | daemon | accuracy | discussion |
+| date | server | os | gnss | daemon | 🎯 | 🗣️ |
 | ---- | ------ | --- | --- | ----- | --------- | ---------- |
 | 2025-05-12 | Chuwi Larkbox X | FreeBSD 14.2 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony, NTPsec, ntp | 12µs | [link](https://github.com/orgs/BYO-NTP/discussions/8)
 

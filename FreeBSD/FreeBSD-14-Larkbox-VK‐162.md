@@ -1,4 +1,4 @@
-| date | server | os  | gnss | daemon | accuracy | 🗣️ |
+| date | server | os  | gnss | daemon |  🎯 | 🗣️ |
 | ---- | ------ | --- | ---- | ------ | -------- | -- |
 | 2025-05 | Chuwi Larkbox X | FreeBSD 14.2 | Stratux VK-162, u-blox 7 | chrony, NTPsec, ntp | 38 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/7) |
 

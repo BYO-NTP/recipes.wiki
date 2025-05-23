@@ -1,4 +1,4 @@
-| date | server | os | gnss | daemon | accuracy | 🗣️ |
+| date | server | os | gnss | daemon | 🎯 | 🗣️ |
 | ---- | ------ | --- | --- | ----- | --------- | --- |
 | 2025-05 | Raspberry Pi 4 | FreeBSD 14.2 | Waveshare MAX-M8Q | chrony, NTPsec, ntp | 4.6 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/1) |
 

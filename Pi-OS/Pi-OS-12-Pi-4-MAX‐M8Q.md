@@ -1,7 +1,7 @@
 | date | server | os | gnss | daemon | 🎯 | 🗣️ |
 | ---- | ------ | --- | --- | ----- | --- | --- |
-| 2025-05 | Raspberry Pi 4 | Pi OS 12 | Waveshare MAX-M8Q | chrony, NTPsec, ntp | 2.8 µs| [discuss](https://github.com/orgs/BYO-NTP/discussions/11) |
-| 2025-05 | Raspberry Pi 5 | Pi OS 12 | Waveshare MAX-M8Q | chrony, NTPsec, ntp | 0.7 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/11) |
+| 2025-05 | Raspberry Pi 4 | Pi OS 12 | Waveshare MAX-M8Q | chrony<br>NTPsec<br>ntp | 2.8 µs| [discuss](https://github.com/orgs/BYO-NTP/discussions/11) |
+| 2025-05 | Raspberry Pi 5 | Pi OS 12 | Waveshare MAX-M8Q | chrony<br>NTPsec<br>ntp | 0.7 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/11) |
 
 ## 1. INSTALL Pi OS
 
