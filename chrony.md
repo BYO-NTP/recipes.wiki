@@ -1,6 +1,6 @@
 ## INSTALL
 
-### 1. gpsd
+### 1. Install gpsd
 
 ```sh
 curl -sS https://byo-ntp.github.io/tools/gpsd/install.sh | sh
@@ -8,7 +8,7 @@ curl -sS https://byo-ntp.github.io/tools/gpsd/install.sh | sh
 
 [manual instructions](https://github.com/BYO-NTP/recipes/wiki/gpsd), [source code](https://github.com/BYO-NTP/tools/blob/main/gpsd/install.sh), and [discussion](https://github.com/orgs/BYO-NTP/discussions/2).
 
-### 2. Install & Configure
+### 2. Install chrony
 
 ```sh
 curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
@@ -17,6 +17,8 @@ curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 [source code](https://github.com/BYO-NTP/tools/blob/main/chrony/install.sh), [discussion](https://github.com/orgs/BYO-NTP/discussions/3)
 
 ## RESTART
+
+For reference, use when needed.
 
 ```sh
 service chronyd start  # FreeBSD
@@ -37,7 +39,10 @@ Tip: add `-v` to show a legend
 After adding the REFCLOCK line(s) and restarting chrony, see what chrony thinks of the new refclock:
 
 ```sh
-🌀 ➜ chronyc sources
+chronyc sources
+```
+
+```
 MS Name/IP address         Stratum Poll Reach LastRx Last sample
 ===============================================================================
 #- NMEA                          0   4   377    10   +219us[ +219us] +/-  224us
@@ -47,14 +52,14 @@ MS Name/IP address         Stratum Poll Reach LastRx Last sample
 ^- -------------------           3   6   377    20  -1820us[-1820us] +/-   18ms
 ```
 
-Not bad!
+PPS is locked on and NMEA offset is under a µs, this is quite good!
 
-Now, let it run for a hour and see how close your build is to the referenced one:
+## MONITOR
+
+Let chrony run for a hour and see how close your build is to the reference:
 
 1. Measure your [offset](https://github.com/BYO-NTP/recipes/wiki/offset)
-
-
-Again, not bad!
+2. Use something like [telegraf](https://github.com/BYO-NTP/recipes/wiki/telegraf) + influxdb + grafana for statistics.
 
 ## References
 

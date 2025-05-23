@@ -6,24 +6,27 @@ Install, configure, and start NTPsec.
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```
 
+[source code](https://github.com/BYO-NTP/tools/blob/main/ntpsec/install.sh), and [discussion](https://github.com/orgs/BYO-NTP/discussions/5).
+
 ## RESTART
 
 ### FreeBSD
 
 ```sh
-service ntpd start
+service ntpd restart
 ```
 
 ### Pi OS / Debian / Linux
 
 ```sh
-service ntpsec start
+service ntpsec restart
 ```
 
 ## VERIFY
 
-1. Use [ntpq](https://github.com/BYO-NTP/recipes/wiki/ntpq) commands
-2. Measure your [offset](https://github.com/BYO-NTP/recipes/wiki/offset)
+- Use [ntpq](https://github.com/BYO-NTP/recipes/wiki/ntpq) commands
+- Measure your [offset](https://github.com/BYO-NTP/recipes/wiki/offset)
+- Use something like [telegraf](https://github.com/BYO-NTP/recipes/wiki/telegraf) + influxdb + grafana for statistics.
 
 ## DISABLE
 

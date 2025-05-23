@@ -106,7 +106,8 @@ For a great shell, try a well-configured `zsh` + starship:
 curl -sS https://byo-ntp.github.io/tools/zsh/install.sh | sh
 ```
 
-## References
+## REFERENCES
 
+- [Pi Optimizations](https://github.com/BYO-NTP/recipes/wiki/Pi#OPTIMIZATION)
 - [Pi config.txt](https://www.raspberrypi.com/documentation/computers/config_txt.html#common-options)
 - Jacob Deane, [Setting up a Pi the right way](https://www.jacobdeane.com/iot/2020/setting-up-a-pi-the-right-way-according-to-me/)

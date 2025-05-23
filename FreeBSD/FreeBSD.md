@@ -65,6 +65,15 @@ fetch -o - https://byo-ntp.github.io/tools/zsh/install.sh | sh
 freebsd-update fetch install
 ```
 
+### PORTS
+
+Usually not needed, but for reference, here's how to install the ports tree:
+
+```sh
+pkg install -y git-lite
+git clone https://github.com/freebsd/freebsd-ports.git /usr/ports/
+```
+
 ## References
 
 - FreeBSD [home page](https://www.freebsd.org)

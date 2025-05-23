@@ -1,10 +1,15 @@
 | date | server | os | gnss | daemon |
 | ---- | ------ | --- | --- | ----- |
 | 2025-05 | Raspberry Pi 4 | Pi OS 12 | Waveshare MAX-M8Q | chrony, NTPsec, ntp |
+| 2025-05 | Raspberry Pi 5 | Pi OS 12 | Waveshare MAX-M8Q | chrony, NTPsec, ntp |
 
-## 1. [Install Pi OS 12](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-4)
+## 1. INSTALL Pi OS
 
-## 2. Prepare the Serial & enable PPS
+[Pi 4](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-4), [Pi 5](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-5)
+
+## 2. CONFIGURE
+
+Enable PPS:
 
 ```sh
 apt install -y pps-tools setserial
@@ -32,10 +37,11 @@ KERNEL=="ttyAMA0", SYMLINK+="gps0", GROUP="dialout", MODE="0660"
 # configure the serial port for low latency.
 KERNEL=="ttyAMA0", RUN+="/bin/setserial /dev/ttyAMA0 low_latency"
 EOL
+
 reboot
 ```
 
-## 4. Verify
+## 3. VERIFY
 
 verify PPS is working
 
@@ -63,6 +69,10 @@ source 0 - assert 1747026176.000000660, sequence: 4757 - clear  1747023968.10002
 ```
 
 Hooray!
+
+## 4. CHOOSE
+
+Export the refclock definitions for your NTP daemon:
 
 ### chrony
 
@@ -107,9 +117,9 @@ EO_NTP
 )
 ```
 
-## 6. Install and Configure a NTP daemon
+## 6. INSTALL NTP daemon
 
-Install your preferred NTP daemon. Then add the refclock line(s) below to the corresponding config file.
+Install your preferred NTP daemon:
 
 | Daemon | install | config file |
 | ------ | ------- | ----------- |

@@ -1,26 +1,20 @@
 ## INSTALL
 
-### FreeBSD
+FreeBSD has included the reference ntp daemon and PPS kernel support since the FreeBSD 3 release in 1998. The installer merely configures it for you.
 
-FreeBSD has included the reference ntp daemon and PPS kernel support since the FreeBSD 3 release in 1998. This step configures it for you.
-
-```sh
-fetch -o - https://byo-ntp.github.io/tools/ntp/install.sh | sh
-```
-
-### Linux
-
-On Debian, installing `ntp` from packages will get you ntpsec. To run the canonical ntpd, you have to build it. The install.sh script in the next step does it for you.
+On Pi OS / Debian, installing `ntp` from packages will get you ntpsec. To run the canonical ntpd, it must be built from source. The install.sh script does it for you.
 
 ```sh
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
 
+[source code](https://github.com/BYO-NTP/tools/blob/main/ntp/install.sh), and [discussion](https://github.com/orgs/BYO-NTP/discussions/4).
+
 ## VERIFY
 
 - Use [ntpq](https://github.com/BYO-NTP/recipes/wiki/ntpq) commands
-- install [telegraf](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-telegraf)
-- After an hour or three, measure your [offset](https://github.com/BYO-NTP/recipes/wiki/offset) and update your config.
+- After an hour or three, measure the [offset](https://github.com/BYO-NTP/recipes/wiki/offset). Update the config if appropriate.
+- Use something like [telegraf](https://github.com/BYO-NTP/recipes/wiki/telegraf) + influxdb + grafana for statistics.
 
 ## DISABLE
 
@@ -72,3 +66,5 @@ Perhaps you need to compile ntpd for a special driver:
 cd /usr/ports/net/ntp
 make install clean
 ```
+
+If the ports tree is empty, install instructions are [here](https://github.com/BYO-NTP/recipes/wiki/FreeBSD#ports)

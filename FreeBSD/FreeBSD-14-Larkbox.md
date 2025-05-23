@@ -38,7 +38,7 @@ ssh root@pi4
 
 ### enable re1
 
-The 2.5Gb NIC will be recognized with the newer driver:
+The 2.5Gb NIC is recognized by the newer driver:
 
 ```sh
 pkg install -y realtek-re-kmod
@@ -52,7 +52,7 @@ DISABLED="$(grep ^ifconfig_re0= /etc/rc.conf | grep txsum)"
 if [ -z "$DISABLED" ]; then
   ifconfig re0 -rxcsum -txcsum -rxcsum6 -txcsum6
   ifconfig re1 -rxcsum -txcsum -rxcsum6 -txcsum6
-  sed -i '' -e '/^ifconfig_re0=/ s/"$/ -rxcsum -txcsum -lro"/' /etc/rc.conf
+  sed -i '' -e '/^ifconfig_re0=/ s/"$/ -rxcsum -txcsum"/' /etc/rc.conf
 fi
 
 DISABLED="$(grep ^ifconfig_re0_ipv6 /etc/rc.conf | grep sum6)"
@@ -67,62 +67,10 @@ fi
 sysrc devmatch_blocklist="if_iwlwifi iwlwifi if_iwlwifi-Qu-b0-hr-b0 if_iwlwifi-Qu-c0-hr-b0 if_iwlwifi-QuZ-a0-hr-b0 if_iwlwifi-so-a0-hr-b0"
 ```
 
-### update
-
-```sh
-freebsd-update fetch install
-reboot
-```
-
 ### localize
 
-```sh
-echo "
-Welcome to $(hostname)!
-" > /etc/motd.template
-service motd onestart
+Apply the [FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD) changes.
 
-ntpdate pool.ntp.org
-test -e /etc/localtime || tzsetup
-```
-
-Disable ttys we don't need:
-
-```sh
-sed -i '' -e '/^ttyv[2-7]/ s/onifexists/off/' /etc/ttys
-kill -HUP 1
-```
-
-### switch pkg repo to latest
-
-This is a preference. The default quarterly updates with only security patches is a good default for production. To get more frequent package updates, switch to latest.
-
-```sh
-mkdir -p /usr/local/etc/pkg/repos
-
-cat > /usr/local/etc/pkg/repos/FreeBSD.conf <<EOF
-FreeBSD: {
-  url: "pkg+http://pkg.FreeBSD.org/\${ABI}/latest"
-}
-EOF
-
-pkg upgrade -y
-```
-
-### Install and configure zsh
-
-```sh
-curl -sS https://byo-ntp.github.io/tools/zsh/install.sh | sh
-```
-
-### Add ports
-
-If needed, install the ports tree:
-
-```sh
-pkg install -y git-lite
-git clone https://github.com/freebsd/freebsd-ports.git /usr/ports/
-```
 
 ## References
 

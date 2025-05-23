@@ -6,6 +6,8 @@
 curl -sS https://byo-ntp.github.io/tools/gpsd/install.sh | sh
 ```
 
+[source code](https://github.com/BYO-NTP/tools/blob/main/gpsd/install.sh), and [discussion](https://github.com/orgs/BYO-NTP/discussions/2).
+
 ### MANUAL
 
 #### FreeBSD

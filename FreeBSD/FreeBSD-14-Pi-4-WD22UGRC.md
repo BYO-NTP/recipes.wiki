@@ -79,6 +79,13 @@ dtoverlay=pps-gpio,gpiopin=18
 enable_uart=1
 ```
 
+ttyu0 (aka cuau0) is our GPS, tell getty to ignore it:
+
+```sh
+sed -i '' -e '/^ttyu0/ s/onifconsole/off/' /etc/ttys
+kill -HUP 1
+```
+
 ## 6. Reboot and verify
 
 Power off your Pi (`poweroff`) and install the GPS hat. Power it on and verify that it's working:

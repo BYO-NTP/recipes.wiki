@@ -1,6 +1,6 @@
-| date | server | os | gnss | daemon |
-| ---- | ------ | --- | --- | ----- |
-| 2025-05 | Chuwi Larkbox X | FreeBSD 14.2 | Stratux VK-162<br>u-blox 7 | chrony, NTPsec, ntp |
+| date | server | os | gnss | daemon | discussion | accuracy |
+| ---- | ------ | --- | --- | ----- | [link](https://github.com/orgs/BYO-NTP/discussions/7) |
+| 2025-05 | Chuwi Larkbox X | FreeBSD 14.2 | Stratux VK-162<br>u-blox 7 | chrony, NTPsec, ntp | 15 ms |
 
 ## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Larkbox)
 
@@ -8,7 +8,7 @@
 
 ## 3. Set up /dev/gps0
 
-Create devfs links so that our NTP daemons and gpsd do not need any special configuration:
+Create devfs links for our NTP daemons and gpsd:
 
 ```sh
 grep -q gps0 /etc/devfs.conf || echo 'link    cuaU0 gps0' >> /etc/devfs.conf
@@ -57,3 +57,7 @@ Install your preferred NTP daemon. Then add the refclock line(s) below to the co
 | NTPsec | [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec) | /usr/local/etc/ntp.conf |
 | ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp) | /etc/ntp.conf |
 
+
+## REFERENCES
+
+<img src="https://byo-ntp.github.io/recipes/img/VK-162/chuwi-bsd-u7-sec.png">
