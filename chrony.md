@@ -1,12 +1,10 @@
 ## INSTALL
 
-### 1. Install gpsd
+### 1. Install [gpsd](https://github.com/BYO-NTP/recipes/wiki/gpsd)
 
 ```sh
 curl -sS https://byo-ntp.github.io/tools/gpsd/install.sh | sh
 ```
-
-[manual instructions](https://github.com/BYO-NTP/recipes/wiki/gpsd), [source code](https://github.com/BYO-NTP/tools/blob/main/gpsd/install.sh), and [discussion](https://github.com/orgs/BYO-NTP/discussions/2).
 
 ### 2. Install chrony
 
@@ -64,8 +62,9 @@ Let chrony run for a hour and see how close your build is to the reference:
 ## References
 
 - [chrony](https://chrony-project.org)
-- [chrony.conf](https://chrony-project.org/doc/4.6.1/chrony.conf.html)
-- [GNSS drivers](https://chrony-project.org/doc/4.6.1/chrony.conf.html)
+  - [chrony.conf](https://chrony-project.org/doc/4.6.1/chrony.conf.html)
+  - [GNSS drivers](https://chrony-project.org/doc/4.6.1/chrony.conf.html)
 - [NTP Pool Project](https://www.ntppool.org/en/use.html)
-- Austin's Nerdy Things, [Revisiting Microsecond Accurate NTP in 2025](https://austinsnerdythings.com/2025/02/14/revisiting-microsecond-accurate-ntp-for-raspberry-pi-with-gps-pps-in-2025/)
-- [Chronos Redux: On FreeBSD](https://srfilipek.medium.com/chronos-redux-on-freebsd-df79bc109c3f)
+- build recipes
+  - 2025, Austin's Nerdy Things, [Revisiting Microsecond Accurate NTP](https://austinsnerdythings.com/2025/02/14/revisiting-microsecond-accurate-ntp-for-raspberry-pi-with-gps-pps-in-2025/)
+  - 2021, [Chronos Redux: On FreeBSD](https://srfilipek.medium.com/chronos-redux-on-freebsd-df79bc109c3f)

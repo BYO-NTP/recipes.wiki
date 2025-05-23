@@ -1,5 +1,3 @@
-## FreeBSD
-
 ## CONFIGURE
 
 ### HOSTNAME
@@ -26,7 +24,7 @@ test -e /etc/localtime || tzsetup
 pkg install -y curl
 ```
 
-This is primarily helpful for the documentation author. One could instead, substitue the command `curl -sS` with `fetch -o -` when the former is encountered.
+This is primarily helpful for the documentation author. One could instead, substitue `fetch -o -` when a `curl -sS` is encountered in the build documents.
 
 ### TTYS
 
@@ -65,6 +63,12 @@ fetch -o - https://byo-ntp.github.io/tools/zsh/install.sh | sh
 freebsd-update fetch install
 ```
 
+## References
+
+- FreeBSD [home page](https://www.freebsd.org)
+  - [Download](https://www.freebsd.org/where/)
+  - FreeBSD Handbook, [ports](https://docs.freebsd.org/en/books/handbook/ports/)
+
 ### PORTS
 
 Usually not needed, but for reference, here's how to install the ports tree:
@@ -74,7 +78,3 @@ pkg install -y git-lite
 git clone https://github.com/freebsd/freebsd-ports.git /usr/ports/
 ```
 
-## References
-
-- FreeBSD [home page](https://www.freebsd.org)
-  - [Download](https://www.freebsd.org/where/)

@@ -10,7 +10,7 @@
 
 ## 3. Reserve the UART for GNSS
 
-Tell the boot loader to ignore console input. When doing build testing, I perform this step by attaching the SD card to VM running FreeBSD.
+Tell the boot loader to ignore console input. If this isn't done before attaching the hat, the SD will not be bootable. When doing build testing, I perform this step by attaching the SD card to a VM running FreeBSD.
 
 ```sh
 sysrc -f /boot/loader.conf autoboot_delay=-1
@@ -26,26 +26,38 @@ sed -i '' -e '/^ttyu0/ s/onifconsole/off/' /etc/ttys
 kill -HUP 1
 ```
 
+Alias the serial port to /dev/gps0:
+
+```sh
+grep gps0 /etc/devfs.conf || echo 'link    cuau0 gps0' >> /etc/devfs.conf
+service devfs restart
+```
+
 Add the `ntpd` user to the `dialer` group, so it has permission to access the serial device:
 
 ```sh
 pw groupmod dialer -m ntpd
 ```
 
-## 4. Enable GNSS hat and PPS
+## 4. Enable PPS
 
-The distributed FreeBSD image doesn't include all the Pi overlays. Install them and copy to the SD card.
+The distributed FreeBSD image doesn't include the overlay we need. Install the package and copy the overlays to the SD card.
 
 ```sh
 pkg install -y rpi-firmware
 cp -p /usr/local/share/rpi-firmware/overlays/* /boot/efi/overlays/
 ```
 
-Load the [gpsiopps](https://man.freebsd.org/cgi/man.cgi?query=gpiopps&apropos=0&sektion=0&manpath=NetBSD+10.1&arch=default&format=html) kernel module and allow the `ntpd` user read access:
+Load the [gpsiopps](https://man.freebsd.org/cgi/man.cgi?query=gpiopps&apropos=0&sektion=0&manpath=NetBSD+10.1&arch=default&format=html) kernel module.
 
 ```sh
 kldload gpiopps
 echo 'gpiopps_load="YES"' >> /boot/loader.conf
+```
+
+Allow the `ntpd` user read access:
+
+```sh
 cat >> /etc/devfs.rules <<EONTP
 [devfsrules_ntp=10]
 add path 'gpiopps0' mode 0660 group ntpd
@@ -54,20 +66,18 @@ sysrc devfs_system_ruleset+="devfsrules_ntp"
 service devfs restart
 ```
 
-NTP daemons (and gpsd) expect to find PPS output at `/dev/pps0` but the gpiopps module mounts it at `/dev/giopps0`. Add a devfs entry to alias it to `/dev/pps0`, and also for `/dev/gps0`.
+NTP daemons (and gpsd) expect to find PPS output at `/dev/pps0` but the gpiopps module mounts it at `/dev/giopps0`. Alias it to `/dev/pps0`.
 
 ```sh
 grep pps0 /etc/devfs.conf || echo 'link    gpiopps0 pps0' >> /etc/devfs.conf
-grep gps0 /etc/devfs.conf || echo 'link    cuau0 gps0' >> /etc/devfs.conf
 service devfs restart
 ```
 
 ## 5. Pi support for NMEA & PPS
 
-Add to /boot/efi/config.txt
+Add to /boot/efi/config.txt in the `[all]` section:
 
 ```
-[all]
 dtparam=audio=off
 dtoverlay=disable-bt
 dtoverlay=disable-wifi
@@ -82,13 +92,16 @@ enable_uart=1
 Power off your Pi (`poweroff`) and install the GPS hat. Power it on and verify that it's working:
 
 ```sh
-➜ dmesg | egrep '(uart|pps)'
+dmesg | egrep '(uart|pps)'
+```
+
+```
 gpiopps0: <GPIO PPS> on ofwbus0
 gpiopps0: PPS input on gpio0 pin 18
 uart0: <PrimeCell UART (PL011)> mem 0x7e201000-0x7e2011ff irq 16 on simplebus0
 ```
 
-## 7. save your refclock config
+## 7. save a refclock config
 
 ### chrony
 
@@ -134,6 +147,6 @@ Install your preferred NTP daemon. Then add the refclock line(s) below to the co
 | ntp    | [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp) | /etc/ntp.conf |
 
 
-## References
+## REFERENCES
 
 - [Discussion about this build](https://github.com/BYO-NTP/recipes/discussions/1)

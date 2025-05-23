@@ -1,6 +1,6 @@
 | date | server | os  | gnss | daemon | accuracy | 🗣️ |
 | ---- | ------ | --- | ---- | ------ | -------- | -- |
-| 2025-05 | Chuwi Larkbox X | FreeBSD 14.2 | Stratux VK-162<br>u-blox 7 | chrony, NTPsec, ntp | 15 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/7) |
+| 2025-05 | Chuwi Larkbox X | FreeBSD 14.2 | Stratux VK-162, u-blox 7 | chrony, NTPsec, ntp | 38 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/7) |
 
 ## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Larkbox)
 

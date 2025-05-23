@@ -38,7 +38,7 @@ ssh root@pi4
 
 ### enable re1
 
-The 2.5Gb NIC is recognized by the newer driver:
+To enable the 2.5Gb NIC, use the newer drivers:
 
 ```sh
 pkg install -y realtek-re-kmod

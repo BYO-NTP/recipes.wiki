@@ -6,33 +6,39 @@
 
 ## 2. Plug the VK-162 into a available USB port
 
-When you plug in a USB device, FreeBSD emits a couple lines of text to the console and dmesg:
+When a USB device is plugged in, FreeBSD emits a couple lines of text to the console and dmesg:
 
 ```sh
-😈 ~ ❯ dmesg | grep -i gps
+dmesg | grep -i gps
+```
+
+```
 ugen1.6: <u-blox AG - www.u-blox.com u-blox 7 - GPS/GNSS Receiver> at usbus1
 umodem0: <u-blox AG - www.u-blox.com u-blox 7 - GPS/GNSS Receiver, class 2/0, rev 1.10/1.00, addr 5> on usbus1
 ```
 
-The device was attached with the `umodem` driver so we can read the docs for [umodem](https://man.freebsd.org/cgi/man.cgi?query=umodem&apropos=0&sektion=4&manpath=FreeBSD+14.2-RELEASE&arch=default&format=html) and determine that the USB device was attached at `/dev/cuaU*`.
+That output tells us the device was attached with the `umodem` driver so we can read the docs for [umodem](https://man.freebsd.org/cgi/man.cgi?query=umodem&apropos=0&sektion=4&manpath=FreeBSD+14.2-RELEASE&arch=default&format=html) and determine that the USB device was attached at `/dev/cuaU*`.
 
 ```sh
-😈 ➜ ls /dev/cuaU* 
-/dev/cuaU0      /dev/cuaU0.init /dev/cuaU0.lock
+ls /dev/cuaU*
 ```
 
 And there it is!
 
+```
+/dev/cuaU0      /dev/cuaU0.init /dev/cuaU0.lock
+```
+
 ## 3. Set up /dev/gps0
 
-Create devfs links so that our NTP daemons and maybe gpsd can find the GPS without any special configuration:
+Create devfs links for our NTP daemons:
 
 ```sh
 grep -q gps0 /etc/devfs.conf || echo 'link    cuaU0 gps0' >> /etc/devfs.conf
 service devfs restart
 ```
 
-## 4. save your refclock config
+## 4. export a refclock config
 
 ### chrony
 
@@ -62,7 +68,7 @@ EO_NTP
 )
 ```
 
-## 5. Install a ntp daemon
+## 5. Install a NTP daemon
 
 [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony), [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec), or [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp).
 

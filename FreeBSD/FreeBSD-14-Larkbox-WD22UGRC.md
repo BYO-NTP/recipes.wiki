@@ -15,13 +15,16 @@ Plug the USB adapter into a Windows computer that has u-blox u-center installed.
 Plug the USB adapter into the FreeBSD server and a few lines of text should be emitted to the console, dmesg, and /var/log/messages:
 
 ```sh
-➜ dmesg | grep -i ftdi
+dmesg | grep -i ftdi
+```
+
+```
 ugen1.7: <FTDI FT232R USB UART> at usbus1
 uftdi0 on uhub2
 uftdi0: <FTDI FT232R USB UART, class 0/0, rev 2.00/6.00, addr 6> on usbus1
 ```
 
-This tells us that FreeBSD recognizes the USB adapter and [ucom](https://man.freebsd.org/cgi/man.cgi?query=ucom&sektion=4&format=html) has connected the serial port to the system.
+This tells us that FreeBSD recognized the USB adapter and [ucom](https://man.freebsd.org/cgi/man.cgi?query=ucom&sektion=4&format=html) has connected the serial port to the system.
 
 Get some data from it (Control-C to disconnect):
 
