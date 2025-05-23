@@ -54,4 +54,4 @@ and settings for them
 ## REFERENCE
 
 - wikipedia [UART](https://en.wikipedia.org/wiki/Universal_asynchronous_receiver-transmitter)
-
+- Conor Robinson, [Raspberry Pi NTP server](https://conorrobinson.ie/raspberry-pi-ntp-server-part-6/)

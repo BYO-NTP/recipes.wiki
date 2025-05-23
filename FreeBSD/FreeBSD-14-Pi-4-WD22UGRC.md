@@ -6,7 +6,7 @@
 
 ## 2. Assemble the WD22UGRC
 
-There's a [Bill of Materials](#Bill-of-Materials) and assembly photo below. The WD22UGRC can be connected to the Pi 4 via wires to the GPIO header or via a USB serial TTL adapter.
+There's a [Bill of Materials](#Bill-of-Materials) and assembly photos below. The WD22UGRC can be connected to the Pi 4 via wires to the GPIO header or via a USB serial TTL adapter.
 
 ## 3. Program the LEA-M8T unit
 
@@ -36,7 +36,7 @@ service devfs restart
 
 ## 5. Set up /dev/gps0
 
-Choose From GPIO or USB, depending on how the WD22UGRC is connected to the Pi.
+Choose From GPIO or USB, depending on how the WD22UGRC is connecting to the Pi.
 
 ### GPIO pins
 
@@ -66,6 +66,8 @@ sed -i '' -e '/^ttyu0/ s/onifconsole/off/' /etc/ttys
 kill -HUP 1
 ```
 
+Power off your Pi (`poweroff`) and connect the wires.
+
 #### USB serial adapter
 
 Enable PPS on the UART CTS pin (to match our wiring):
@@ -87,9 +89,9 @@ EOL
 service devfs restart
 ```
 
-## 6. Reboot and verify
+## 6. VERIFY
 
-Power off your Pi (`poweroff`) and install the GPS hat. Power it on and verify that it's working:
+Verify that it's working:
 
 ```sh
 dmesg | egrep '(uart|pps)'
