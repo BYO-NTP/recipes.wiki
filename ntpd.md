@@ -1,6 +1,6 @@
 ## NTP daemons
 
-To serve Stratum 1 level time data via NTP, there are 4 software packages available: [chrony](https://chrony-project.org/), [NTPsec](https://www.ntpsec.org), [ntp](https://www.ntp.org/documentation/), and [OpenNTPD](https://www.openntpd.org).
+To serve Stratum 1 level time data via NTP, there are only<sup><a href="#Citations">1</a></sup> 4 software packages available: [chrony](https://chrony-project.org/), [NTPsec](https://www.ntpsec.org), [ntp](https://www.ntp.org/documentation/), and [OpenNTPD](https://www.openntpd.org).
 
 ## CHOOSING
 
