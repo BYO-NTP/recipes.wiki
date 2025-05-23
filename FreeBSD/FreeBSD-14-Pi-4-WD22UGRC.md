@@ -6,11 +6,11 @@
 
 ## 2. Assemble the WD22UGRC
 
-There's a [Bill of Materials](#Bill-of-Materials) below.
+There's a [Bill of Materials](#Bill-of-Materials) and assembly photo below. The WD22UGRC can be connected to the Pi 4 via wires to the GPIO header or via a USB serial TTL adapter.
 
 ## 3. Program the LEA-M8T unit
 
-Plug the USB adapter into a Windows computer that has u-blox u-center installed. Configure your device per recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
+Plug a USB to serial adapter into a Windows computer that has u-blox u-center installed. Configure your device per recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
 
 ## 4. Enable GNSS hat and PPS
 
@@ -34,25 +34,57 @@ sysrc devfs_system_ruleset+="devfsrules_ntp"
 service devfs restart
 ```
 
-NTP daemons (and gpsd) expect to find PPS output at `/dev/pps0` but the gpiopps module mounts it at `/dev/giopps0`. Add a devfs alias to `/dev/pps0`.
+## 5. Set up /dev/gps0
+
+Choose From GPIO or USB, depending on how the WD22UGRC is connected to the Pi.
+
+### GPIO pins
+
+Add this to the `[all]` section of /boot/efi/config.txt
 
 ```sh
-grep pps0 /etc/devfs.conf || echo 'link    gpiopps0 pps0' >> /etc/devfs.conf
-service devfs restart
-```
-
-## 5. Pi support for UART (serial) NMEA & PPS
-
-Add to the `[all]` section of /boot/efi/config.txt
-
-```ini
-dtparam=audio=off
-dtoverlay=disable-bt
-dtoverlay=disable-wifi
+grep -q pps-gpio /boot/efi/config.txt || cat >> /boot/efi/config.txt <<EOF
 
 # Huawei WD22UGRC
 dtoverlay=pps-gpio,gpiopin=18
 enable_uart=1
+EOF
+```
+
+Create devfs links for the NTP daemon:
+
+```sh
+grep pps0 /etc/devfs.conf || echo 'link    gpiopps0 pps0' >> /etc/devfs.conf
+grep -q gps0 /etc/devfs.conf || echo 'link	cuau0	gps0' >> /etc/devfs.conf
+service devfs restart
+```
+
+tell getty to ignore ttyu0 (aka cuau0) our GPS
+
+```sh
+sed -i '' -e '/^ttyu0/ s/onifconsole/off/' /etc/ttys
+kill -HUP 1
+```
+
+#### USB serial adapter
+
+Enable PPS on the UART CTS pin (to match our wiring):
+
+```sh
+sysctl hw.usb.ucom.pps_mode=1
+grep -q pps_mode /boot/loader.conf || echo 'hw.usb.ucom.pps_mode="1"' >> /boot/loader.conf
+```
+
+Create devfs links for the NTP daemon:
+
+```sh
+grep -q gps0 /etc/devfs.conf || cat >> /etc/devfs.conf <<EOL
+link	cuaU0	gps0
+link	cuaU0	gpspps0
+link	cuaU0	pps0
+EOL
+
+service devfs restart
 ```
 
 ## 6. Reboot and verify
@@ -71,7 +103,7 @@ dmesg | egrep '(uart|pps)'
 Get some data from the new com port: (Control-C to disconnect):
 
 ```sh
-cat /dev/cuau0
+cat /dev/gps0
 ```
 
 ```
@@ -93,51 +125,6 @@ Add the `ntpd` user to the `dialer` group, to grant permission to access the ser
 
 ```sh
 pw groupmod dialer -m ntpd
-```
-
-## 5. Set up /dev/gps0
-
-Choose From USB or GPIO, depending on how the WD22UGRC is connected to the Pi.
-
-#### GPIO pins
-
-Create devfs links for the NTP daemon:
-
-```sh
-grep -q gps0 /etc/devfs.conf || cat >> /etc/devfs.conf <<EOL
-link	cuau0	gps0
-EOL
-
-service devfs restart
-```
-
-tell getty to ignore ttyu0 (aka cuau0) our GPS
-
-```sh
-sed -i '' -e '/^ttyu0/ s/onifconsole/off/' /etc/ttys
-kill -HUP 1
-```
-
-#### USB serial adapter
-
-Enable PPS on the UART CTS pin (to match our wiring):
-
-```sh
-sysctl hw.usb.ucom.pps_mode=1
-grep -q pps_mode /boot/loader.conf || echo 'hw.usb.ucom.pps_mode="1"' >> /boot/loader.conf
-```
-
-## 5. Set up /dev/gps0
-
-Create devfs links for the NTP daemon:
-
-```sh
-grep -q gps0 /etc/devfs.conf || cat >> /etc/devfs.conf <<EOL
-link	cuaU0	gps0
-link	cuaU0	gpspps0
-EOL
-
-service devfs restart
 ```
 
 ## 6. save your refclock config
@@ -192,11 +179,12 @@ EO_NTPNG
 ## References
 
 - FreeBSD man page [uftdi](https://man.freebsd.org/cgi/man.cgi?query=uftdi)
-- ntpq, [ntp](https://www.ntp.org/documentation/4.2.8-series/ntpq/), [ntpsec](https://docs.ntpsec.org/latest/ntpq.html)
+- [ntpq](https://github.com/BYO-NTP/recipes/wiki/ntpq)
 - ntp, [Configuring NMEA Refclocks NEO-M8T](https://support.ntp.org/Support/ConfiguringNMEARefclocks#A_181BLOX_NEO_45M8T)
 - Austins Nerdy Things - [Revisiting Microsecond Accurate NTP](https://austinsnerdythings.com/2025/02/14/revisiting-microsecond-accurate-ntp-for-raspberry-pi-with-gps-pps-in-2025/)
+- https://pinout.xyz/pinout/uart
 
-#### Bill of Materials
+### Bill of Materials
 
 | Item   | Vendor(s) | Cost  |
 | ------ | ------ | ------: |
@@ -214,7 +202,13 @@ Pins: 1 ANT 3V3, 2 3V3/VCC, 3 TXD, 4 NC, 5 RXD, 6 TP1/1PPS, 7 NC TP2, 8 GND
 
 <img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/Huawei-WD22UGRC-LEA-M8T.jpg">
 
-And this photo shows it all wired up:
+Here it's wired to a USB adapter:
 
-- https://pinout.xyz/pinout/uart
+<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/Huawei-WD22UGRC-assembled.jpeg">
+
+Here it's wired to the Pi GPIO:
+
+<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg">
+
+
 

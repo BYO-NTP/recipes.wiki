@@ -33,6 +33,18 @@ ssh root@pi4
 rmuser -y freebsd
 ```
 
+### disable audio, bluetooth, & wifi
+
+This is a NTP server, we don't need wireless radios or sound.
+
+```sh
+grep -q pps-gpio /boot/efi/config.txt || cat >> /boot/efi/config.txt <<EOF
+dtparam=audio=off
+dtoverlay=disable-bt
+dtoverlay=disable-wifi
+EOF
+```
+
 ### localize
 
 Pick and choose from the [FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD) settings page. Some settings are fairly important (like updating).

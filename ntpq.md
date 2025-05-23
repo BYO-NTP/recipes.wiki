@@ -103,7 +103,7 @@ If the remote is FreeBSD, install the gnu-watch package and use by that name (th
 ## References
 
 - [Debugging Reference Clock Drivers](https://www.ntp.org/documentation/4.2.8-series/rdebug/)
-- [ntpq](https://www.ntp.org/documentation/4.2.8-series/ntpq/)
+- ntpq: [ntp](https://www.ntp.org/documentation/4.2.8-series/ntpq/), [NTPsec](https://docs.ntpsec.org/latest/ntpq.html)
 - ntp, [Event Messages and Status Words](https://www.ntp.org/documentation/4.2.8-series/decode/)
 
 ### LEGEND
