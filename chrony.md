@@ -40,15 +40,13 @@ After adding the REFCLOCK line(s) and restarting chrony, see what chrony thinks 
 chronyc sources
 ```
 
-```
-MS Name/IP address         Stratum Poll Reach LastRx Last sample
-===============================================================================
-#- NMEA                          0   4   377    10   +219us[ +219us] +/-  224us
-#* PPS                           0   4   377     9    -23ns[  -32ns] +/-  166ns
-^- -----------------             1   6   377   661  +3304us[+3276us] +/-   44ms
-^- ----------------------        2   7   377     9  -1115us[-1115us] +/-   67ms
-^- -------------------           3   6   377    20  -1820us[-1820us] +/-   18ms
-```
+        MS Name/IP address         Stratum Poll Reach LastRx Last sample
+        ===============================================================================
+        #- NMEA                          0   4   377    10   +219us[ +219us] +/-  224us
+        #* PPS                           0   4   377     9    -23ns[  -32ns] +/-  166ns
+        ^- -----------------             1   6   377   661  +3304us[+3276us] +/-   44ms
+        ^- ----------------------        2   7   377     9  -1115us[-1115us] +/-   67ms
+        ^- -------------------           3   6   377    20  -1820us[-1820us] +/-   18ms
 
 PPS is locked on and NMEA offset is under a µs, this is quite good!
 
