@@ -1,6 +1,6 @@
 | date | server | os | gnss | daemon | 🎯 | 🗣️ |
 | ---- | ------ | --- | --- | ----- | -- | -- |
-| 2025-05 | Raspberry Pi 5 | Pi OS 12 | Huawei WD22UGRC | chrony<br>NTPsec<br>ntp | 0.4 µs | [discuss]() |
+| 2025-05 | Raspberry Pi 5 | Pi OS 12 | Huawei WD22UGRC | chrony<br>NTPsec<br>ntp | 0.4 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/12) |
 
 <a href="https://byo-ntp.github.io/recipes/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg"><img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg" width="300" alt="Pi 5 with Huawei WD22UGRC attached"></a>
 
