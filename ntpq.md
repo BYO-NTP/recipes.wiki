@@ -4,7 +4,7 @@ There's a [legend](#LEGEND) below, to help interpret the output.
 
 This is a host running NTPsec with a $12 VK-162 USB GPS
 
-```sh
+```sh-session
 😈 ➜ ntpq -c peers
      remote           refid      st t when poll reach   delay   offset  jitter
 ==============================================================================
@@ -20,7 +20,7 @@ The `*` is indicating that the USB attached GPS unit is the system peer. Note th
 
 This is a Pi 4 running NTPsec with a GPS hat:
 
-```sh
+```sh-session
 🌀 ➜ ntpq -c pe
      remote                      refid      st t when poll reach   delay   offset   jitter
 =======================================================================================================
