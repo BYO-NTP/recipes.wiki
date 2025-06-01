@@ -4,7 +4,7 @@ The FreeBSD PI image reasonably defaults to booting on the console, which is use
 
 ### On FreeBSD
 
-Building u-boot can be done on any FreeBSD host. If /usr/ports is empty, populate it with these commands:
+If /usr/ports is empty, populate it with these commands:
 
 ```sh
 pkg install -y git-lite
