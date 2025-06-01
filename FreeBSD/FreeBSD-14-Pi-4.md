@@ -35,14 +35,12 @@ rmuser -y freebsd
 
 ### disable audio, bluetooth, & wifi
 
-This is a NTP server, we don't need wireless radios or sound.
+This is a NTP server, we don't want wireless radios or sound.
 
 ```sh
-grep -q pps-gpio /boot/efi/config.txt || cat >> /boot/efi/config.txt <<EOF
-dtparam=audio=off
-dtoverlay=disable-bt
-dtoverlay=disable-wifi
-EOF
+grep -q '^dtoverlay=disable-bt' /boot/efi/config.txt || echo 'dtoverlay=disable-bt' >> /boot/efi/config.txt
+grep -q '^dtoverlay=disable-wifi' /boot/efi/config.txt || echo 'dtoverlay=disable-wifi' >> /boot/efi/config.txt
+grep -q pps-gpio /boot/efi/config.txt || echo "dtparam=audio=off" >> /boot/efi/config.txt
 ```
 
 ### localize
