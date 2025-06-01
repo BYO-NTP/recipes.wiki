@@ -102,7 +102,7 @@ or with gpsd, via the SHM driver:
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC_SHM
-refclock shm unit 0 refid NMEA minpoll 3 maxpoll 4 time1 0.045
+refclock shm unit 0 refid NMEA minpoll 3 maxpoll 4 time1 0.053
 refclock shm unit 2 refid PPS  minpoll 1 maxpoll 2 prefer
 EO_NTPSEC_SHM
 )
@@ -113,7 +113,7 @@ EO_NTPSEC_SHM
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP
 server 127.127.20.0 minpoll 3 maxpoll 4 mode 88 prefer
-fudge  127.127.20.0 refid NMEA time2 0.047 minjitter 0.03
+fudge  127.127.20.0 refid NMEA time2 0.052 minjitter 0.03
 
 server 127.127.22.0 minpoll 1 maxpoll 2
 fudge  127.127.22.0 refid PPS

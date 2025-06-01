@@ -32,7 +32,6 @@ systemctl stop ntpd
 systemctl disable ntpd
 ```
 
-
 ## References
 
 - [ntp](https://www.ntp.org/documentation/)
@@ -46,6 +45,7 @@ systemctl disable ntpd
   - [PPS Clock Discipline](https://www.ntp.org/documentation/drivers/driver22/)
   - [Pulse-Per-Second (PPS) Signal Interfacing](https://www.ntp.org/documentation/4.2.8-series/pps/)
 - [NTP Pool Project](https://www.ntppool.org/en/use.html)
+- Meinberg [Windows port](https://www.meinbergglobal.com/english/sw/ntp.htm)
 
 ## UPGRADE
 
@@ -53,7 +53,7 @@ systemctl disable ntpd
 
 A newer version of ntp may be available as a package. To check:
 
-```sh
+```console
 ➜ ntpd --version
 ntpd 4.2.8p18-a (1)
 ➜ pkg search ^ntp-

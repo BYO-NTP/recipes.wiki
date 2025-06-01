@@ -1,17 +1,37 @@
 ## NTP daemons
 
-To serve Stratum 1 level time data via NTP, there are only<sup><a href="#Citations">1</a></sup> 4 software packages available: [chrony](https://chrony-project.org/), [NTPsec](https://www.ntpsec.org), [ntp](https://www.ntp.org/documentation/), and [OpenNTPD](https://www.openntpd.org).
+To serve Stratum 1 level time data via NTP, there are currently<sup><a href="#Citations">1</a></sup> 4 software packages available: [chrony](https://chrony-project.org/), [NTPsec](https://www.ntpsec.org), [ntp](https://www.ntp.org/documentation/), and [OpenNTPD](https://www.openntpd.org).
 
 ## CHOOSING
 
 Choosing a ntpd can be as simple as:
 
-1. Are you using Windows? If yes, use [ntpd](https://www.meinbergglobal.com/english/sw/ntp.htm).
-2. Are you using OpenBSD? If yes, use OpenNTPD.
+1. Are you using Windows? If yes, use [ntpd](https://github.com/BYO-NTP/recipes/wiki/ntp).
+2. Is the OS OpenBSD? If yes, probably use [OpenNTPD](https://github.com/BYO-NTP/recipes/wiki/openntpd).
 3. Does chrony support your OS (Unix-like)? If yes, probably use chrony.
 4. Does chrony's dependency on gpsd trouble you? If yes, use NTPsec.
 5. Does NTPsec support your OS and your GNSS? If yes, use NTPsec.
 6. Use ntpd
+
+### Thoughts
+
+- 👍 ntp has the most mature code base (since ~1980)
+  - 👍 ntp runs almost everywhere
+  - 👍 supports a myriad of reference clocks
+  - 👎 seems to have a [bus-factor](https://en.wikipedia.org/wiki/Bus_factor) problem
+  - 👎 the dev community seems insular and change resistant
+- NTPsec
+  - 👍 jettisoned much legacy code
+  - 👍 audited the code and improved security
+  - 👍 replaced the obscure refclock notations with humane tokens
+    - `127.127.22.0` -> `pps`
+    - `mode 88` -> `mode 8 baud 115200`
+    - etc...
+- chrony
+  - 👍 comparatively-modern implementation (initial release in 1997)
+  - 👍 best accuracy
+  - 👍 fastest syncronization
+  - 👎 depends on gpsd for NMEA interaction
 
 ## CONFIG
 
