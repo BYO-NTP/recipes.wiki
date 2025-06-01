@@ -1,3 +1,7 @@
+## WHY
+
+The FreeBSD PI image reasonably defaults to booting on the console, which is useful without a KVM. If a GNSS hat is installed before preparing FreeBSD to ignore console input, then the hat will be spewing data on the console. That will first interrupt u-boot and prevent booting. Once u-boot is patched, the hat will interrupt the [FreeBSD boot loader](https://man.freebsd.org/cgi/man.cgi?query=loader.conf). A custom u-boot resolves the first issue.
+
 ## install a silent u-boot
 
 ```sh
@@ -7,7 +11,7 @@ fetch -o /boot/efi/u-boot.bin https://byo-ntp.github.io/tools/uboot/u-boot-rpi4-
 
 ##  build a silent u-boot
 
-The FreeBSD PI image reasonably defaults to booting on the console, which is useful without a KVM. If a GNSS hat is installed before preparing FreeBSD to ignore console input, then the hat will be spewing data on the console. That will first interrupt u-boot and prevent booting. Once u-boot is patched, the hat will interrupt the [FreeBSD boot loader](https://man.freebsd.org/cgi/man.cgi?query=loader.conf). A custom u-boot resolves the first issue.
+This section is for DIY types, and especially for the author who will likely need to do this again.
 
 ### On FreeBSD
 
