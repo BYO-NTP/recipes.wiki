@@ -19,10 +19,12 @@ xzcat $PI_IMG | sudo dd of=/dev/disk4 status=progress
 If you're not doing this part on a macOS system, adjust /Volumes/EFI to match where the EFI partition is mounted on your OS.
 
 - Download [rpi5-uefi](https://github.com/worproject/rpi5-uefi/releases)
-- cp bcm2712-rpi-5-b.dtb RPI_EFI.fd /Volumes/EFI/
-- edit /Volumes/EFI/config.txt to be this:
+- copy the files into place:
 
-```ini
+```sh
+cd ~/Downloads/RPi5_UEFI_Release_v0.3 && \
+  cp bcm2712-rpi-5-b.dtb RPI_EFI.fd /Volumes/EFI/
+cat > /Volumes/EFI/config.txt <<EOF
 [pi5]
 armstub=RPI_EFI.fd
 device_tree_address=0x1f0000
@@ -44,6 +46,7 @@ device_tree_address=0x4000
 kernel=u-boot.bin
 
 [all]
+EOF
 ```
 
 Insert the SD card into the Pi 5 and boot onto it.
