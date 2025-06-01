@@ -1,3 +1,10 @@
+## install a silent u-boot
+
+```sh
+cp /boot/efi/u-boot.bin /boot/efi/u-boot.bin.dist
+fetch -o /boot/efi/u-boot.bin https://byo-ntp.github.io/tools/uboot/u-boot-rpi4-2025.04-silent
+```
+
 ##  build a silent u-boot
 
 The FreeBSD PI image reasonably defaults to booting on the console, which is useful without a KVM. If a GNSS hat is installed before preparing FreeBSD to ignore console input, then the hat will be spewing data on the console. That will first interrupt u-boot and prevent booting. Once u-boot is patched, the hat will interrupt the [FreeBSD boot loader](https://man.freebsd.org/cgi/man.cgi?query=loader.conf). A custom u-boot resolves the first issue.
