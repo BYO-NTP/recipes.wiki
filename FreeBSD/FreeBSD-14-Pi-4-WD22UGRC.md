@@ -105,9 +105,10 @@ Verify that it's working:
 dmesg | egrep '(uart|pps)'
 ```
 
-```
-.....TODO
-
+```console
+gpiopps0: <GPIO PPS> on ofwbus0
+gpiopps0: PPS input on gpio0 pin 18
+uart0: <PrimeCell UART (PL011)> mem 0x7e201000-0x7e2011ff irq 16 on simplebus0
 ```
 
 Get some data from the new com port: (Control-C to disconnect):
@@ -116,7 +117,7 @@ Get some data from the new com port: (Control-C to disconnect):
 cat /dev/gps0
 ```
 
-```
+```console
 $GNRMC,203047.00,A,4746.15203,N,12219.54384,W,0.000,,120525,,,A,V*06
 
 $GNZDA,203047.00,12,05,2025,00,00*79
