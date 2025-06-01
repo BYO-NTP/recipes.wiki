@@ -74,6 +74,14 @@ sed -i '' -e '/^ttyu0/ s/onifconsole/off/' /etc/ttys
 kill -HUP 1
 ```
 
+#### 5.5 grant ntpd access to /dev/cuau0
+
+Add the `ntpd` user to the `dialer` group:
+
+```sh
+pw groupmod dialer -m ntpd
+```
+
 Power off your Pi (`poweroff`) and connect the wires.
 
 #### USB serial adapter
@@ -132,13 +140,7 @@ $GNRMC,203049.00,A,4746.15203,N,12219.54
 
 It works!
 
-Add the `ntpd` user to the `dialer` group, to grant permission to access the serial device:
-
-```sh
-pw groupmod dialer -m ntpd
-```
-
-## 6. save your refclock config
+## 7. save your refclock config
 
 ### chrony
 
