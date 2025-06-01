@@ -1,15 +1,12 @@
 | date | server | os | gnss | daemon | 🎯 | 🗣️ |
 | ---- | ------ | --- | --- | ----- | --------- | --- |
 | 2025-05 | Pi 4 | FreeBSD 14.2 | Waveshare MAX-M8Q | chrony<br>NTPsec<br>ntp | 4.6 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/1) |
-| 2025-06 | Pi 5 | FreeBSD 14.2 | Waveshare MAX-M8Q | chrony<br>NTPsec<br>ntp | 0.01 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/1) | 
 
 <a href="https://byo-ntp.github.io/recipes/img/MAX-M8Q/waveshare-max-m8q-land.jpeg"><img src="https://byo-ntp.github.io/recipes/img/MAX-M8Q/waveshare-max-m8q-land.jpeg" width="500" alt="Pi 4 with Waveshare MAX-M8Q hat assembled"></a>
 
-## 1. Install FreeBSD on [Pi 4](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4) or [Pi 5](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-5)
+## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4)
 
 ## 2. [Install a silent u-boot](https://github.com/msimerson/BYO-NTP/wiki/FreeBSD-u-boot-silent)
-
-Pi 4 only. The Pi 5 install uses UEFI instead of u-boot.
 
 ## 3. Reserve the UART for GNSS
 
