@@ -40,6 +40,10 @@ Choose From GPIO or USB, depending on how the WD22UGRC is connecting to the Pi.
 
 ### GPIO pins
 
+#### 5.1 Install a [silent u-boot](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-u-boot-silent)
+
+#### 5.2 Load pps-gpio
+
 Add this to the `[all]` section of /boot/efi/config.txt
 
 ```sh
@@ -51,7 +55,9 @@ enable_uart=1
 EOF
 ```
 
-Create devfs links for the NTP daemon:
+#### 5.3 Create devfs links
+
+For the NTP daemon(s):
 
 ```sh
 grep pps0 /etc/devfs.conf || echo 'link    gpiopps0 pps0' >> /etc/devfs.conf
@@ -59,7 +65,9 @@ grep -q gps0 /etc/devfs.conf || echo 'link	cuau0	gps0' >> /etc/devfs.conf
 service devfs restart
 ```
 
-tell getty to ignore ttyu0 (aka cuau0) our GPS
+#### 5.4 disconnect getty
+
+tell getty to ignore ttyu0 (aka cuau0), the GPS serial port
 
 ```sh
 sed -i '' -e '/^ttyu0/ s/onifconsole/off/' /etc/ttys
