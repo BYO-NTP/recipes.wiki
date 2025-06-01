@@ -4,6 +4,10 @@ There's a [legend](#LEGEND) below, to help interpret the output.
 
 This is a host running NTPsec with a $12 VK-162 USB GPS
 
+```sh
+ntpq -c peers
+```
+
 ```sh-session
 😈 ➜ ntpq -c peers
      remote           refid      st t when poll reach   delay   offset  jitter
