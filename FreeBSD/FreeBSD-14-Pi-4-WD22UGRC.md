@@ -12,7 +12,7 @@ There's a [Bill of Materials](#Bill-of-Materials) and assembly photos below. The
 
 Plug a USB to serial adapter into a Windows computer that has u-blox u-center installed. Configure your device per recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
 
-## 4. Enable GNSS hat and PPS
+## 4. Enable PPS
 
 The distributed FreeBSD image doesn't include all the Pi overlays. Install them and copy to the SD card.
 
