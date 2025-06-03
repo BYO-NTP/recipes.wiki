@@ -6,72 +6,7 @@
 
 ## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-5)
 
-## 2. Reserve the UART for GNSS
-
-Tell the boot loader to ignore console input. If this isn't done before attaching the hat, the SD will not be bootable. When doing build testing, I perform this step by attaching the SD card to a VM running FreeBSD.
-
-```sh
-sysrc -f /boot/loader.conf autoboot_delay=-1
-sysrc -f /boot/loader.conf boot_multicons=NO
-sysrc -f /boot/loader.conf boot_serial=NO
-sysrc -f /boot/loader.conf console=vidconsole
-```
-
-ttyu0 (aka cuau0) is our GPS hat, tell getty to ignore it:
-
-```sh
-sed -i '' -e '/^ttyu0/ s/onifconsole/off/' /etc/ttys
-kill -HUP 1
-```
-
-Alias the serial port to /dev/gps0:
-
-```sh
-grep gps0 /etc/devfs.conf || echo 'link    cuau0 gps0' >> /etc/devfs.conf
-service devfs restart
-```
-
-Add the `ntpd` user to the `dialer` group, so it has permission to access the serial device:
-
-```sh
-pw groupmod dialer -m ntpd
-```
-
-## 4. Enable PPS
-
-The distributed FreeBSD image doesn't include the overlay we need. Install the package and copy the overlays to the SD card.
-
-```sh
-pkg install -y rpi-firmware
-cp -p /usr/local/share/rpi-firmware/overlays/* /boot/efi/overlays/
-```
-
-Load the [gpsiopps](https://man.freebsd.org/cgi/man.cgi?query=gpiopps&apropos=0&sektion=0&manpath=NetBSD+10.1&arch=default&format=html) kernel module.
-
-```sh
-kldload gpiopps
-echo 'gpiopps_load="YES"' >> /boot/loader.conf
-```
-
-Allow the `ntpd` user read access:
-
-```sh
-cat >> /etc/devfs.rules <<EONTP
-[devfsrules_ntp=10]
-add path 'gpiopps0' mode 0660 group ntpd
-EONTP
-sysrc devfs_system_ruleset+="devfsrules_ntp"
-service devfs restart
-```
-
-NTP daemons (and gpsd) expect to find PPS output at `/dev/pps0` but the gpiopps module mounts it at `/dev/giopps0`. Alias it to `/dev/pps0`.
-
-```sh
-grep pps0 /etc/devfs.conf || echo 'link    gpiopps0 pps0' >> /etc/devfs.conf
-service devfs restart
-```
-
-## 5. Pi support for NMEA & PPS
+## 2. Pi support for NMEA & PPS
 
 Add to /boot/efi/config.txt in the `[all]` section:
 
@@ -85,21 +20,28 @@ dtoverlay=pps-gpio,gpiopin=18
 enable_uart=1
 ```
 
-## 6. Reboot and verify
+## 3. Reboot and verify
 
-Power off your Pi (`poweroff`) and install the GPS hat. Power it on and verify that it's working:
+Power off your Pi (`poweroff`) and wire up the GNSS. Power it on and verify that it's working:
+
+#### USB serial adapter
+
+Enable PPS on the UART CTS pin (to match our wiring):
+
+```sh
+sysctl hw.usb.ucom.pps_mode=1
+grep -q pps_mode /boot/loader.conf || echo 'hw.usb.ucom.pps_mode="1"' >> /boot/loader.conf
+```
 
 ```sh
 dmesg | egrep '(uart|pps)'
 ```
 
-```
-gpiopps0: <GPIO PPS> on ofwbus0
-gpiopps0: PPS input on gpio0 pin 18
-uart0: <PrimeCell UART (PL011)> mem 0x7e201000-0x7e2011ff irq 16 on simplebus0
+```sh-session
+uart0: <PrimeCell UART (PL011)> iomem 0x107d001000-0x107d0011ff irq 0 on acpi0
 ```
 
-## 7. save a refclock config
+## 4. save a refclock config
 
 ### chrony
 

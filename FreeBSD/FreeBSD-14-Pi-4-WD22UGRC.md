@@ -156,24 +156,28 @@ EO_CHRONY
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
-refclock nmea refid NMEA minpoll 4 maxpoll 4 time2 0.135 prefer mode 8 baud 115200
-refclock pps  refid PPS  minpoll 4 maxpoll 4 time1 0.101
+refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.135 prefer mode 8 baud 115200
+refclock pps  refid PPS  minpoll 1 maxpoll 2 time1 0.0
 EO_NTPSEC
 )
 ```
+
+Note: when connecting via USB, I've found `time1 0.1` is nearly perfect.
 
 ### ntp
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP
-server 127.127.20.0 minpoll 4 maxpoll 4 mode 88 prefer
+server 127.127.20.0 minpoll 3 maxpoll 4 mode 88 prefer
 fudge  127.127.20.0 refid NMEA time2 0.134 minjitter 0.3
 
-server 127.127.22.0 minpoll 4 maxpoll 4
-fudge  127.127.22.0 refid PPS time1 0.098 minjitter 0.01
+server 127.127.22.0 minpoll 1 maxpoll 2
+fudge  127.127.22.0 refid PPS time1 0.0 minjitter 0.01
 EO_NTP
 )
 ```
+
+Note: when connecting via USB, I've found `time1 0.1` is nearly perfect.
 
 Alternatively, using ntp's GPSD-NG driver:
 

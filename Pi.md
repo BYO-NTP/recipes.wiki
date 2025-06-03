@@ -11,9 +11,11 @@ cat /sys/firmware/devicetree/base/model
 
 ### Ambient Temperature
 
-There's plenty of anecdotal evidence that temperature plays a role in the ultimate precision of a well-configured NTP server. My homelab is in an earth-coupled basement where the temperatures is very stable, with one exception: once or twice a day the cooling dehumidifier (aka: heat pump water heater) kicks on. This is visible in the CPU graph below.
+There's plenty of anecdotal evidence that temperature can play a role in the precision of a well-configured NTP server. My homelab is in an earth-coupled basement where the temperature is very stable with one exception: once or twice a day the cooling dehumidifier (aka: heat pump water heater) located 20' away kicks on. The change in air temperature is visible as the dip in the CPU graph below.
 
 <img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/pi5-pios-m8t-ntp.png">
+
+In the tests I've run, the difference is mild, as in: if the precision is 4 µs and one cared about getting it to 3 µs, temperature control could make that difference.
 
 ### CPU speed
 
