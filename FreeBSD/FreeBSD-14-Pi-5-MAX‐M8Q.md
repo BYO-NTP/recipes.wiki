@@ -4,51 +4,46 @@
 
 <a href="https://byo-ntp.github.io/recipes/img/MAX-M8Q/pi5-ws-m8q-assembly.jpeg"><img src="https://byo-ntp.github.io/recipes/img/MAX-M8Q/pi5-ws-m8q-assembly.jpeg" width="500" alt="Pi 4 with Waveshare MAX-M8Q hat assembled"></a>
 
+## 0. Notes
+
+Although the Waveshare HAT works fine on the Pi 5 with Pi OS, my attempts to get serial communication with the GPIO serial ports failed. I suspect that the one PL011 that shows up is the console/debug port. That leaves connecting via USB, with a major loss of precision. 🤷🏼‍ A better choice for a Pi 5 is running [Pi OS](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-4-MAX%E2%80%90M8Q).
+
 ## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-5)
 
-## 2. Pi support for NMEA & PPS
-
-Add to /boot/efi/config.txt in the `[all]` section:
-
-```
-dtparam=audio=off
-dtoverlay=disable-bt
-dtoverlay=disable-wifi
-
-# Waveshare MAX-M8Q GNSS hat
-dtoverlay=pps-gpio,gpiopin=18
-enable_uart=1
-```
-
-## 3. Reboot and verify
-
-Power off your Pi (`poweroff`) and wire up the GNSS. Power it on and verify that it's working:
-
-#### USB serial adapter
-
-Enable PPS on the UART CTS pin (to match our wiring):
+## 2. Stop the USB mouse from interfering
 
 ```sh
-sysctl hw.usb.ucom.pps_mode=1
-grep -q pps_mode /boot/loader.conf || echo 'hw.usb.ucom.pps_mode="1"' >> /boot/loader.conf
+sysrc devmatch_blocklist+="ums"
 ```
 
+## 3. Set up /dev/gps0
+
+Create devfs links for our NTP daemons:
+
 ```sh
-dmesg | egrep '(uart|pps)'
+grep -q gps0 /etc/devfs.conf || echo 'link    cuaU0 gps0' >> /etc/devfs.conf
+service devfs restart
+```
+
+## 4. Check for the USB serial adapter
+
+```sh
+dmesg | egrep '(uart|pps|CP2102)'
 ```
 
 ```sh-session
 uart0: <PrimeCell UART (PL011)> iomem 0x107d001000-0x107d0011ff irq 0 on acpi0
+ugen0.2: <Silicon Labs CP2102 USB to UART Bridge Controller> at usbus0
+uslcom0: <Silicon Labs CP2102 USB to UART Bridge Controller, class 0/0, rev 1.10/1.00, addr 1> on usbus0
 ```
 
-## 4. save a refclock config
+## 5. save a refclock config
 
 ### chrony
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
-refclock SHM 0         refid NMEA precision 0.02 offset 0.052 noselect
-refclock PPS /dev/pps0 refid PPS  precision 4e-6 lock NMEA poll 2 trust
+refclock SHM 0 refid NMEA precision 0.02 offset 0.052 noselect
 EO_CHRONY
 )
 ```
@@ -57,8 +52,10 @@ EO_CHRONY
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
-refclock nmea refid NMEA minpoll 4 maxpoll 4 time2 0.108 baud 115200 mode 8 prefer
-refclock pps  refid PPS  minpoll 1 maxpoll 2 time1 0.0
+refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.060 baud 115200 mode 8 prefer
+
+# with gpsd
+#refclock shm unit 0 refid NMEA minpoll 3 maxpoll 4 time1 0.055 prefer
 EO_NTPSEC
 )
 ```
@@ -67,16 +64,13 @@ EO_NTPSEC
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP
-server 127.127.20.0 minpoll 4 maxpoll 4 mode 88 prefer
-fudge 127.127.20.0 refid NMEA time2 0.115
-
-server 127.127.22.0 minpoll 4 maxpoll 4
-fudge 127.127.22.0 refid PPS time1 0.0
+server 127.127.20.0 minpoll 3 maxpoll 4 mode 88 prefer
+fudge 127.127.20.0 refid NMEA time2 0.050
 EO_NTP
 )
 ```
 
-## 8. Install a NTP daemon
+## 6. Install a NTP daemon
 
 [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony), [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec), or [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp).
 

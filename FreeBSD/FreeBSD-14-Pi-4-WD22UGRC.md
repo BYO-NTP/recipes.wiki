@@ -156,7 +156,7 @@ EO_CHRONY
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
-refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.135 prefer mode 8 baud 115200
+refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.134 prefer mode 8 baud 115200
 refclock pps  refid PPS  minpoll 1 maxpoll 2 time1 0.0
 EO_NTPSEC
 )
@@ -195,6 +195,7 @@ EO_NTPNG
 
 ## References
 
+- FreeBSD wiki [USB/Peripheral/Serial](https://wiki.freebsd.org/USB/Peripherals/Serial
 - FreeBSD man page [uftdi](https://man.freebsd.org/cgi/man.cgi?query=uftdi)
 - [ntpq](https://github.com/BYO-NTP/recipes/wiki/ntpq)
 - ntp, [Configuring NMEA Refclocks NEO-M8T](https://support.ntp.org/Support/ConfiguringNMEARefclocks#A_181BLOX_NEO_45M8T)

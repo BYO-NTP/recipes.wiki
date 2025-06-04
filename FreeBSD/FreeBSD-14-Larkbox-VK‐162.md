@@ -1,6 +1,6 @@
 | date | server | os  | gnss | daemon |  🎯 | 🗣️ |
 | ---- | ------ | --- | ---- | ------ | -------- | -- |
-| 2025-05 | Chuwi Larkbox X | FreeBSD 14.2 | Stratux VK-162, u-blox 7 | chrony, NTPsec, ntp | 38 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/7) |
+| 2025-05 | Chuwi Larkbox X | FreeBSD 14.2 | Stratux VK-162, u-blox 7 | chrony, NTPsec, ntp | 7 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/7) |
 
 ## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Larkbox)
 
@@ -23,7 +23,7 @@ This will get used to generate your config file during the installation.
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
-refclock SHM 0 refid NMEA offset 0.054 precision 1e-1 poll 4 trust
+refclock SHM 0 refid NMEA offset 0.052 precision 1e-1 poll 4 trust
 EO_CHRONY
 )
 ```
