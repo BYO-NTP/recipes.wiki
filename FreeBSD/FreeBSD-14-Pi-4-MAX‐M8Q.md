@@ -143,3 +143,17 @@ EO_NTP
 ## REFERENCES
 
 - [Discussion about this build](https://github.com/BYO-NTP/recipes/discussions/1)
+
+## PERFORMANCE
+
+### Chrony
+
+<img src="https://byo-ntp.github.io/recipes/img/MAX-M8Q/pi4-pios-m8q-chrony.png" width="700px">
+
+### NTPsec
+
+<img src="https://byo-ntp.github.io/recipes/img/MAX-M8Q/pi4-pios-m8q-ntpsec.png" width="700px">
+
+### ntp
+
+<img src="https://byo-ntp.github.io/recipes/img/MAX-M8Q/pi4-pios-m8q-ntp.png" width="700px">
