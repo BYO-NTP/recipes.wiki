@@ -120,21 +120,7 @@ EO_NTP
 
 [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony), [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec), or [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp).
 
-## Performance
-
-### Chrony
-
-<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/pi5-pios-m8t-chrony.png">
-
-### NTPsec
-
-<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/pi5-pios-m8t-sec.png">
-
-### ntp
-
-<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/pi5-pios-m8t-ntp.png">
-
-## References
+## REFERENCES
 
 - [raspi-config CLI](https://www.raspberrypi.com/documentation/computers/configuration.html#raspi-config-cli)
 - https://pinout.xyz/pinout/uart
@@ -165,3 +151,17 @@ For science, and because my antenna said 3-5v, I also tested connecting 5V to th
 Fully assembled:
 
 <img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg">
+
+## PERFORMANCE
+
+### Chrony
+
+<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/pi5-pios-m8t-chrony.png">
+
+### NTPsec
+
+<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/pi5-pios-m8t-sec.png">
+
+### ntp
+
+<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/pi5-pios-m8t-ntp.png">

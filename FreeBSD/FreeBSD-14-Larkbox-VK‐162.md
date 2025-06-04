@@ -55,10 +55,10 @@ EO_NTP
 
 ## PERFORMANCE
 
-### NTPsec
-
-<img src="https://byo-ntp.github.io/recipes/img/VK-162/chuwi-bsd-u7-sec.png">
-
 ### Chrony
 
 <img src="https://byo-ntp.github.io/recipes/img/VK-162/chuwi-bsd-u7-chrony.png">
+
+### NTPsec
+
+<img src="https://byo-ntp.github.io/recipes/img/VK-162/chuwi-bsd-u7-sec.png">
