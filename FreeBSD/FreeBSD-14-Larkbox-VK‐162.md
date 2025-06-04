@@ -8,7 +8,7 @@
 
 ## 3. Set up /dev/gps0
 
-Create devfs links for our NTP daemons and gpsd:
+Create devfs links for the NTP daemons and gpsd:
 
 ```sh
 grep -q gps0 /etc/devfs.conf || echo 'link    cuaU0 gps0' >> /etc/devfs.conf
@@ -17,7 +17,7 @@ service devfs restart
 
 ## 4. export NTP_REFCLOCKS
 
-This will get used to generate your config file during the installation.
+This is used to generate the NTP config file during the scripted install.
 
 ### chrony
 
@@ -53,4 +53,12 @@ EO_NTP
 
 ## REFERENCES
 
+## PERFORMANCE
+
+### NTPsec
+
 <img src="https://byo-ntp.github.io/recipes/img/VK-162/chuwi-bsd-u7-sec.png">
+
+### Chrony
+
+<img src="https://byo-ntp.github.io/recipes/img/VK-162/chuwi-bsd-u7-chrony.png">

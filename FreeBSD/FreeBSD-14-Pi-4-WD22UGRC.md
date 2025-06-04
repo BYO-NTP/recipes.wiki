@@ -195,7 +195,7 @@ EO_NTPNG
 
 ## References
 
-- FreeBSD wiki [USB/Peripheral/Serial](https://wiki.freebsd.org/USB/Peripherals/Serial
+- FreeBSD wiki [USB/Peripheral/Serial](https://wiki.freebsd.org/USB/Peripherals/Serial)
 - FreeBSD man page [uftdi](https://man.freebsd.org/cgi/man.cgi?query=uftdi)
 - [ntpq](https://github.com/BYO-NTP/recipes/wiki/ntpq)
 - ntp, [Configuring NMEA Refclocks NEO-M8T](https://support.ntp.org/Support/ConfiguringNMEARefclocks#A_181BLOX_NEO_45M8T)
@@ -210,7 +210,7 @@ EO_NTPNG
 | SMA-F to SMB-F connector | [Amzn](https://www.amazon.com/dp/B00CVR4NN0) | $5 |
 | Active GPS Antenna | [Amzn](https://www.amazon.com/dp/B083D59N55) | $11 |
 | 2P-F to 1P-F 2mm to 2.54mm Jumper wires | [Amzn](https://www.amazon.com/dp/B07FM72VBF) | $8 |
-| **Total** |      | **$NN** |
+| **Total** |      | **$49** |
 
 The Huawei GNSS module has a LEA-M8T chip which supports GPS, Galileo, Beidou, and GLONASS. In the PNW, I regularly get simultaneous 3D fixes from both GPS and Galileo satnav systems.
 

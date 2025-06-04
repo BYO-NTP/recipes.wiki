@@ -76,7 +76,8 @@ EO_NTP
 
 - FreeBSD [umodem](https://man.freebsd.org/cgi/man.cgi?query=umodem&apropos=0&sektion=4&manpath=FreeBSD+14.2-RELEASE)
 
-These are typical results over a 12-hour period. 
+## PERFORMANCE
+
+These are typical results over a 12-hour period running NTPsec.
 
 <img src="https://byo-ntp.github.io/recipes/img/VK-162/chuwi-bsd-u7-sec.png">
-

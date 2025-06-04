@@ -125,7 +125,7 @@ EO_NTP_NG
 
 [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony), [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec), or [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp).
 
-## References
+## REFERENCES
 
 - FreeBSD wiki [USB/Peripheral/Serial](https://wiki.freebsd.org/USB/Peripherals/Serial)
 - FreeBSD man page [uftdi](https://man.freebsd.org/cgi/man.cgi?query=uftdi)
@@ -146,7 +146,7 @@ EO_NTP_NG
 | **Total** |      | **$61** |
 
 
-## Assembly
+### Assembly
 
 Since the Larkbox X has no serial ports, add one with a USB to TTL serial adapter.
 
@@ -164,3 +164,6 @@ And this photo shows it all wired up:
 
 ![Huawei-WD22UGRC-assembled](https://github.com/user-attachments/assets/4434044c-01d6-4b52-a73e-2990b4b1fba1)
 
+## PERFORMANCE
+
+<!--<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/larkbox-">-->
