@@ -52,13 +52,18 @@ EO_CHRONY
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
-refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.060 baud 115200 mode 8 prefer
+refclock nmea refid NMEA minpoll 2 maxpoll 4 time2 0.060 baud 115200 mode 8 prefer
 
-# with gpsd
-#refclock shm unit 0 refid NMEA minpoll 3 maxpoll 4 time1 0.055 prefer
+# gpsd via SHM
+#refclock shm unit 0 refid NMEA minpoll 2 maxpoll 4 time1 0.055 prefer
+
+# gpsd via JSON driver
+refclock gpsd mode 2 refid NMEA minpoll 2 maxpoll 4 time2 0.055 prefer
 EO_NTPSEC
 )
 ```
+
+Over the (3) 12 hour collection intervals, changing only the driver from direct NMEA (0.0134) to SHM (via gpsd, 0.00363) and to `gpsd` (0.00222) made notable differences in the accuracy.
 
 ### ntp
 
@@ -77,3 +82,6 @@ EO_NTP
 ## REFERENCES
 
 - [Discussion about this build](https://github.com/BYO-NTP/recipes/discussions/1)
+
+## PERFORMANCE
+
