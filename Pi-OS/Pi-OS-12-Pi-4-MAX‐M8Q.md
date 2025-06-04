@@ -130,3 +130,17 @@ EO_NTP
 - tiagofreire - [Raspberry Pi 5B NTP Server - Stratum 1 (with Uputronics GPS HAT)](https://github.com/tiagofreire-pt/rpi_uputronics_stratum1_chrony/tree/main)
 - [Austin - Pi 5 + PPS + chrony](https://austinsnerdythings.com/2025/02/14/revisiting-microsecond-accurate-ntp-for-raspberry-pi-with-gps-pps-in-2025/)
 - [Austin - Pi + USB](https://austinsnerdythings.com/2021/09/29/millisecond-accurate-chrony-ntp-with-a-usb-gps-for-12-usd/)
+
+## PERFORMANCE
+
+### Chrony
+
+<img src="https://byo-ntp.github.io/recipes/img/MAX-M8Q/pi4-pios-m8q-chrony.png" width="700px">
+
+### NTPsec
+
+<img src="https://byo-ntp.github.io/recipes/img/MAX-M8Q/pi4-pios-m8q-ntp.png" width="700px">
+
+### ntp
+
+<img src="https://byo-ntp.github.io/recipes/img/MAX-M8Q/pi4-pios-m8q-ntpsec.png" width="700px">
