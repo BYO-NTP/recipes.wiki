@@ -229,4 +229,17 @@ Here it's wired to the Pi GPIO:
 <img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg">
 
 
+## PERFORMANCE
+
+### Chrony
+
+<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/pi4-pios-m8t-chrony.png" width="700px">
+
+### NTPsec
+
+<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/pi4-bsd-m8t-sec.png" width="700px">
+
+### ntp
+
+<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/pi4-pios-m8t-ntp.png" width="700px">
 
