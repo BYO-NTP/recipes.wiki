@@ -1,6 +1,6 @@
 | date | server | os | gnss | daemon | 🎯 | 🗣️ |
 | ---- | ------ | --- | --- | ----- | -------- | -- |
-| 2025-05 | Raspberry Pi 4 | FreeBSD 14.2 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony<br>NTPsec<br>ntp | 4.6 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/10) |
+| 2025-05 | Raspberry Pi 4 | FreeBSD 14.2 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony<br>NTPsec<br>ntp | 1.41 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/10) |
 
 ## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4)
 
@@ -146,8 +146,8 @@ It works!
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
-refclock SHM 0         refid NMEA precision 0.02 offset 0.140
-refclock PPS /dev/pps0 refid PPS  precision 4e-7 lock NMEA trust poll 2
+refclock SHM 0         refid NMEA precision 0.02 poll 4 offset 0.140
+refclock PPS /dev/pps0 refid PPS  precision 4e-7 poll 2 lock NMEA trust
 EO_CHRONY
 )
 ```
@@ -156,7 +156,7 @@ EO_CHRONY
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
-refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.134 prefer mode 8 baud 115200
+refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.124 prefer mode 8 baud 115200
 refclock pps  refid PPS  minpoll 1 maxpoll 2 time1 0.0
 EO_NTPSEC
 )
@@ -169,9 +169,9 @@ Note: when connecting via USB, I've found `time1 0.1` is nearly perfect.
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP
 server 127.127.20.0 minpoll 3 maxpoll 4 mode 88 prefer
-fudge  127.127.20.0 refid NMEA time2 0.134 minjitter 0.3
+fudge  127.127.20.0 refid NMEA time2 0.124 minjitter 0.3
 
-server 127.127.22.0 minpoll 1 maxpoll 2
+server 127.127.22.0 minpoll 1 maxpoll 2 prefer
 fudge  127.127.22.0 refid PPS time1 0.0 minjitter 0.01
 EO_NTP
 )
@@ -233,7 +233,7 @@ Here it's wired to the Pi GPIO:
 
 ### Chrony
 
-<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/pi4-pios-m8t-chrony.png" width="700px">
+<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/pi4-bsd-m8t-chrony.png" width="700px">
 
 ### NTPsec
 

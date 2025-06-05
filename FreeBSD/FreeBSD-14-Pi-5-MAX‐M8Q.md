@@ -43,7 +43,7 @@ uslcom0: <Silicon Labs CP2102 USB to UART Bridge Controller, class 0/0, rev 1.10
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
-refclock SHM 0 refid NMEA precision 0.02 offset 0.052 noselect
+refclock SHM 0 refid NMEA precision 0.02 offset 0.052 poll 4 trust
 EO_CHRONY
 )
 ```
@@ -63,7 +63,7 @@ EO_NTPSEC
 )
 ```
 
-Over the (3) 12 hour collection intervals, changing only the driver from direct NMEA (0.0134) to SHM (via gpsd, 0.00363) and to `gpsd` (0.00222) made notable differences in the accuracy.
+Over 12-hour collection intervals, changing only the driver from direct NMEA (0.0134) to `shm` or `gpsd` (0.00222) made a notable improvement in the accuracy.
 
 ### ntp
 
@@ -85,3 +85,12 @@ EO_NTP
 
 ## PERFORMANCE
 
+### NTPsec
+
+<img src="https://byo-ntp.github.io/recipes/img/MAX-M8Q/pi5-bsd-m8q-sec-gpsd.png" width="700px">
+
+Note that the NTPsec performance would be just as bad as the ntp results below were it not for switching to the `gpsd` driver.
+
+### ntp
+
+<img src="https://byo-ntp.github.io/recipes/img/MAX-M8Q/pi5-bsd-m8q-ntp.png" width="700px">

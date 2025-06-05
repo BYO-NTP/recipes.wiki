@@ -1,6 +1,6 @@
 | date | server | os | gnss | daemon | 🎯 | 🗣️ |
 | ---- | ------ | --- | --- | ----- | --------- | ---------- |
-| 2025-06-04 | Chuwi Larkbox X | FreeBSD 14.2 | u-blox NEO-6M | chrony<BR>NTPsec<BR>ntp | 12 µs | [link](https://github.com/orgs/BYO-NTP/discussions/17)
+| 2025-06-04 | Chuwi Larkbox X | FreeBSD 14.2 | u-blox NEO-6M | chrony<BR>NTPsec<BR>ntp | 19 µs | [link](https://github.com/orgs/BYO-NTP/discussions/14)
 
 ## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Larkbox)
 
@@ -109,16 +109,6 @@ export NTP_REFCLOCKS=$(cat <<EO_NTP
 #server 127.127.22.0 minpoll 4 maxpoll 4
 #fudge  127.127.22.0 refid PPS time1 0.098 minjitter 0.01
 EO_NTP
-)
-```
-
-Alternatively, using ntp's GPSD-NG driver:
-
-```sh
-export NTP_REFCLOCKS=$(cat <<EO_NTP_NG
-server 127.127.46.0 mode 1 prefer
-fudge 127.127.46.0 refid PPS time1 0.0 time2 0.120 stratum 6
-EO_NTP_NG
 )
 ```
 
