@@ -49,6 +49,23 @@ kernel=u-boot.bin
 EOF
 ```
 
+### Configure a static IP
+
+The Waveshare PCIe Ethernet board I have doesn't have a MAC address burned into the EEPROM. On each boot, FreeBSD assigns a new MAC, which then gets assigned a different DHCP pool address. One way to solve this is assign the NIC a static MAC address and add that to your DHCP server. Eg:
+
+```sh
+sysrc ifconfig_re0="DHCP ether nn:nn:nn:nn:nn:nn"
+```
+
+Another way to address this is to assign a static IP address:
+
+```sh
+sysrc ifconfig_re0="inet 10.0.N.NNN netmask 255.255.N.N"
+sysrc defaultrouter="10.0.N.1"
+```
+
+### boot
+
 Insert the SD card into the Pi 5 and boot onto it.
 
 ## CONFIGURE
