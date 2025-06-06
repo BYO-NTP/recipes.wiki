@@ -1,10 +1,15 @@
 | date | server | os | gnss | daemon | 🎯 | 🗣️ |
 | ---- | ------ | --- | --- | ----- | -------- | --- |
-| 2025-05 | Raspberry Pi 4 | FreeBSD 14.2 | Stratux VK-162<br>u-blox 7 | chrony<br>NTPsec<br>ntp | 1 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/9)  |
+| 2025-05 | Raspberry Pi 4 | FreeBSD 14.2 | Stratux VK-162<br>u-blox 7 | chrony<br>NTPsec<br>ntp | 3 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/9)  |
+| 2025-06 | Raspberry Pi 5 | FreeBSD 14.2 | Stratux VK-162<br>u-blox 7 | chrony<br>NTPsec<br>ntp | 3 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/9)  |
+| 2025-05 | Chuwi Larkbox X | FreeBSD 14.2 | Stratux VK-162, u-blox 7 | chrony<br>NTPsec<br>ntp | 7 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/7) |
 
-## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4)
 
-## 2. Plug the VK-162 into a available USB port
+## 1. Install FreeBSD
+
+Instructions for [Pi 4](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4), [Pi 5](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-5), [Chuwi Larkbox](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Larkbox)
+
+## 2. Plug in the VK-162
 
 When a USB device is plugged in, FreeBSD emits a couple lines of text to the console and dmesg:
 
@@ -25,35 +30,41 @@ ls /dev/cuaU*
 
 And there it is!
 
-```
+```console
 /dev/cuaU0      /dev/cuaU0.init /dev/cuaU0.lock
 ```
 
 ## 3. Set up /dev/gps0
 
-Create devfs links for our NTP daemons:
+Create devfs links for the NTP daemons and gpsd:
 
 ```sh
 grep -q gps0 /etc/devfs.conf || echo 'link    cuaU0 gps0' >> /etc/devfs.conf
 service devfs restart
 ```
 
-## 4. export a refclock config
+## 4. export NTP_REFCLOCKS
+
+This export is used to generate the NTP config file during the scripted install.
 
 ### chrony
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
-refclock SHM 0 refid NMEA offset 0.054 precision 1e-1 poll 4 trust
+refclock SHM 0 refid NMEA offset 0.054 precision 0.04 poll 4 trust
 EO_CHRONY
 )
 ```
 
 ### NTPsec
 
+When used with USB connected GNSS, the `gpsd` driver typically increases precision by a decimal place, so it's the default here:
+
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
-refclock nmea mode 8 baud 115200 time2 0.054 prefer
+refclock gpsd mode 2 minpoll 1 maxpoll 3 time2 0.052 prefer
+
+#refclock nmea mode 8 minpoll 1 maxpoll 3 time2 0.052 baud 115200 prefer
 EO_NTPSEC
 )
 ```
@@ -78,6 +89,14 @@ EO_NTP
 
 ## PERFORMANCE
 
-These are typical results over a 12-hour period running NTPsec.
+### chrony
+
+<img src="https://byo-ntp.github.io/recipes/img/VK-162/chuwi-bsd-u7-chrony.png">
+
+### NTPsec
 
 <img src="https://byo-ntp.github.io/recipes/img/VK-162/chuwi-bsd-u7-sec.png">
+
+### ntp
+
+<img src="https://byo-ntp.github.io/recipes/img/VK-162/chuwi-bsd-u7-ntp.png">

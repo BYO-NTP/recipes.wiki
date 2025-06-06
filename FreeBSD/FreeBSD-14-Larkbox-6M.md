@@ -81,17 +81,21 @@ Export REFCLOCK definitions for your ntp daemon:
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
 refclock SHM 0         refid NMEA precision 0.02 poll 4 offset 0.074 trust
-refclock PPS /dev/pps0 refid PPS  precision 4e-7 poll 2 offset 0.101 lock NMEA
+refclock PPS /dev/pps0 refid PPS  precision 4e-7 poll 2 offset 0.1 lock NMEA
 EO_CHRONY
 )
 ```
 
 ### NTPsec
 
+NTPsec has a pathological case where PPS drops when the GPS fix is lost. When that happens, the accuracy is worse than using only the NMEA source. The `gpsd` driver has far more pleasing results.
+
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
-#refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.135 prefer mode 8 baud 115200
-#refclock pps  refid PPS  minpoll 1 maxpoll 2 time1 0.101 prefer
+refclock gpsd mode 1 minpoll 1 maxpoll 3 time2 0.061 prefer
+
+#refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.061 prefer mode 8 baud 115200
+#refclock pps  refid PPS  minpoll 1 maxpoll 2 time1 0.1 prefer
 EO_NTPSEC
 )
 ```
@@ -100,11 +104,11 @@ EO_NTPSEC
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP
-#server 127.127.20.0 minpoll 4 maxpoll 4 mode 88 prefer
-#fudge  127.127.20.0 refid NMEA time2 0.134 minjitter 0.3
+#server 127.127.20.0 minpoll 3 maxpoll 4 mode 88 prefer
+#fudge  127.127.20.0 refid NMEA time2 0.073 minjitter 0.3
 
-#server 127.127.22.0 minpoll 4 maxpoll 4
-#fudge  127.127.22.0 refid PPS time1 0.098 minjitter 0.01
+#server 127.127.22.0 minpoll 1 maxpoll 2
+#fudge  127.127.22.0 refid PPS time1 0.1 minjitter 0.01
 EO_NTP
 )
 ```
@@ -143,8 +147,12 @@ There's a flood of the USB to TTL serial adapters available for ~ $15. Most will
 
 ### Chrony
 
-<img src="https://byo-ntp.github.io/recipes/img/NEO-6M/">
+<img src="https://byo-ntp.github.io/recipes/img/NEO-6M/larkbox-bsd-6m-chrony.png" width="600px">
 
 ### NTPsec
 
+<img src="https://byo-ntp.github.io/recipes/img/NEO-6M/larkbox-bsd-6m-sec.png" width="600px">
+
 ### ntp
+
+<img src="https://byo-ntp.github.io/recipes/img/NEO-6M/larkbox-bsd-6m-ntp.png" width="600px">

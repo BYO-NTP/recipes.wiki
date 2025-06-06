@@ -179,16 +179,6 @@ EO_NTP
 
 Note: when connecting via USB, I've found `time1 0.1` is nearly perfect.
 
-Alternatively, using ntp's GPSD-NG driver:
-
-```sh
-export NTP_REFCLOCKS=$(cat <<EO_NTPNG
-server 127.127.46.0 mode 1 prefer
-fudge 127.127.46.0 refid PPS time1 0.0 time2 0.120 stratum 6
-EO_NTPNG
-)
-```
-
 ## 7. Install a NTP daemon
 
 [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony), [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec), or [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp).

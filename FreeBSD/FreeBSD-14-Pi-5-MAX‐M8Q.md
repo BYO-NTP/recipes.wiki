@@ -1,6 +1,6 @@
 | date | server | os | gnss | daemon | 🎯 | 🗣️ |
 | ---- | ------ | --- | --- | ----- | --------- | --- |
-| 2025-06 | Pi 5 | FreeBSD 14.2 | Waveshare MAX-M8Q | chrony<br>NTPsec<br>ntp | 0.01 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/1) | 
+| 2025-06 | Pi 5 | FreeBSD 14.2 | Waveshare MAX-M8Q | chrony<br>NTPsec<br>ntp | 2 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/1) |
 
 <a href="https://byo-ntp.github.io/recipes/img/MAX-M8Q/pi5-ws-m8q-assembly.jpeg"><img src="https://byo-ntp.github.io/recipes/img/MAX-M8Q/pi5-ws-m8q-assembly.jpeg" width="500" alt="Pi 4 with Waveshare MAX-M8Q hat assembled"></a>
 
@@ -63,7 +63,7 @@ EO_NTPSEC
 )
 ```
 
-Over 12-hour collection intervals, changing only the driver from direct NMEA (0.0134) to `shm` or `gpsd` (0.00222) made a notable improvement in the accuracy.
+Over 12-hour collection intervals, changing only the driver from direct NMEA (0.0134) to `shm` or `gpsd` (0.00288) made a notable improvement in the accuracy.
 
 ### ntp
 
