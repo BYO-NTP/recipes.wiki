@@ -17,7 +17,7 @@ When a USB device is plugged in, FreeBSD emits a couple lines of text to the con
 dmesg | grep -i gps
 ```
 
-```
+```console
 ugen1.6: <u-blox AG - www.u-blox.com u-blox 7 - GPS/GNSS Receiver> at usbus1
 umodem0: <u-blox AG - www.u-blox.com u-blox 7 - GPS/GNSS Receiver, class 2/0, rev 1.10/1.00, addr 5> on usbus1
 ```
@@ -91,12 +91,12 @@ EO_NTP
 
 ### chrony
 
-<img src="https://byo-ntp.github.io/recipes/img/VK-162/chuwi-bsd-u7-chrony.png">
+<img src="https://byo-ntp.github.io/recipes/img/VK-162/chuwi-bsd-u7-chrony.png" width="700px">
 
 ### NTPsec
 
-<img src="https://byo-ntp.github.io/recipes/img/VK-162/chuwi-bsd-u7-sec.png">
+<img src="https://byo-ntp.github.io/recipes/img/VK-162/chuwi-bsd-u7-sec.png" width="700px">
 
 ### ntp
 
-<img src="https://byo-ntp.github.io/recipes/img/VK-162/chuwi-bsd-u7-ntp.png">
+<img src="https://byo-ntp.github.io/recipes/img/VK-162/chuwi-bsd-u7-ntp.png" width="700px">
