@@ -57,4 +57,4 @@ EO_NTP
 
 ## PERFORMANCE
 
-<img src="https://byo-ntp.github.io/recipes/img/VK-162/chuwi-bsd-u7-sec.png">
+<img src="https://byo-ntp.github.io/img/VK-162/chuwi-bsd-u7-sec.png">

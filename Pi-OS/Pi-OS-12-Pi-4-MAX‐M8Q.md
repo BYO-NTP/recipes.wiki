@@ -135,12 +135,12 @@ EO_NTP
 
 ### Chrony
 
-<img src="https://byo-ntp.github.io/recipes/img/MAX-M8Q/pi4-pios-m8q-chrony.png" width="700px">
+<img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-chrony.png" width="700px">
 
 ### NTPsec
 
-<img src="https://byo-ntp.github.io/recipes/img/MAX-M8Q/pi4-pios-m8q-ntp.png" width="700px">
+<img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntp.png" width="700px">
 
 ### ntp
 
-<img src="https://byo-ntp.github.io/recipes/img/MAX-M8Q/pi4-pios-m8q-ntpsec.png" width="700px">
+<img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntpsec.png" width="700px">

@@ -168,4 +168,4 @@ And this photo shows it all wired up:
 
 ### NTPsec
 
-<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/pi4-bsd-m8t-sec.png">
+<img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-sec.png">

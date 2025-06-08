@@ -20,4 +20,4 @@ Add these lines:
 
 ## PERFORMANCE
 
-<img src="https://byo-ntp.github.io/recipes/img/VK-162/larkbox-win-u7.png" width="700px">
+<img src="https://byo-ntp.github.io/img/VK-162/larkbox-win-u7.png" width="700px">

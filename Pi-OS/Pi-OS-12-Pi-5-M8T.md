@@ -3,7 +3,7 @@
 | 2025-05 | Raspberry Pi 4 | Pi OS 12 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony<br>NTPsec<br>ntp | 0.4 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/12) |
 | 2025-05 | Raspberry Pi 5 | Pi OS 12 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony<br>NTPsec<br>ntp | 0.4 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/12) |
 
-<a href="https://byo-ntp.github.io/recipes/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg"><img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg" width="300" alt="Pi 5 with Huawei WD22UGRC attached"></a>
+<a href="https://byo-ntp.github.io/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg"><img src="https://byo-ntp.github.io/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg" width="300" alt="Pi 5 with Huawei WD22UGRC attached"></a>
 
 ## 1. [Install Pi OS 12](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-5)
 
@@ -147,22 +147,22 @@ Pins: 1 ANT 3V3, 2 3V3/VCC, 3 TXD, 4 NC, 5 RXD, 6 TP1/1PPS, 7 NC TP2, 8 GND
 
 For science, and because my antenna said 3-5v, I also tested connecting 5V to the antenna pin and it works great!
 
-<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/Huawei-WD22UGRC-LEA-M8T.jpg">
+<img src="https://byo-ntp.github.io/img/WD22UGRC/Huawei-WD22UGRC-LEA-M8T.jpg">
 
 Fully assembled:
 
-<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg">
+<img src="https://byo-ntp.github.io/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg">
 
 ## PERFORMANCE
 
 ### Chrony
 
-<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/pi5-pios-m8t-chrony.png">
+<img src="https://byo-ntp.github.io/img/WD22UGRC/pi5-pios-m8t-chrony.png">
 
 ### NTPsec
 
-<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/pi5-pios-m8t-sec.png">
+<img src="https://byo-ntp.github.io/img/WD22UGRC/pi5-pios-m8t-sec.png">
 
 ### ntp
 
-<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/pi5-pios-m8t-ntp.png">
+<img src="https://byo-ntp.github.io/img/WD22UGRC/pi5-pios-m8t-ntp.png">

@@ -46,7 +46,7 @@
 
 This site defines accuracy as the most inaccurate reading measured during a 12 hour period. In the following graph, the most innacruate reading was 402 ns, so the accuracy I've assigned to the that build is .000000402.
 
-<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/pi5-pios-m8t-chrony.png">
+<img src="https://byo-ntp.github.io/img/WD22UGRC/pi5-pios-m8t-chrony.png">
 
 
 ## REFERENCES
@@ -60,6 +60,6 @@ This site defines accuracy as the most inaccurate reading measured during a 12 h
 
 This is how NTPsec handles the loss of PPS sync (GPS fix) from a u-blox 6M.
 
-<img src="https://byo-ntp.github.io/recipes/img/NEO-6M/larkbox-bsd-6m-sec-pps.png">
+<img src="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-sec-pps.png">
 
 Not good! When faced with a weak module or weak radio signals, I've had better luck switching to NTPsec's `gpsd` driver.

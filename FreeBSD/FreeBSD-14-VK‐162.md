@@ -91,12 +91,12 @@ EO_NTP
 
 ### chrony
 
-<img src="https://byo-ntp.github.io/recipes/img/VK-162/chuwi-bsd-u7-chrony.png" width="700px">
+<img src="https://byo-ntp.github.io/img/VK-162/chuwi-bsd-u7-chrony.png" width="700px">
 
 ### NTPsec
 
-<img src="https://byo-ntp.github.io/recipes/img/VK-162/chuwi-bsd-u7-sec.png" width="700px">
+<img src="https://byo-ntp.github.io/img/VK-162/chuwi-bsd-u7-sec.png" width="700px">
 
 ### ntp
 
-<img src="https://byo-ntp.github.io/recipes/img/VK-162/chuwi-bsd-u7-ntp.png" width="700px">
+<img src="https://byo-ntp.github.io/img/VK-162/chuwi-bsd-u7-ntp.png" width="700px">

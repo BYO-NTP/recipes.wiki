@@ -2,7 +2,7 @@
 | ---- | ------ | --- | --- | ----- | --------- | --- |
 | 2025-05 | Pi 4 | FreeBSD 14.2 | Waveshare MAX-M8Q | chrony<br>NTPsec<br>ntp | 4.6 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/1) |
 
-<a href="https://byo-ntp.github.io/recipes/img/MAX-M8Q/waveshare-max-m8q-land.jpeg"><img src="https://byo-ntp.github.io/recipes/img/MAX-M8Q/waveshare-max-m8q-land.jpeg" width="500" alt="Pi 4 with Waveshare MAX-M8Q hat assembled"></a>
+<a href="https://byo-ntp.github.io/img/MAX-M8Q/waveshare-max-m8q-land.jpeg"><img src="https://byo-ntp.github.io/img/MAX-M8Q/waveshare-max-m8q-land.jpeg" width="500" alt="Pi 4 with Waveshare MAX-M8Q hat assembled"></a>
 
 ## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4)
 
@@ -142,18 +142,18 @@ EO_NTP
 
 ## REFERENCES
 
-- [Discussion about this build](https://github.com/BYO-NTP/recipes/discussions/1)
+- [Discussion about this build](https://github.com/orgs/BYO-NTP/discussions/1)
 
 ## PERFORMANCE
 
 ### Chrony
 
-<img src="https://byo-ntp.github.io/recipes/img/MAX-M8Q/pi4-pios-m8q-chrony.png" width="700px">
+<img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-chrony.png" width="700px">
 
 ### NTPsec
 
-<img src="https://byo-ntp.github.io/recipes/img/MAX-M8Q/pi4-pios-m8q-ntpsec.png" width="700px">
+<img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntpsec.png" width="700px">
 
 ### ntp
 
-<img src="https://byo-ntp.github.io/recipes/img/MAX-M8Q/pi4-pios-m8q-ntp.png" width="700px">
+<img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntp.png" width="700px">

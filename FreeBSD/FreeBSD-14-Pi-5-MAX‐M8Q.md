@@ -2,7 +2,7 @@
 | ---- | ------ | --- | --- | ----- | --------- | --- |
 | 2025-06 | Pi 5 | FreeBSD 14.2 | Waveshare MAX-M8Q | chrony<br>NTPsec<br>ntp | 2 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/1) |
 
-<a href="https://byo-ntp.github.io/recipes/img/MAX-M8Q/pi5-ws-m8q-assembly.jpeg"><img src="https://byo-ntp.github.io/recipes/img/MAX-M8Q/pi5-ws-m8q-assembly.jpeg" width="500" alt="Pi 4 with Waveshare MAX-M8Q hat assembled"></a>
+<a href="https://byo-ntp.github.io/img/MAX-M8Q/pi5-ws-m8q-assembly.jpeg"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi5-ws-m8q-assembly.jpeg" width="500" alt="Pi 4 with Waveshare MAX-M8Q hat assembled"></a>
 
 ## 0. Notes
 
@@ -81,16 +81,16 @@ EO_NTP
 
 ## REFERENCES
 
-- [Discussion about this build](https://github.com/BYO-NTP/recipes/discussions/1)
+- [Discussion about this build](https://github.com/orgs/BYO-NTP/discussions/1)
 
 ## PERFORMANCE
 
 ### NTPsec
 
-<img src="https://byo-ntp.github.io/recipes/img/MAX-M8Q/pi5-bsd-m8q-sec-gpsd.png" width="700px">
+<img src="https://byo-ntp.github.io/img/MAX-M8Q/pi5-bsd-m8q-sec-gpsd.png" width="700px">
 
 Note that the NTPsec performance would be just as bad as the ntp results below were it not for switching to the `gpsd` driver.
 
 ### ntp
 
-<img src="https://byo-ntp.github.io/recipes/img/MAX-M8Q/pi5-bsd-m8q-ntp.png" width="700px">
+<img src="https://byo-ntp.github.io/img/MAX-M8Q/pi5-bsd-m8q-ntp.png" width="700px">

@@ -208,28 +208,28 @@ This photo shows the pinouts on the board. Note that you MUST cross the TxD and 
 
 Pins: 1 ANT 3V3, 2 3V3/VCC, 3 TXD, 4 NC, 5 RXD, 6 TP1/1PPS, 7 NC TP2, 8 GND
 
-<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/Huawei-WD22UGRC-LEA-M8T.jpg">
+<img src="https://byo-ntp.github.io/img/WD22UGRC/Huawei-WD22UGRC-LEA-M8T.jpg">
 
 Here it's wired to a USB adapter:
 
-<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/Huawei-WD22UGRC-assembled.jpeg">
+<img src="https://byo-ntp.github.io/img/WD22UGRC/Huawei-WD22UGRC-assembled.jpeg">
 
 Here it's wired to the Pi GPIO:
 
-<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg">
+<img src="https://byo-ntp.github.io/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg">
 
 
 ## PERFORMANCE
 
 ### Chrony
 
-<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/pi4-bsd-m8t-chrony.png" width="700px">
+<img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-chrony.png" width="700px">
 
 ### NTPsec
 
-<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/pi4-bsd-m8t-sec.png" width="700px">
+<img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-sec.png" width="700px">
 
 ### ntp
 
-<img src="https://byo-ntp.github.io/recipes/img/WD22UGRC/pi4-pios-m8t-ntp.png" width="700px">
+<img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-pios-m8t-ntp.png" width="700px">
 

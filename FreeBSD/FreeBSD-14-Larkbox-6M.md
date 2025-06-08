@@ -88,7 +88,7 @@ EO_CHRONY
 
 ### NTPsec
 
-NTPsec has a pathological case where PPS drops when the GPS fix is lost. When that happens, the accuracy is worse than using only the NMEA source. The `gpsd` driver has far more pleasing results.
+NTPsec's NMEA+PPS has a pathological case when the GPS fix is lost and PPS drops. The accuracy then is worse than using only the NMEA source. The `gpsd` driver has far more pleasing results.
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
@@ -141,18 +141,18 @@ Since modern mini PCs have no serial ports, add one with a USB to TTL serial ada
 
 There's a flood of the USB to TTL serial adapters available for ~ $15. Most will work with FreeBSD if they have a FTDI or Silicon Labs USB chip. See the wiki page in the [references](#REFERENCES) section above for more. Sadly, they are all USB 2.0. A USB 3.0 chip could decrease the USB latency.
 
-![NEO-6M-assembly](https://byo-ntp.github.io/recipes/img/NEO-6M/neo-6m-assembly.jpeg)
+![NEO-6M-assembly](https://byo-ntp.github.io/img/NEO-6M/neo-6m-assembly.jpeg)
 
 ## PERFORMANCE
 
 ### Chrony
 
-<a href="https://byo-ntp.github.io/recipes/img/NEO-6M/larkbox-bsd-6m-chrony.png" alt="bigger"><img src="https://byo-ntp.github.io/recipes/img/NEO-6M/larkbox-bsd-6m-chrony.png" width="600px"></a>
+<a href="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-chrony.png" alt="bigger"><img src="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-chrony.png" width="600px"></a>
 
 ### NTPsec
 
-<a href="https://byo-ntp.github.io/recipes/img/NEO-6M/larkbox-bsd-6m-sec.png"><img src="https://byo-ntp.github.io/recipes/img/NEO-6M/larkbox-bsd-6m-sec.png" width="600px"></a>
+<a href="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-sec.png"><img src="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-sec.png" width="600px"></a>
 
 ### ntp
 
-<a href="https://byo-ntp.github.io/recipes/img/NEO-6M/larkbox-bsd-6m-ntp.png"><img src="https://byo-ntp.github.io/recipes/img/NEO-6M/larkbox-bsd-6m-ntp.png" width="600px"></a>
+<a href="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-ntp.png"><img src="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-ntp.png" width="600px"></a>
