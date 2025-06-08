@@ -28,7 +28,7 @@ That output tells us the device was attached with the `umodem` driver so we can 
 ls /dev/cuaU*
 ```
 
-And there it is!
+And there we find `cuaU0`!
 
 ```console
 /dev/cuaU0      /dev/cuaU0.init /dev/cuaU0.lock

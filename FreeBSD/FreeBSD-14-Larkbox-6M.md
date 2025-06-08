@@ -104,11 +104,11 @@ EO_NTPSEC
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP
-#server 127.127.20.0 minpoll 3 maxpoll 4 mode 88 prefer
-#fudge  127.127.20.0 refid NMEA time2 0.073 minjitter 0.3
+server 127.127.20.0 minpoll 3 maxpoll 4 mode 88 prefer
+fudge  127.127.20.0 refid NMEA time2 0.073 minjitter 0.3
 
-#server 127.127.22.0 minpoll 1 maxpoll 2
-#fudge  127.127.22.0 refid PPS time1 0.1 minjitter 0.01
+server 127.127.22.0 minpoll 1 maxpoll 2
+fudge  127.127.22.0 refid PPS time1 0.1 minjitter 0.01
 EO_NTP
 )
 ```
@@ -147,12 +147,12 @@ There's a flood of the USB to TTL serial adapters available for ~ $15. Most will
 
 ### Chrony
 
-<img src="https://byo-ntp.github.io/recipes/img/NEO-6M/larkbox-bsd-6m-chrony.png" width="600px">
+<a href="https://byo-ntp.github.io/recipes/img/NEO-6M/larkbox-bsd-6m-chrony.png" alt="bigger"><img src="https://byo-ntp.github.io/recipes/img/NEO-6M/larkbox-bsd-6m-chrony.png" width="600px"></a>
 
 ### NTPsec
 
-<img src="https://byo-ntp.github.io/recipes/img/NEO-6M/larkbox-bsd-6m-sec.png" width="600px">
+<a href="https://byo-ntp.github.io/recipes/img/NEO-6M/larkbox-bsd-6m-sec.png"><img src="https://byo-ntp.github.io/recipes/img/NEO-6M/larkbox-bsd-6m-sec.png" width="600px"></a>
 
 ### ntp
 
-<img src="https://byo-ntp.github.io/recipes/img/NEO-6M/larkbox-bsd-6m-ntp.png" width="600px">
+<a href="https://byo-ntp.github.io/recipes/img/NEO-6M/larkbox-bsd-6m-ntp.png"><img src="https://byo-ntp.github.io/recipes/img/NEO-6M/larkbox-bsd-6m-ntp.png" width="600px"></a>

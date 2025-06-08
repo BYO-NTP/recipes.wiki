@@ -117,7 +117,7 @@ EO_CHRONY
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
-refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.108 baud 115200 mode 8 prefer
+refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.048 baud 115200 mode 8 prefer
 refclock pps  refid PPS  minpoll 1 maxpoll 2 time1 0.0
 EO_NTPSEC
 )
@@ -128,7 +128,7 @@ EO_NTPSEC
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP
 server 127.127.20.0 minpoll 3 maxpoll 4 mode 88 prefer
-fudge 127.127.20.0 refid NMEA time2 0.115
+fudge  127.127.20.0 refid NMEA time2 0.047 minjitter 0.3
 
 server 127.127.22.0 minpoll 1 maxpoll 2
 fudge 127.127.22.0 refid PPS time1 0.0
