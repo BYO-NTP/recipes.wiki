@@ -87,10 +87,10 @@ EO_NTP
 
 ### NTPsec
 
-<img src="https://byo-ntp.github.io/img/MAX-M8Q/pi5-bsd-m8q-sec-gpsd.png" width="700px">
+<a href="https://byo-ntp.github.io/img/MAX-M8Q/pi5-bsd-m8q-sec-gpsd.png"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi5-bsd-m8q-sec-gpsd.png" width="700px"></a>
 
 Note that the NTPsec performance would be just as bad as the ntp results below were it not for switching to the `gpsd` driver.
 
 ### ntp
 
-<img src="https://byo-ntp.github.io/img/MAX-M8Q/pi5-bsd-m8q-ntp.png" width="700px">
+<a href="https://byo-ntp.github.io/img/MAX-M8Q/pi5-bsd-m8q-ntp.png"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi5-bsd-m8q-ntp.png" width="700px"></a>

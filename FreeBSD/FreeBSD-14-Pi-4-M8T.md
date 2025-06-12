@@ -223,13 +223,12 @@ Here it's wired to the Pi GPIO:
 
 ### Chrony
 
-<img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-chrony.png" width="700px">
+<a href="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-chrony.png"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-chrony.png" width="700px"></a>
 
 ### NTPsec
 
-<img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-sec.png" width="700px">
+<a href="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-sec.png"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-sec.png" width="700px"></a>
 
 ### ntp
 
-<img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-pios-m8t-ntp.png" width="700px">
-
+<a href="https://byo-ntp.github.io/img/WD22UGRC/pi4-pios-m8t-ntp.png"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-pios-m8t-ntp.png" width="700px"></a>

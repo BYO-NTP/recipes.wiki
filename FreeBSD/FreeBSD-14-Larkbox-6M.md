@@ -92,6 +92,15 @@ NTPsec's NMEA+PPS has a pathological case when the GPS fix is lost and PPS drops
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
+# pi 5
+refclock gpsd unit 0   refid NMEA minpoll 3 maxpoll 4 time2 0.068
+refclock gpsd unit 128 refid PPS  minpoll 1 maxpoll 2 time1 0.000004 flag1 1 prefer
+
+# pi 5
+refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.073 prefer mode 8 baud 115200
+refclock pps  refid PPS  minpoll 1 maxpoll 2 time1 0.1  prefer
+
+# larkbox X
 refclock gpsd mode 1 minpoll 1 maxpoll 3 time2 0.061 prefer
 
 #refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.061 prefer mode 8 baud 115200

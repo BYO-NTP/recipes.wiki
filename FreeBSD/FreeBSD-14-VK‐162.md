@@ -56,6 +56,8 @@ EO_CHRONY
 )
 ```
 
+Note: on the pi4, I needed `offset -0.009`
+
 ### NTPsec
 
 When used with USB connected GNSS, the `gpsd` driver typically increases precision by a decimal place, so it's the default here:
@@ -91,12 +93,12 @@ EO_NTP
 
 ### chrony
 
-<img src="https://byo-ntp.github.io/img/VK-162/chuwi-bsd-u7-chrony.png" width="700px">
+<a href="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-chrony.png"><img src="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-chrony.png" width="700px"></a>
 
 ### NTPsec
 
-<img src="https://byo-ntp.github.io/img/VK-162/chuwi-bsd-u7-sec.png" width="700px">
+<a href="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-sec.png"><img src="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-sec.png" width="700px"></a>
 
 ### ntp
 
-<img src="https://byo-ntp.github.io/img/VK-162/chuwi-bsd-u7-ntp.png" width="700px">
+<a href="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-ntp.png"><img src="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-ntp.png" width="700px"></a>
