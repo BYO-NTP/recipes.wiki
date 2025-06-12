@@ -1,6 +1,9 @@
 | date | server | os | gnss | daemon | 🎯 | 🗣️ |
 | ---- | ------ | --- | --- | ----- | --------- | ---------- |
 | 2025-06-04 | Chuwi Larkbox X | FreeBSD 14.2 | u-blox NEO-6M | chrony<BR>NTPsec<BR>ntp | 19 µs | [link](https://github.com/orgs/BYO-NTP/discussions/14)
+| 2025-06 | Raspberry Pi 4 | FreeBSD 14.3 | u-blox NEO-6M | chrony<BR>NTPsec<BR>ntp | 19 µs | [link](https://github.com/orgs/BYO-NTP/discussions/14)
+| 2025-06 | Raspberry Pi 5 | FreeBSD 14.3 | u-blox NEO-6M | chrony<BR>NTPsec<BR>ntp | 19 µs | [link](https://github.com/orgs/BYO-NTP/discussions/14)
+
 
 ## 1. Install FreeBSD
 
