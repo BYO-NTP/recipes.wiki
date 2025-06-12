@@ -2,7 +2,9 @@
 | ---- | ------ | --- | --- | ----- | --------- | ---------- |
 | 2025-06-04 | Chuwi Larkbox X | FreeBSD 14.2 | u-blox NEO-6M | chrony<BR>NTPsec<BR>ntp | 19 µs | [link](https://github.com/orgs/BYO-NTP/discussions/14)
 
-## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Larkbox)
+## 1. Install FreeBSD
+
+For [Pi4](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4), [Pi 5](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-5), or [Larkbox](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Larkbox)
 
 There's a [Bill of Materials](#Bill-of-Materials) and [assembly](#assembly) instructions below.
 
