@@ -1,6 +1,7 @@
-| date | server | os | gnss | daemon | 🎯 | 🗣️ |
-| ---- | ------ | --- | --- | ----- | --------- | ---------- |
-| 2025-05-12 | Chuwi Larkbox X | FreeBSD 14.2 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony<br>NTPsec<br>ntp | 12µs | [link](https://github.com/orgs/BYO-NTP/discussions/8)
+| date | server | os | gnss | daemon |  🎯  | 🗣️ |
+| ---- | ------ | --- | --- | ------ | ---- | --- |
+| 2025-05 | Chuwi Larkbox X | FreeBSD 14.2 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony<br>NTPsec<br>ntp | 12µs | [link](https://github.com/orgs/BYO-NTP/discussions/8)
+| 2025-06 | Raspberry Pi 5 | FreeBSD 14.3 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony<br>NTPsec<br>ntp | 12µs | [link](https://github.com/orgs/BYO-NTP/discussions/8)
 
 ## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Larkbox)
 
