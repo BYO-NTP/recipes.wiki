@@ -1,6 +1,6 @@
 | date | server | os | gnss | daemon | 🎯 | 🗣️ |
 | ---- | ------ | --- | --- | ----- | --------- | ---------- |
-| 2025-06-03 | Chuwi Larkbox X | Windows 11 | VK-162 | ntp | 13 ms | [link](https://github.com/orgs/BYO-NTP/discussions/20)
+| 2025-06-03 | Chuwi Larkbox X | Windows 11 | VK-162 | ntp | 13 ms | [link](https://github.com/orgs/BYO-NTP/discussions/13)
 
 
 ## 1. [Install NTP](https://www.meinbergglobal.com/english/sw/ntp.htm) from Meinberg
