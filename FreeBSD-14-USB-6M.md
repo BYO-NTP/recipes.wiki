@@ -77,11 +77,11 @@ Add the `ntpd` user to the `dialer` group, to grant permission to access the ser
 pw groupmod dialer -m ntpd
 ```
 
-## 6. CHOOSE
+## 6. CHOOSE your NTPd
 
 Export REFCLOCK definitions for your ntp daemon:
 
-### chrony
+### [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
@@ -91,45 +91,52 @@ EO_CHRONY
 )
 ```
 
-### NTPsec
+### [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec)
 
-NTPsec's NMEA+PPS has a pathological case when the GPS fix is lost and PPS drops. The accuracy then is worse than using only the NMEA source. The `gpsd` driver has far more pleasing results.
+NTPsec's NMEA+PPS has a pathological case when the GPS fix is lost and PPS drops. The accuracy then is worse than using only the NMEA source. The `gpsd` driver handles that case much better but increasing the poll frequency also works with `nmea` + `pps`.
+
+#### NTPsec gpsd, pi5
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
-# pi 5
 refclock gpsd unit 0   refid NMEA minpoll 3 maxpoll 4 time2 0.068
 refclock gpsd unit 128 refid PPS  minpoll 1 maxpoll 2 time1 0.000004 flag1 1 prefer
-
-# pi 5
-refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.073 prefer mode 8 baud 115200
-refclock pps  refid PPS  minpoll 1 maxpoll 2 time1 0.1  prefer
-
-# larkbox X
-refclock gpsd mode 1 minpoll 1 maxpoll 3 time2 0.061 prefer
-
-#refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.061 prefer mode 8 baud 115200
-#refclock pps  refid PPS  minpoll 1 maxpoll 2 time1 0.1 prefer
 EO_NTPSEC
 )
 ```
 
-### ntp
+#### NTPsec gpsd, Larkbox
 
 ```sh
-export NTP_REFCLOCKS=$(cat <<EO_NTP
-server 127.127.20.0 minpoll 3 maxpoll 4 mode 88 prefer
-fudge  127.127.20.0 refid NMEA time2 0.073 minjitter 0.3
-
-server 127.127.22.0 minpoll 1 maxpoll 2
-fudge  127.127.22.0 refid PPS time1 0.1 minjitter 0.01
-EO_NTP
+export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
+refclock gpsd mode 1 minpoll 1 maxpoll 3 time2 0.061 prefer
+EO_NTPSEC
 )
 ```
 
-## 7. Install a NTP daemon
+#### NTPsec nmea
 
-[chrony](https://github.com/BYO-NTP/recipes/wiki/chrony), [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec), or [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp).
+```sh
+export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
+refclock nmea refid NMEA minpoll 4 maxpoll 5 time2 0.073 prefer mode 8 baud 115200
+refclock pps  refid PPS  minpoll 3 maxpoll 4 time1 0.1   prefer
+EO_NTPSEC
+)
+```
+
+### [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp)
+
+```sh
+export NTP_REFCLOCKS=$(cat <<EO_NTP
+server 127.127.20.0 minpoll 4 maxpoll 5 mode 88 prefer
+fudge  127.127.20.0 refid NMEA time2 0.073 minjitter 0.3
+
+server 127.127.22.0 minpoll 3 maxpoll 4
+fudge  127.127.22.0 refid PPS time1 0.1 minjitter 0.01
+EO_NTP
+)
+curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
+```
 
 ## REFERENCES
 

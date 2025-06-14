@@ -13,7 +13,8 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ## VERIFY
 
 - Use [ntpq](https://github.com/BYO-NTP/recipes/wiki/ntpq) commands
-- After an hour or three, measure the [offset](https://github.com/BYO-NTP/recipes/wiki/offset). Update the config if appropriate.
+  - printf '\e[8;9;80t'; ssh -t $NTP_HOST gnu-watch -n2 ntpq -c peer
+- After an hour or three, measure the [offset](https://github.com/BYO-NTP/recipes/wiki/offset). Update the time2 offset.
 - Use something like [telegraf](https://github.com/BYO-NTP/recipes/wiki/telegraf) + influxdb + grafana for statistics.
 
 ## DISABLE

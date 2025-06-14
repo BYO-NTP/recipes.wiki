@@ -93,6 +93,9 @@ Ways to avoid losing our peer are:
   - [Troubleshooting](https://www.ntp.org/ntpfaq/ntp-s-trouble/)
 - NTPsec, [Miscellaneous Commands and Options](https://docs.ntpsec.org/latest/miscopt.html)
 - chrony-project.org: A very technical [Comparison of NTP implementations](https://chrony-project.org/comparison.html) of the 4 is available on the chrony web site.
+- Scott Laird, [Linux Time Syncing 101](https://scottstuff.net/posts/2025/05/15/time-syncing-101/)
+  - [Measuring NTP Accuracy with an Oscilloscope](https://scottstuff.net/posts/2025/06/07/measuring-ntp-accuracy-with-an-oscilloscope-3/)
+  - [The Limits of NTP Accuracy](https://scottstuff.net/posts/2025/05/19/ntp-limits/)
 
 ## Citations
 

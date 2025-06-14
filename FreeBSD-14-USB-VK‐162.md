@@ -65,8 +65,10 @@ When used with USB connected GNSS, the `gpsd` driver typically increases precisi
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
 refclock gpsd mode 2 minpoll 1 maxpoll 3 time2 0.052 prefer
+#refclock nmea minpoll 1 maxpoll 3 time2 0.052 baud 115200 mode 8 prefer
 
-#refclock nmea mode 8 minpoll 1 maxpoll 3 time2 0.052 baud 115200 prefer
+# pi 4
+refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.048 baud 115200 mode 8 prefer
 EO_NTPSEC
 )
 ```
