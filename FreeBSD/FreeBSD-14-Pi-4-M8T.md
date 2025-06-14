@@ -1,20 +1,20 @@
 | date | server | os | gnss | daemon | 🎯 | 🗣️ |
 | ---- | ------ | --- | --- | ----- | -------- | -- |
-| 2025-05 | Raspberry Pi 4 | FreeBSD 14.2 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony<br>NTPsec<br>ntp | 1.41 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/10) |
+| 2025-05 | Raspberry Pi 4 | FreeBSD 14 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony<br>NTPsec<br>ntp | 1.41 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/10) |
 
 ## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4)
 
 ## 2. Assemble the WD22UGRC
 
-There's a [Bill of Materials](#Bill-of-Materials) and assembly photos below. The WD22UGRC can be connected to the Pi 4 via wires to the GPIO header or via a USB serial TTL adapter.
+There's a [Bill of Materials](#Bill-of-Materials) and assembly photos below. The WD22UGRC can be wired to the Pi 4 via the GPIO header or a USB serial TTL adapter. USB instructions are [here](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-USB-M8T).
 
 ## 3. Program the LEA-M8T unit
 
-Plug a USB to serial adapter into a Windows computer that has u-blox u-center installed. Configure your device per recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
+Plug a USB to serial adapter into a Windows computer that has u-blox u-center installed. Configure the device per recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
 
 ## 4. Enable PPS
 
-The distributed FreeBSD image doesn't include all the Pi overlays. Install them and copy to the SD card.
+The distributed FreeBSD image is missing most Pi overlays. Install them and copy to the SD card.
 
 ```sh
 pkg install -y rpi-firmware
@@ -35,10 +35,6 @@ service devfs restart
 ```
 
 ## 5. Set up /dev/gps0
-
-Choose From GPIO or USB, depending on how the WD22UGRC is connecting to the Pi.
-
-### GPIO pins
 
 #### 5.1 Install a [silent u-boot](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-u-boot-silent)
 
@@ -84,27 +80,6 @@ pw groupmod dialer -m ntpd
 
 Power off your Pi (`poweroff`) and connect the wires.
 
-#### USB serial adapter
-
-Enable PPS on the UART CTS pin (to match our wiring):
-
-```sh
-sysctl hw.usb.ucom.pps_mode=1
-grep -q pps_mode /boot/loader.conf || echo 'hw.usb.ucom.pps_mode="1"' >> /boot/loader.conf
-```
-
-Create devfs links for the NTP daemon:
-
-```sh
-grep -q gps0 /etc/devfs.conf || cat >> /etc/devfs.conf <<EOL
-link	cuaU0	gps0
-link	cuaU0	gpspps0
-link	cuaU0	pps0
-EOL
-
-service devfs restart
-```
-
 ## 6. VERIFY
 
 Verify that it's working:
@@ -140,9 +115,13 @@ $GNRMC,203049.00,A,4746.15203,N,12219.54
 
 It works!
 
-## 7. save your refclock config
+## 7. Install a NTP daemon
 
-### chrony
+Save your refclock config and install a NTP daemon.
+
+Each section heading is a link with details about installing, configuring, and verifying that particular NTP daemon.
+
+### [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
@@ -150,9 +129,11 @@ refclock SHM 0         refid NMEA precision 0.02 poll 4 offset 0.140
 refclock PPS /dev/pps0 refid PPS  precision 4e-7 poll 2 lock NMEA trust
 EO_CHRONY
 )
+curl -sS https://byo-ntp.github.io/tools/gpsd/install.sh | sh
+curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 ```
 
-### NTPsec
+### [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
@@ -160,11 +141,10 @@ refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.124 prefer mode 8 baud 1152
 refclock pps  refid PPS  minpoll 1 maxpoll 2 time1 0.0
 EO_NTPSEC
 )
+curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```
 
-Note: when connecting via USB, I've found `time1 0.1` is nearly perfect.
-
-### ntp
+### [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP
@@ -175,13 +155,8 @@ server 127.127.22.0 minpoll 1 maxpoll 2 prefer
 fudge  127.127.22.0 refid PPS time1 0.0 minjitter 0.01
 EO_NTP
 )
+curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
-
-Note: when connecting via USB, I've found `time1 0.1` is nearly perfect.
-
-## 7. Install a NTP daemon
-
-[chrony](https://github.com/BYO-NTP/recipes/wiki/chrony), [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec), or [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp).
 
 ## References
 
@@ -190,7 +165,7 @@ Note: when connecting via USB, I've found `time1 0.1` is nearly perfect.
 - [ntpq](https://github.com/BYO-NTP/recipes/wiki/ntpq)
 - ntp, [Configuring NMEA Refclocks NEO-M8T](https://support.ntp.org/Support/ConfiguringNMEARefclocks#A_181BLOX_NEO_45M8T)
 - Austins Nerdy Things - [Revisiting Microsecond Accurate NTP](https://austinsnerdythings.com/2025/02/14/revisiting-microsecond-accurate-ntp-for-raspberry-pi-with-gps-pps-in-2025/)
-- https://pinout.xyz/pinout/uart
+- Raspberry Pi [pinout](https://pinout.xyz/pinout/uart)
 
 ### Bill of Materials
 

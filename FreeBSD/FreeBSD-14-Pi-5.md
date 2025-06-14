@@ -1,6 +1,6 @@
 | date | server | os |
 | ---- | ------ | --- |
-| 2025 | [Raspberry Pi 5](https://www.raspberrypi.com/products/raspberry-pi-5/) | [FreeBSD](https://www.freebsd.org) 14.2 |
+| 2025 | [Raspberry Pi 5](https://www.raspberrypi.com/products/raspberry-pi-5/) | [FreeBSD](https://www.freebsd.org) 14 |
 
 ## INSTALL
 
@@ -9,8 +9,8 @@ The Pi 5 is not yet supported by FreeBSD but there's a mostly working workaround
 Write the latest release of [FreeBSD](https://www.freebsd.org) 14 to a SD card.
 
 ```sh
-export PI_IMG="FreeBSD-14.2-RELEASE-arm64-aarch64-RPI.img.xz"
-fetch https://download.freebsd.org/releases/arm64/aarch64/ISO-IMAGES/14.2/$PI_IMG
+export PI_IMG="FreeBSD-14.3-RELEASE-arm64-aarch64-RPI.img.xz"
+fetch https://download.freebsd.org/releases/arm64/aarch64/ISO-IMAGES/14.3/$PI_IMG
 xzcat $PI_IMG | sudo dd of=/dev/disk4 status=progress
 ```
 

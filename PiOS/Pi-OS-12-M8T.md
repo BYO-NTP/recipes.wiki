@@ -82,9 +82,11 @@ source 0 - assert 1747026176.000000660, sequence: 4757 - clear  1747023968.10002
 
 Note that if your GPS hasn't got a fix yet, you may need to wait up to 20 minutes before you get PPS output.
 
-## 6. save your refclock config
+## 6. Install a NTP daemon
 
-### chrony
+Exports a refclock config and then installs (if needed) and configures the NTP daemon.
+
+### [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
@@ -92,9 +94,11 @@ refclock SHM 0         refid NMEA precision 0.03 poll 2 offset 0.120
 refclock PPS /dev/pps0 refid PPS  precision 4e-7 poll 2 lock NMEA trust
 EO_CHRONY
 )
+curl -sS https://byo-ntp.github.io/tools/gpsd/install.sh | sh
+curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 ```
 
-### NTPsec
+### [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
@@ -102,9 +106,10 @@ refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.125 prefer mode 8 baud 1152
 refclock pps  refid PPS  minpoll 1 maxpoll 2
 EO_NTPSEC
 )
+curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```
 
-### ntp
+### [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP
@@ -115,11 +120,8 @@ server 127.127.22.0 minpoll 1 maxpoll 2
 fudge  127.127.22.0 refid PPS
 EO_NTP
 )
+curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
-
-## 7. Install a NTP daemon
-
-[chrony](https://github.com/BYO-NTP/recipes/wiki/chrony), [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec), or [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp).
 
 ## REFERENCES
 

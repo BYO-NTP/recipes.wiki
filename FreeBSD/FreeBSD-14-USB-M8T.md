@@ -19,7 +19,7 @@ Plug the USB adapter into the FreeBSD server and a few lines of text should be e
 dmesg | grep -i ftdi
 ```
 
-```
+```console
 ugen1.7: <FTDI FT232R USB UART> at usbus1
 uftdi0 on uhub2
 uftdi0: <FTDI FT232R USB UART, class 0/0, rev 2.00/6.00, addr 6> on usbus1
@@ -33,7 +33,7 @@ Get some data from it (Control-C to disconnect):
 cat /dev/cuaU0
 ```
 
-```
+```console
 $GNRMC,203047.00,A,4746.15203,N,12219.54384,W,0.000,,120525,,,A,V*06
 
 $GNZDA,203047.00,12,05,2025,00,00*79

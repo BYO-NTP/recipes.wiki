@@ -1,6 +1,6 @@
 | date | server | os |
 | ---- | ------ | --- |
-| 2025 | [Raspberry Pi 4](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/) | [FreeBSD](https://www.freebsd.org) 14.3 |
+| 2025 | [Raspberry Pi 4](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/) | [FreeBSD](https://www.freebsd.org) 14 |
 
 ## INSTALL
 

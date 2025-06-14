@@ -5,7 +5,7 @@
 
 ## 1. INSTALL Pi OS
 
-[Pi 4](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-4), [Pi 5](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-5)
+Instructions for [Pi 4](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-4) or [Pi 5](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-5)
 
 ## 2. CONFIGURE
 
@@ -74,11 +74,11 @@ source 0 - assert 1747026176.000000660, sequence: 4757 - clear  1747023968.10002
 
 Hooray!
 
-## 4. CHOOSE
+## 4. Install a NTP daemon
 
-Export the refclock definitions for your NTP daemon:
+Export the refclock definitions and install a NTP daemon:
 
-### chrony
+### [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
@@ -86,9 +86,11 @@ refclock SHM 0 refid NMEA offset 0.057 precision .02
 refclock PPS /dev/pps0 refid PPS lock NMEA poll 2 precision 3e-6 trust
 EO_CHRONY
 )
+curl -sS https://byo-ntp.github.io/tools/gpsd/install.sh | sh
+curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 ```
 
-### NTPsec
+### [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
@@ -96,6 +98,7 @@ refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.052 prefer mode 8 baud 1152
 refclock pps  refid PPS  minpoll 1 maxpoll 2
 EO_NTPSEC
 )
+curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```
 
 or with gpsd, via the SHM driver:
@@ -106,9 +109,11 @@ refclock shm unit 0 refid NMEA minpoll 3 maxpoll 4 time1 0.053
 refclock shm unit 2 refid PPS  minpoll 1 maxpoll 2 prefer
 EO_NTPSEC_SHM
 )
+curl -sS https://byo-ntp.github.io/tools/gpsd/install.sh | sh
+curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```
 
-### ntp
+### [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP
@@ -120,10 +125,6 @@ fudge  127.127.22.0 refid PPS
 EO_NTP
 )
 ```
-
-## 6. Install a NTP daemon
-
-[chrony](https://github.com/BYO-NTP/recipes/wiki/chrony), [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec), or [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp).
 
 ## REFERENCES
 

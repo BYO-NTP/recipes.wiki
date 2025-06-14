@@ -7,17 +7,17 @@
 
 ## 1. Install FreeBSD
 
-For [Pi4](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4), [Pi 5](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-5), or [Larkbox](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Larkbox)
+Install instructions for [Pi4](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4), [Pi 5](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-5), or [Larkbox](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Larkbox)
 
-There's a [Bill of Materials](#Bill-of-Materials) and [assembly](#assembly) instructions below.
+There's also a [Bill of Materials](#Bill-of-Materials) and [assembly](#assembly) instructions below.
 
 ## 2. Program the NEO-6M
 
-Connect the serial pins to the USB adapter and connect to a Windows computer that has u-blox u-center installed. Configure your device per recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
+Connect the serial pins to the USB adapter (see photo) and connect to a Windows computer that has u-blox u-center installed. Configure your device per recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
 
 ## 3. Configure the USB adapter
 
-Plug the USB adapter into the FreeBSD server and a few lines of text should be emitted to the console, dmesg, and /var/log/messages:
+Plug the USB adapter into the FreeBSD server and a few lines of text should emit to the console, dmesg, and /var/log/messages:
 
 ```sh
 dmesg | grep -i ftdi
@@ -89,6 +89,8 @@ refclock SHM 0         refid NMEA precision 0.02 poll 4 offset 0.074 trust
 refclock PPS /dev/pps0 refid PPS  precision 4e-7 poll 2 offset 0.1 lock NMEA
 EO_CHRONY
 )
+curl -sS https://byo-ntp.github.io/tools/gpsd/install.sh | sh
+curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 ```
 
 ### [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec)
@@ -103,6 +105,7 @@ refclock gpsd unit 0   refid NMEA minpoll 3 maxpoll 4 time2 0.068
 refclock gpsd unit 128 refid PPS  minpoll 1 maxpoll 2 time1 0.000004 flag1 1 prefer
 EO_NTPSEC
 )
+curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```
 
 #### NTPsec gpsd, Larkbox
@@ -112,6 +115,7 @@ export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
 refclock gpsd mode 1 minpoll 1 maxpoll 3 time2 0.061 prefer
 EO_NTPSEC
 )
+curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```
 
 #### NTPsec nmea
@@ -122,6 +126,7 @@ refclock nmea refid NMEA minpoll 4 maxpoll 5 time2 0.073 prefer mode 8 baud 1152
 refclock pps  refid PPS  minpoll 3 maxpoll 4 time1 0.1   prefer
 EO_NTPSEC
 )
+curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```
 
 ### [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp)
@@ -143,6 +148,7 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 - FreeBSD wiki [USB/Peripheral/Serial](https://wiki.freebsd.org/USB/Peripherals/Serial)
 - FreeBSD man page [uftdi](https://man.freebsd.org/cgi/man.cgi?query=uftdi)
 - ntpq, [ntp](https://www.ntp.org/documentation/4.2.8-series/ntpq/), [ntpsec](https://docs.ntpsec.org/latest/ntpq.html)
+  - printf '\e[8;9;80t'; ssh -t $NTP_HOST gnu-watch -n2 ntpq -c peer
 - Sven Reifschneider, [High Precision Time with GPS on Pi](https://reifschneider.digital/blog/high-precision-time-gps-raspberry-pi-ntp)
 
 ### Bill of Materials

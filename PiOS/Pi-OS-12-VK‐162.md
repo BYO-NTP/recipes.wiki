@@ -24,27 +24,32 @@ udevadm control --reload-rules
 udevadm trigger
 ```
 
-## 3. save your refclock config
+## 3. Install a NTP daemon
 
-### chrony
+Exports a refclock config and then installs (if needed) and configures the NTP daemon.
+
+### [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
 refclock SHM 0 refid NMEA offset 0.051
 EO_CHRONY
 )
+curl -sS https://byo-ntp.github.io/tools/gpsd/install.sh | sh
+curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 ```
 
-### NTPsec
+### [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
 refclock nmea mode 8 time1 0.051 baud 115200
 EO_NTPSEC
 )
+curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```
 
-### ntp
+### [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP
@@ -52,11 +57,12 @@ server 127.127.20.0 mode 88
 fudge 127.127.20.0 refid NMEA time2 0.048 minjitter 0.1
 EO_NTP
 )
+curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
 
-## 4. Install a NTP daemon
+## MONITOR
 
-[chrony](https://github.com/BYO-NTP/recipes/wiki/chrony), [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec), or [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp).
+- printf '\e[8;9;80t'; ssh -t $NTP_HOST watch -n2 ntpq -c peer
 
 ## PERFORMANCE
 

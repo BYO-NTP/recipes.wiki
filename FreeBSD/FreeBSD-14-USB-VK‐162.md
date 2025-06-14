@@ -1,8 +1,8 @@
 | date | server | os | gnss | daemon | 🎯 | 🗣️ |
 | ---- | ------ | --- | --- | ----- | -------- | --- |
-| 2025-05 | Raspberry Pi 4 | FreeBSD 14.2 | Stratux VK-162<br>u-blox 7 | chrony<br>NTPsec<br>ntp | 3 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/9)  |
-| 2025-06 | Raspberry Pi 5 | FreeBSD 14.2 | Stratux VK-162<br>u-blox 7 | chrony<br>NTPsec<br>ntp | 3 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/9)  |
-| 2025-05 | Chuwi Larkbox X | FreeBSD 14.2 | Stratux VK-162<br>u-blox 7 | chrony<br>NTPsec<br>ntp | 7 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/7) |
+| 2025-05 | Raspberry Pi 4 | FreeBSD 14 | Stratux VK-162<br>u-blox 7 | chrony<br>NTPsec<br>ntp | 3 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/9)  |
+| 2025-06 | Raspberry Pi 5 | FreeBSD 14 | Stratux VK-162<br>u-blox 7 | chrony<br>NTPsec<br>ntp | 3 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/9)  |
+| 2025-05 | Chuwi Larkbox X | FreeBSD 14 | Stratux VK-162<br>u-blox 7 | chrony<br>NTPsec<br>ntp | 7 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/7) |
 
 
 ## 1. Install FreeBSD
