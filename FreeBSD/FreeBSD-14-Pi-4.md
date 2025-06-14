@@ -1,14 +1,14 @@
 | date | server | os |
 | ---- | ------ | --- |
-| 2025 | [Raspberry Pi 4](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/) | [FreeBSD](https://www.freebsd.org) 14.2 |
+| 2025 | [Raspberry Pi 4](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/) | [FreeBSD](https://www.freebsd.org) 14.3 |
 
 ## INSTALL
 
 Write the latest release of FreeBSD 14 to a SD card. Change `/dev/disk4` to the apex of the SD card disk (ie, not a partition) mounted on your system.
 
 ```sh
-export PI_IMG="FreeBSD-14.2-RELEASE-arm64-aarch64-RPI.img.xz"
-fetch https://download.freebsd.org/releases/arm64/aarch64/ISO-IMAGES/14.2/$PI_IMG
+export PI_IMG="FreeBSD-14.3-RELEASE-arm64-aarch64-RPI.img.xz"
+fetch https://download.freebsd.org/releases/arm64/aarch64/ISO-IMAGES/14.3/$PI_IMG
 xzcat $PI_IMG | sudo dd of=/dev/disk4 status=progress
 ```
 
@@ -49,5 +49,5 @@ Pick and choose from the [FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeB
 
 ## References
 
-- FreeBSD [14.2 download images](https://download.freebsd.org/releases/arm64/aarch64/ISO-IMAGES/14.2/)
+- FreeBSD [14.3 download images](https://download.freebsd.org/releases/arm64/aarch64/ISO-IMAGES/14.3/)
 - [Linux/FreeBSD + DTS overlay](https://mywushublog.com/2020/04/stratum-1-raspberry-pi-time-server/)
