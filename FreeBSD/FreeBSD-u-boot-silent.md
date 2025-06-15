@@ -16,7 +16,7 @@ Install a u-boot that ignores serial input.
 
 ```sh
 cp /boot/efi/u-boot.bin /boot/efi/u-boot.bin.dist
-fetch -o /boot/efi/u-boot.bin https://byo-ntp.github.io/tools/uboot/u-boot-rpi4-2025.04-silent
+curl -o /boot/efi/u-boot.bin https://byo-ntp.github.io/tools/uboot/u-boot-rpi4-2025.04-silent
 ```
 
 ##  build a silent u-boot
