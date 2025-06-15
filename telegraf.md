@@ -1,4 +1,4 @@
-## INSTALL
+## Install
 
 Set the hostname of your Influx DB server
 
@@ -6,21 +6,21 @@ Set the hostname of your Influx DB server
 export INFLUX_DB_HOST=""
 ```
 
-### FreeBSD
+### Install FreeBSD
 
 ```sh
 export TELEGRAF_CONF=/usr/local/etc/telegraf.conf
 fetch -o - "https://byo-ntp.github.io/tools/telegraf/install.sh" | sh
 ```
 
-### Linux
+### Install Linux
 
 ```sh
 export TELEGRAF_CONF=/etc/telegraf/telegraf.conf
 curl -sS "https://byo-ntp.github.io/tools/telegraf/install.sh" | sh
 ```
 
-## ADMIRE
+## Admire
 
 Run the temperature.sh script and see how many of cpu, cpu frequency, disk, and gpu work:
 
@@ -36,7 +36,7 @@ gpu,host=pi4.example.com temp=46.2
 
 The install script should have enabled those in telegraf.conf.
 
-## CONFIGURE
+## Configure
 
 Test telegraf by running it as the telegraf user:
 
@@ -50,13 +50,13 @@ Make any adjustments as needed to the telegraf.conf file, until it runs without 
 $EDITOR $TELEGRAF_CONF
 ```
 
-## START
+## Start
 
 ```sh
 service telegraf start
 ```
 
-## REFERENCES
+## References
 
 - [telegraf](https://www.influxdata.com/time-series-platform/telegraf/)
 - [Grafana](https://grafana.com)

@@ -2,13 +2,13 @@
 | ---- | ------ | --- |
 | 2025 | [Raspberry Pi 4](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/) | [Pi OS](https://www.raspberrypi.com/software/) 12 |
 
-## INSTALL
+## Install OS
 
 Use the Raspberry Pi imager to install Raspberry Pi OS Lite (64-bit) to a SD card. Configure the imager to add your login account and SSH key. Then insert the SD into the Pi 4 (or 5).
 
 Note: it is _normal_ for the Pi to reboot several times as it configures itself.
 
-## CONFIGURE
+## Configure
 
 ### remote login
 
@@ -49,14 +49,14 @@ Welcome to $(hostname)!
 " > /etc/motd
 ```
 
-## UPDATE
+## Update
 
 ```sh
 apt update && apt -y upgrade
 apt autoremove -y
 ```
 
-## OPTIMIZE
+## Optimize
 
 We're about to have Stratum 1, we have no use for timesyncd:
 
@@ -106,7 +106,7 @@ For a great shell, try a well-configured `zsh` + starship:
 curl -sS https://byo-ntp.github.io/tools/zsh/install.sh | sh
 ```
 
-## REFERENCES
+## References
 
 - [Pi Optimizations](https://github.com/BYO-NTP/recipes/wiki/Pi#OPTIMIZATION)
 - [Pi config.txt](https://www.raspberrypi.com/documentation/computers/config_txt.html#common-options)

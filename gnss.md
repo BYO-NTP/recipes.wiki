@@ -49,7 +49,7 @@ This site defines accuracy as the most inaccurate reading measured during a 12 h
 <img src="https://byo-ntp.github.io/img/WD22UGRC/pi5-pios-m8t-chrony.png">
 
 
-## REFERENCES
+## References
 
 - Measure the [offset](https://github.com/BYO-NTP/recipes/wiki/offset) for your GNSS
 - Phil Randal, [A Raspberry Pi Stratum 1 NTP Server](https://www.philrandal.co.uk/blog/archives/2019/04/entry_213.html)

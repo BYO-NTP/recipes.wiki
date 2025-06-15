@@ -2,7 +2,7 @@
 | ---- | ------ | --- |
 | 2025 | [Raspberry Pi 5](https://www.raspberrypi.com/products/raspberry-pi-5/) | [Pi OS](https://www.raspberrypi.com/software/) 12 |
 
-## INSTALL
+## Install
 
 ### 1. Follow [installing Pi OS on a Pi 4](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-4)
 
@@ -39,7 +39,7 @@ systemctl restart NetworkManager
 reboot
 ```
 
-## REFERENCES
+## References
 
 - [Pi Optimizations](https://github.com/BYO-NTP/recipes/wiki/Pi#OPTIMIZATION)
 - [https://www.raspberrypi.com](https://www.raspberrypi.com)

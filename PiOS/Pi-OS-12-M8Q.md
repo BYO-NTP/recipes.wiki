@@ -1,26 +1,16 @@
-| date | server | os | gnss | daemon | 🎯 | 🗣️ |
-| ---- | ------ | --- | --- | ----- | --- | --- |
-| 2025-05 | Raspberry Pi 4 | Pi OS 12 | Waveshare MAX-M8Q | chrony<br>NTPsec<br>ntp | 2.8 µs| [discuss](https://github.com/orgs/BYO-NTP/discussions/11) |
-| 2025-05 | Raspberry Pi 5 | Pi OS 12 | Waveshare MAX-M8Q | chrony<br>NTPsec<br>ntp | 0.7 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/11) |
+| date |  server  | os  | gnss | daemon | 🎯 | 🗣️ |
+| ---- | :------: | --- | ---- | :----: | -- | -- |
+| 2025-05 | Raspberry Pi 4<br>Raspberry Pi 5 | Pi OS<br>12 | Waveshare MAX-M8Q<br>GNSS HAT | chrony<br>NTPsec<br>ntp | 2.8 µs<br>0.7 µs| [discuss](https://github.com/orgs/BYO-NTP/discussions/11) |
 
-## 1. INSTALL Pi OS
+## 1. Install OS
 
 Instructions for [Pi 4](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-4) or [Pi 5](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-5)
 
-## 2. CONFIGURE
+## 2. Configure the GNSS
 
-Enable PPS:
+Configure the jumpers on the HAT to `A` mode and plug a USB cable into the HAT and a Windows computer with u-blox u-center installed. Configure the GNSS per the recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
 
-```sh
-apt install -y pps-tools setserial
-
-grep -q pps-gpio /boot/firmware/config.txt || cat >> /boot/firmware/config.txt <<EOWV
-
-# Waveshare MAX-M8Q GNSS hat
-dtoverlay=pps-gpio,gpiopin=18
-
-EOWV
-```
+## 3. Configure UART
 
 Liberate the serial port from the console:
 
@@ -31,9 +21,10 @@ raspi-config nonint do_serial_cons 0
 raspi-config nonint do_serial_hw 0
 ```
 
-Create the symlink to /dev/gps0 and enable `low_latency` on the serial port:
+Create a symlink to `/dev/gps0` and enable `low_latency` on the serial port:
 
 ```sh
+apt install -y setserial
 cat > /etc/udev/rules.d/10-gps.rules <<EOL
 # symlink /dev/ttyAMA0 to /dev/gps0
 KERNEL=="ttyAMA0", SYMLINK+="gps0", GROUP="dialout", MODE="0660"
@@ -41,19 +32,28 @@ KERNEL=="ttyAMA0", SYMLINK+="gps0", GROUP="dialout", MODE="0660"
 # configure the serial port for low latency.
 KERNEL=="ttyAMA0", RUN+="/bin/setserial /dev/ttyAMA0 low_latency"
 EOL
+```
 
+## 4. Configure PPS
+
+```sh
+apt install -y pps-tools
+grep -q pps-gpio /boot/firmware/config.txt || cat >> /boot/firmware/config.txt <<EOWV
+
+# Waveshare MAX-M8Q GNSS hat
+dtoverlay=pps-gpio,gpiopin=18
+
+EOWV
 reboot
 ```
 
-## 3. VERIFY
-
-verify the PPS module loaded:
+Verify the PPS module loaded:
 
 ```sh
 lsmod | grep pps
 ```
 
-```
+```console
 pps_gpio               12288  0
 ```
 
@@ -63,7 +63,7 @@ Verify PPS is working (Control-C to cancel)
 ppstest /dev/pps0
 ```
 
-```
+```console
 trying PPS source "/dev/pps0"
 found PPS source "/dev/pps0"
 ok, found 1 source(s), now start fetching data...
@@ -74,7 +74,7 @@ source 0 - assert 1747026176.000000660, sequence: 4757 - clear  1747023968.10002
 
 Hooray!
 
-## 4. Install a NTP daemon
+## 5. Install a NTP daemon
 
 Export the refclock definitions and install a NTP daemon:
 
@@ -126,22 +126,23 @@ EO_NTP
 )
 ```
 
-## REFERENCES
+## References
 
+- Waveshare: [product page](https://www.waveshare.com/max-m8q-gnss-hat.htm), [wiki](https://www.waveshare.com/wiki/MAX-M8Q_GNSS_HAT)
 - tiagofreire - [Raspberry Pi 5B NTP Server - Stratum 1 (with Uputronics GPS HAT)](https://github.com/tiagofreire-pt/rpi_uputronics_stratum1_chrony/tree/main)
 - [Austin - Pi 5 + PPS + chrony](https://austinsnerdythings.com/2025/02/14/revisiting-microsecond-accurate-ntp-for-raspberry-pi-with-gps-pps-in-2025/)
 - [Austin - Pi + USB](https://austinsnerdythings.com/2021/09/29/millisecond-accurate-chrony-ntp-with-a-usb-gps-for-12-usd/)
 
-## PERFORMANCE
+## Performance
 
 ### Chrony
 
-<img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-chrony.png" width="700px">
+<a href="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-chrony.png"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-chrony.png" width="700px"></a>
 
 ### NTPsec
 
-<img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntp.png" width="700px">
+<a href="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntp.png"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntp.png" width="700px"></a>
 
 ### ntp
 
-<img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntpsec.png" width="700px">
+<a href="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntpsec.png"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntpsec.png" width="700px"></a>

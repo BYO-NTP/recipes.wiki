@@ -1,17 +1,19 @@
-| date | server | os | gnss | daemon |  🎯  | 🗣️ |
-| ---- | ------ | --- | --- | ------ | ---- | --- |
-| 2025-05 | Chuwi Larkbox X | FreeBSD 14.2 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony<br>NTPsec<br>ntp | 12µs | [link](https://github.com/orgs/BYO-NTP/discussions/8)
-| 2025-06 | Raspberry Pi 5 | FreeBSD 14.3 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony<br>NTPsec<br>ntp | 12µs | [link](https://github.com/orgs/BYO-NTP/discussions/8)
+| date |  server  | os  | gnss | daemon |  🎯  | 🗣️ |
+| ---- | :------: | --- | ---- | :----: | -- | -- |
+| 2025-05 | Chuwi Larkbox X | FreeBSD<br>14 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony<br>NTPsec<br>ntp | 12µs | [link](https://github.com/orgs/BYO-NTP/discussions/8)
+| 2025-06 | Raspberry Pi 5 | FreeBSD<br>14 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony<br>NTPsec<br>ntp | 12µs | [link](https://github.com/orgs/BYO-NTP/discussions/8)
 
-## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Larkbox)
+## 1. Install OS
+
+Install [FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Larkbox)
+
+## 2. Configure the GNSS
 
 There's a [Bill of Materials](#Bill-of-Materials) and [assembly](#assembly) instructions below.
 
-## 2. Program the LEA-M8T
+Once assembled, plug the USB adapter into a Windows computer with u-blox u-center installed. Configure your device per recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
 
-Plug the USB adapter into a Windows computer that has u-blox u-center installed. Configure your device per recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
-
-## 3. Configure the USB adapter
+## 3. Configure USB
 
 Plug the USB adapter into the FreeBSD server and a few lines of text should be emitted to the console, dmesg, and /var/log/messages:
 
@@ -48,20 +50,34 @@ $GNRMC,203049.00,A,4746.15203,N,12219.54
 
 It works!
 
-Enable PPS on the UART CTS pin (to match our wiring):
+The NTP daemons look to `/dev/gps0` by default, so link that to the serial port using [devfs](https://man.freebsd.org/cgi/man.cgi?devfs):
+
+```sh
+grep -q gps0 /dev/devfs.conf && sed -i '' -e 's/^link.*gps0$//g' /dev/devfs.conf
+echo 'link	cuaU0	gps0' >> /etc/devfs.conf
+service devfs restart
+```
+
+Grant the `ntpd` user permission to the serial device:
+
+```sh
+pw groupmod dialer -m ntpd
+```
+
+## 4. Configure PPS
+
+Enable PPS on the UART CTS pin (to match the wiring, see [ucom](https://man.freebsd.org/cgi/man.cgi?query=ucom&sektion=4&format=html) for details):
 
 ```sh
 sysctl hw.usb.ucom.pps_mode=1
 grep -q pps_mode /boot/loader.conf || echo 'hw.usb.ucom.pps_mode="1"' >> /boot/loader.conf
 ```
 
-## 5. Add Links to /dev/gps0 and /dev/pps0
-
-Create devfs links for the NTP daemons and gpsd:
+Create PPS devfs links for the NTP daemons:
 
 ```sh
-grep -q gps0 /etc/devfs.conf || cat >> /etc/devfs.conf <<EOL
-link	cuaU0	gps0
+grep -q pps0 /dev/devfs.conf && sed -i '' -e 's/^link.*pps0$//g' /dev/devfs.conf
+cat >> /etc/devfs.conf <<EOL
 link	cuaU0	pps0
 link	cuaU0	gpspps0
 EOL
@@ -69,17 +85,9 @@ EOL
 service devfs restart
 ```
 
-Add the `ntpd` user to the `dialer` group, to grant permission to access the serial device:
+## 5. Install a NTP daemon
 
-```sh
-pw groupmod dialer -m ntpd
-```
-
-## 6. CHOOSE
-
-Export REFCLOCK definitions for your ntp daemon:
-
-### chrony
+### [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
@@ -87,9 +95,11 @@ refclock SHM 0 refid NMEA offset 0.140 precision 0.02
 refclock PPS /dev/pps0 refid PPS lock NMEA trust poll 2
 EO_CHRONY
 )
+curl -sS https://byo-ntp.github.io/tools/gpsd/install.sh | sh
+curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 ```
 
-### NTPsec
+### [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
@@ -97,9 +107,10 @@ refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.135 prefer mode 8 baud 1152
 refclock pps  refid PPS  minpoll 1 maxpoll 2 time1 0.101 prefer
 EO_NTPSEC
 )
+curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```
 
-### ntp
+### [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP
@@ -110,6 +121,7 @@ server 127.127.22.0 minpoll 4 maxpoll 4
 fudge  127.127.22.0 refid PPS time1 0.098 minjitter 0.01
 EO_NTP
 )
+curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
 
 Alternatively, using ntp's GPSD-NG driver:
@@ -120,13 +132,11 @@ server 127.127.46.0 mode 1 prefer
 fudge 127.127.46.0 refid PPS time1 0.0 time2 0.120 stratum 6
 EO_NTP_NG
 )
+curl -sS https://byo-ntp.github.io/tools/gpsd/install.sh | sh
+curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
 
-## 7. Install a NTP daemon
-
-[chrony](https://github.com/BYO-NTP/recipes/wiki/chrony), [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec), or [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp).
-
-## REFERENCES
+## References
 
 - FreeBSD wiki [USB/Peripheral/Serial](https://wiki.freebsd.org/USB/Peripherals/Serial)
 - FreeBSD man page [uftdi](https://man.freebsd.org/cgi/man.cgi?query=uftdi)
@@ -165,7 +175,7 @@ And this photo shows it all wired up:
 
 ![Huawei-WD22UGRC-assembled](https://github.com/user-attachments/assets/4434044c-01d6-4b52-a73e-2990b4b1fba1)
 
-## PERFORMANCE
+## Performance
 
 ### chrony
 

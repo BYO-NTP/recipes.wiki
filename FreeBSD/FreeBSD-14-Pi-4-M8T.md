@@ -1,18 +1,52 @@
-| date | server | os | gnss | daemon | 🎯 | 🗣️ |
-| ---- | ------ | --- | --- | ----- | -------- | -- |
-| 2025-05 | Raspberry Pi 4 | FreeBSD 14 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony<br>NTPsec<br>ntp | 1.41 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/10) |
+| date |  server  | os  | gnss | daemon | 🎯 | 🗣️ |
+| ---- | :------: | --- | ---- | :----: | -- | -- |
+| 2025-05 | Raspberry Pi 4 | FreeBSD<br>14 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony<br>NTPsec<br>ntp | 1.41 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/10) |
 
-## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4)
+## 1. Install OS
 
-## 2. Assemble the WD22UGRC
+Install [FreeBSD on Pi 4](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4)
 
-There's a [Bill of Materials](#Bill-of-Materials) and assembly photos below. The WD22UGRC can be wired to the Pi 4 via the GPIO header or a USB serial TTL adapter. USB instructions are [here](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-USB-M8T).
+- 1.1 [Install a silent u-boot](https://github.com/msimerson/BYO-NTP/wiki/FreeBSD-u-boot-silent)
+- 1.2 Configure the boot loader
 
-## 3. Program the LEA-M8T unit
+Tell the FreeBSD boot loader to ignore console input with `autoboot_delay=-1`. This must be done before attaching the GNSS hat. If not, the data spewed to the console will halt the boot process. This step can be performed by attaching the SD card to another host running FreeBSD.
 
-Plug a USB to serial adapter into a Windows computer that has u-blox u-center installed. Configure the device per recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
+```sh
+sysrc -f /boot/loader.conf autoboot_delay=-1
+sysrc -f /boot/loader.conf boot_multicons=NO
+sysrc -f /boot/loader.conf boot_serial=NO
+sysrc -f /boot/loader.conf console=vidconsole
+```
 
-## 4. Enable PPS
+## 2. Configure the WD22UGRC
+
+- 2.1 Wire the WD22UGRC to a USB to serial TTL adapter. Connect the assembly to a Windows computer with u-blox u-center installed. Configure the LEA-M8T per the recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
+- 2.2 Wire the WD22UGRC to the Pi 4 GPIO headers as shown in the assembly photos below. There's also a [Bill of Materials](#Bill-of-Materials). USB only (no serial) instructions are [here](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-USB-M8T).
+
+### 3. Configure UART
+
+Tell getty to ignore ttyu0 (aka cuau0), the GPS serial port:
+
+```sh
+sed -i '' -e '/^ttyu0/ s/onifconsole/off/' /etc/ttys
+kill -HUP 1
+```
+
+The NTP daemons look to `/dev/gps0` by default, so link that to the serial port using [devfs](https://man.freebsd.org/cgi/man.cgi?devfs):
+
+```sh
+grep -q gps0 /dev/devfs.conf && sed -i '' -e 's/^link.*gps0$//g' /dev/devfs.conf
+echo 'link	cuau0	gps0' >> /etc/devfs.conf
+service devfs restart
+```
+
+Grant `ntpd` access to `/dev/cuau0` by adding the `ntpd` user to the `dialer` group:
+
+```sh
+pw groupmod dialer -m ntpd
+```
+
+## 4. Configure PPS
 
 The distributed FreeBSD image is missing most Pi overlays. Install them and copy to the SD card.
 
@@ -21,26 +55,7 @@ pkg install -y rpi-firmware
 cp -p /usr/local/share/rpi-firmware/overlays/* /boot/efi/overlays/
 ```
 
-Load the [gpsiopps](https://man.freebsd.org/cgi/man.cgi?query=gpiopps&apropos=0&sektion=0&manpath=NetBSD+10.1&arch=default&format=html) kernel module and allow the `ntpd` user read access:
-
-```sh
-kldload gpiopps
-echo 'gpiopps_load="YES"' >> /boot/loader.conf
-cat >> /etc/devfs.rules <<EONTP
-[devfsrules_ntp=10]
-add path 'gpiopps0' mode 0660 group ntpd
-EONTP
-sysrc devfs_system_ruleset+="devfsrules_ntp"
-service devfs restart
-```
-
-## 5. Set up /dev/gps0
-
-#### 5.1 Install a [silent u-boot](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-u-boot-silent)
-
-#### 5.2 Load pps-gpio
-
-Add this to the `[all]` section of /boot/efi/config.txt
+Enable the pps-gpio overlay by adding this block to the `[all]` section of /boot/efi/config.txt
 
 ```sh
 grep -q pps-gpio /boot/efi/config.txt || cat >> /boot/efi/config.txt <<EOF
@@ -51,38 +66,28 @@ enable_uart=1
 EOF
 ```
 
-#### 5.3 Create devfs links
-
-For the NTP daemon(s):
+Load the [gpsiopps](https://man.freebsd.org/cgi/man.cgi?query=gpiopps&apropos=0&sektion=0&manpath=NetBSD+10.1&arch=default&format=html) kernel module and link it to `/dev/pps0`.
 
 ```sh
-grep pps0 /etc/devfs.conf || echo 'link    gpiopps0 pps0' >> /etc/devfs.conf
-grep -q gps0 /etc/devfs.conf || echo 'link	cuau0	gps0' >> /etc/devfs.conf
-service devfs restart
+kldload gpiopps
+echo 'gpiopps_load="YES"' >> /boot/loader.conf
+grep -q pps0 /dev/devfs.conf && sed -i '' -e 's/^link.*pps0$//g' /dev/devfs.conf
+echo 'link    gpiopps0 pps0' >> /etc/devfs.conf
 ```
 
-#### 5.4 disconnect getty
-
-tell getty to ignore ttyu0 (aka cuau0), the GPS serial port
+Grant `ntpd` access to `/dev/gpiopps0`:
 
 ```sh
-sed -i '' -e '/^ttyu0/ s/onifconsole/off/' /etc/ttys
-kill -HUP 1
+cat >> /etc/devfs.rules <<EONTP
+[devfsrules_ntp=10]
+add path 'gpiopps0' mode 0660 group ntpd
+EONTP
+sysrc devfs_system_ruleset+="devfsrules_ntp"
 ```
 
-#### 5.5 grant ntpd access to /dev/cuau0
+### 4.3 Verify
 
-Add the `ntpd` user to the `dialer` group:
-
-```sh
-pw groupmod dialer -m ntpd
-```
-
-Power off your Pi (`poweroff`) and connect the wires.
-
-## 6. VERIFY
-
-Verify that it's working:
+Power off your Pi (`poweroff`), connect the wires, and then verify that it works:
 
 ```sh
 dmesg | egrep '(uart|pps)'
@@ -94,7 +99,7 @@ gpiopps0: PPS input on gpio0 pin 18
 uart0: <PrimeCell UART (PL011)> mem 0x7e201000-0x7e2011ff irq 16 on simplebus0
 ```
 
-Get some data from the new com port: (Control-C to disconnect):
+Read some data from gps0: (Control-C to disconnect):
 
 ```sh
 cat /dev/gps0
@@ -115,11 +120,11 @@ $GNRMC,203049.00,A,4746.15203,N,12219.54
 
 It works!
 
-## 7. Install a NTP daemon
+## 5. Install a NTP daemon
 
 Save your refclock config and install a NTP daemon.
 
-Each section heading is a link with details about installing, configuring, and verifying that particular NTP daemon.
+Each section heading is a link with many more details about installing, configuring, and verifying that particular NTP daemon.
 
 ### [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony)
 
@@ -192,7 +197,6 @@ Here it's wired to a USB adapter:
 Here it's wired to the Pi GPIO:
 
 <img src="https://byo-ntp.github.io/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg">
-
 
 ## PERFORMANCE
 

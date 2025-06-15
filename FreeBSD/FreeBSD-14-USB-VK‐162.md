@@ -1,15 +1,18 @@
-| date | server | os | gnss | daemon | 🎯 | 🗣️ |
-| ---- | ------ | --- | --- | ----- | -------- | --- |
-| 2025-05 | Raspberry Pi 4 | FreeBSD 14 | Stratux VK-162<br>u-blox 7 | chrony<br>NTPsec<br>ntp | 3 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/9)  |
-| 2025-06 | Raspberry Pi 5 | FreeBSD 14 | Stratux VK-162<br>u-blox 7 | chrony<br>NTPsec<br>ntp | 3 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/9)  |
-| 2025-05 | Chuwi Larkbox X | FreeBSD 14 | Stratux VK-162<br>u-blox 7 | chrony<br>NTPsec<br>ntp | 7 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/7) |
+| date |  server  | os  | gnss | daemon | 🎯 | 🗣️ |
+| ---- | :------: | --- | ---- | :----: | -- | -- |
+| 2025-05 | Raspberry Pi 4 | FreeBSD<br>14 | Stratux VK-162<br>u-blox 7 | chrony<br>NTPsec<br>ntp | 3 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/9)  |
+| 2025-06 | Raspberry Pi 5 | FreeBSD<br>14 | Stratux VK-162<br>u-blox 7 | chrony<br>NTPsec<br>ntp | 3 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/9)  |
+| 2025-05 | Chuwi Larkbox X | FreeBSD<br>14 | Stratux VK-162<br>u-blox 7 | chrony<br>NTPsec<br>ntp | 7 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/7) |
 
+## 1. Install OS
 
-## 1. Install FreeBSD
+Install instructions for [Pi 4](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4), [Pi 5](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-5), [Chuwi Larkbox](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Larkbox)
 
-Instructions for [Pi 4](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4), [Pi 5](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-5), [Chuwi Larkbox](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Larkbox)
+## 2. Program the VK-162
 
-## 2. Plug in the VK-162
+Connect the USB plug to a Windows computer that has u-blox u-center installed. Configure per the recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
+
+## 3. Configure USB
 
 When a USB device is plugged in, FreeBSD emits a couple lines of text to the console and dmesg:
 
@@ -34,46 +37,49 @@ And there we find `cuaU0`!
 /dev/cuaU0      /dev/cuaU0.init /dev/cuaU0.lock
 ```
 
-## 3. Set up /dev/gps0
-
-Create devfs links for the NTP daemons and gpsd:
+The NTP daemons look to `/dev/gps0` by default, so link that to the serial port using [devfs](https://man.freebsd.org/cgi/man.cgi?devfs):
 
 ```sh
-grep -q gps0 /etc/devfs.conf || echo 'link    cuaU0 gps0' >> /etc/devfs.conf
+grep -q gps0 /dev/devfs.conf && sed -i '' -e 's/^link.*gps0$//g' /dev/devfs.conf
+echo 'link    cuaU0 gps0' >> /etc/devfs.conf
 service devfs restart
 ```
 
-## 4. export NTP_REFCLOCKS
+## 4. Install a NTP daemon
 
-This export is used to generate the NTP config file during the scripted install.
+Export NTP_REFCLOCKS and install the NTP daemon.
 
-### chrony
+### [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
 refclock SHM 0 refid NMEA offset 0.054 precision 0.04 poll 4 trust
 EO_CHRONY
 )
+curl -sS https://byo-ntp.github.io/tools/gpsd/install.sh | sh
+curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 ```
 
 Note: on the pi4, I needed `offset -0.009`
 
-### NTPsec
+### [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec)
 
 When used with USB connected GNSS, the `gpsd` driver typically increases precision by a decimal place, so it's the default here:
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
-refclock gpsd mode 2 minpoll 1 maxpoll 3 time2 0.052 prefer
+refclock gpsd minpoll 1 maxpoll 3 time2 0.052 mode 2 prefer
 #refclock nmea minpoll 1 maxpoll 3 time2 0.052 baud 115200 mode 8 prefer
 
 # pi 4
-refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.048 baud 115200 mode 8 prefer
+#refclock nmea minpoll 3 maxpoll 4 time2 0.048 baud 115200 mode 8 prefer
 EO_NTPSEC
 )
+curl -sS https://byo-ntp.github.io/tools/gpsd/install.sh | sh
+curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```
 
-### ntp
+### [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP
@@ -81,17 +87,14 @@ server 127.127.20.0 mode 88 prefer
 fudge 127.127.20.0 refid NMEA time2 0.048 minjitter 0.1
 EO_NTP
 )
+curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
 
-## 5. Install a NTP daemon
-
-[chrony](https://github.com/BYO-NTP/recipes/wiki/chrony), [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec), or [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp).
-
-## REFERENCES
+## References
 
 - FreeBSD [umodem](https://man.freebsd.org/cgi/man.cgi?query=umodem&apropos=0&sektion=4&manpath=FreeBSD+14.2-RELEASE)
 
-## PERFORMANCE
+## Performance
 
 ### chrony
 

@@ -1,31 +1,38 @@
 | date | server | os | gnss | daemon | 🎯 | 🗣️ |
-| ---- | ------ | --- | --- | ----- | --------- | --- |
-| 2025-06 | Pi 5 | FreeBSD 14 | Waveshare MAX-M8Q | chrony<br>NTPsec<br>ntp | 2 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/1) |
+| ---- | :------: | --- | ---- | :----: | -- | -- |
+| 2025-06 | Pi 5 | FreeBSD<br>14 | Waveshare MAX-M8Q | chrony<br>NTPsec<br>ntp | 2 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/1) |
 
 <a href="https://byo-ntp.github.io/img/MAX-M8Q/pi5-ws-m8q-assembly.jpeg"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi5-ws-m8q-assembly.jpeg" width="500" alt="Pi 4 with Waveshare MAX-M8Q hat assembled"></a>
 
 ## 0. Notes
 
-Although the Waveshare HAT works fine on the Pi 5 with Pi OS, my attempts to get serial communication with the GPIO serial ports failed. I suspect that the one PL011 that shows up is the console/debug port. That leaves connecting via USB, with a major loss of precision. 🤷🏼‍ A better choice for a Pi 5 is running [Pi OS](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-4-MAX%E2%80%90M8Q).
+Although the Waveshare HAT works fine on the Pi 5 with Pi OS, my attempts to get serial communication with the GPIO serial ports have failed. I suspect that the one PL011 that shows up is the console/debug port. That leaves connecting via USB, with a major loss of precision. 🤷🏼‍ A better choice for a Pi 5 is running [Pi OS](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-M8Q).
 
-## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-5)
+## 1. Install OS
 
-## 2. Stop the USB mouse from interfering
+Install [FreeBSD for Pi 5](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-5)
+
+## 2. Configure the GNSS
+
+Configure the jumpers to `A` mode and plug a USB cable into the HAT and a Windows computer with u-blox u-center installed. Configure the GNSS per the recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
+
+## 3. Configure USB
+
+Avoid interference from the USB mouse:
 
 ```sh
 sysrc devmatch_blocklist+="ums"
 ```
 
-## 3. Set up /dev/gps0
-
-Create devfs links for our NTP daemons:
+The NTP daemons look to `/dev/gps0` by default, so link that to the serial port using [devfs](https://man.freebsd.org/cgi/man.cgi?devfs):
 
 ```sh
-grep -q gps0 /etc/devfs.conf || echo 'link    cuaU0 gps0' >> /etc/devfs.conf
+grep -q gps0 /dev/devfs.conf && sed -i '' -e 's/^link.*gps0$//g' /dev/devfs.conf
+echo 'link    cuaU0 gps0' >> /etc/devfs.conf
 service devfs restart
 ```
 
-## 4. Check for the USB serial adapter
+Verify the USB serial adapter
 
 ```sh
 dmesg | egrep '(uart|pps|CP2102)'
@@ -37,22 +44,26 @@ ugen0.2: <Silicon Labs CP2102 USB to UART Bridge Controller> at usbus0
 uslcom0: <Silicon Labs CP2102 USB to UART Bridge Controller, class 0/0, rev 1.10/1.00, addr 1> on usbus0
 ```
 
-## 5. save a refclock config
+## 4. Install a NTP daemon
 
-### chrony
+Export a refclock config and install the NTP daemon:
+
+### [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
 refclock SHM 0 refid NMEA precision 0.02 offset 0.052 poll 4 trust
 EO_CHRONY
 )
+curl -sS https://byo-ntp.github.io/tools/gpsd/install.sh | sh
+curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 ```
 
-### NTPsec
+### [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
-refclock nmea refid NMEA minpoll 2 maxpoll 4 time2 0.060 baud 115200 mode 8 prefer
+#refclock nmea refid NMEA minpoll 2 maxpoll 4 time2 0.060 baud 115200 mode 8 prefer
 
 # gpsd via SHM
 #refclock shm unit 0 refid NMEA minpoll 2 maxpoll 4 time1 0.055 prefer
@@ -61,11 +72,13 @@ refclock nmea refid NMEA minpoll 2 maxpoll 4 time2 0.060 baud 115200 mode 8 pref
 refclock gpsd mode 2 refid NMEA minpoll 2 maxpoll 4 time2 0.055 prefer
 EO_NTPSEC
 )
+curl -sS https://byo-ntp.github.io/tools/gpsd/install.sh | sh
+curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```
 
 Over 12-hour collection intervals, changing only the driver from direct NMEA (0.0134) to `shm` or `gpsd` (0.00288) made a notable improvement in the accuracy.
 
-### ntp
+### [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP
@@ -73,17 +86,14 @@ server 127.127.20.0 minpoll 3 maxpoll 4 mode 88 prefer
 fudge 127.127.20.0 refid NMEA time2 0.050
 EO_NTP
 )
+curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
 
-## 6. Install a NTP daemon
-
-[chrony](https://github.com/BYO-NTP/recipes/wiki/chrony), [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec), or [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp).
-
-## REFERENCES
+## References
 
 - [Discussion about this build](https://github.com/orgs/BYO-NTP/discussions/1)
 
-## PERFORMANCE
+## Performance
 
 ### NTPsec
 

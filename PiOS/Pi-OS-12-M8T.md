@@ -1,30 +1,39 @@
-| date | server | os | gnss | daemon | 🎯 | 🗣️ |
-| ---- | ------ | --- | --- | ----- | -- | -- |
-| 2025-05 | Raspberry Pi 4 | Pi OS 12 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony<br>NTPsec<br>ntp | 0.4 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/12) |
-| 2025-05 | Raspberry Pi 5 | Pi OS 12 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony<br>NTPsec<br>ntp | 0.4 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/12) |
+| date |  server  | os  | gnss | daemon | 🎯 | 🗣️ |
+| ---- | :------: | --- | ---- | :----: | -- | -- |
+| 2025-05 | Raspberry Pi 4<br>Raspberry Pi 5 | Pi OS<br>12 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony<br>NTPsec<br>ntp | 0.4 µs<br>0.4 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/12) |
 
 <a href="https://byo-ntp.github.io/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg"><img src="https://byo-ntp.github.io/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg" width="300" alt="Pi 5 with Huawei WD22UGRC attached"></a>
 
-## 1. [Install Pi OS 12](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-5)
+## 1. Install OS
 
-There's a [Bill of Materials](#Bill-of-Materials) and [assembly](#assembly) instructions below.
+Install [Pi OS 12](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-5).
 
 ## 2. Configure the LEA-M8T
 
+There's a [Bill of Materials](#Bill-of-Materials) and [assembly](#assembly) instructions below.
+
+### 2.1 Program the GNSS
+
+There are two ways:
+
 - Use [gpsctl](https://github.com/BYO-NTP/recipes/wiki/gpsctl)
-- Connect to a Windows computer that has u-blox u-center installed. Configure your device per recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
+- Connect to a Windows computer with u-blox u-center installed. Configure per the recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
 
-## 3. Configure the Serial port
+## 3. Configure the UART
 
-Liberate the serial port from the console, create a symlink to `/dev/gps0`, and enable `low_latency` on the serial port:
+Liberate the serial port from the console:
 
 ```sh
-apt install -y setserial
 raspi-config nonint do_serial_cons 0
 raspi-config nonint do_serial_hw 1
 systemctl disable --now serial-getty@ttyAMA0.service
 systemctl mask serial-getty@ttyAMA0.service
+```
 
+Create a symlink to `/dev/gps0`, and enable `low_latency` on the serial port:
+
+```sh
+apt install -y setserial
 cat > /etc/udev/rules.d/10-gps.rules <<EOL
 # symlink /dev/ttyAMA0 to /dev/gps0
 KERNEL=="ttyAMA0", SYMLINK+="gps0", GROUP="dialout", MODE="0660"
@@ -40,7 +49,6 @@ udevadm control --reload-rules
 
 ```sh
 apt install -y pps-tools
-
 grep -q pps-gpio /boot/firmware/config.txt || cat >> /boot/firmware/config.txt <<EOWD
 
 # Huawei WD22UGRC board w/LEA-M8T
@@ -51,17 +59,13 @@ EOWD
 reboot
 ```
 
-## 5. Verify PPS is working
-
-Check that the PPS module loaded:
+Verify that the PPS module loaded:
 
 ```sh
 lsmod | grep pps
 ```
 
-Success:
-
-```
+```console
 pps_gpio               12288  0
 ```
 
@@ -71,7 +75,7 @@ Test that PPS pulses are present (Control-C to cancel):
 ppstest /dev/pps0
 ```
 
-```
+```console
 trying PPS source "/dev/pps0"
 found PPS source "/dev/pps0"
 ok, found 1 source(s), now start fetching data...
@@ -82,7 +86,7 @@ source 0 - assert 1747026176.000000660, sequence: 4757 - clear  1747023968.10002
 
 Note that if your GPS hasn't got a fix yet, you may need to wait up to 20 minutes before you get PPS output.
 
-## 6. Install a NTP daemon
+## 5. Install a NTP daemon
 
 Exports a refclock config and then installs (if needed) and configures the NTP daemon.
 
@@ -123,7 +127,7 @@ EO_NTP
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
 
-## REFERENCES
+## References
 
 - [raspi-config CLI](https://www.raspberrypi.com/documentation/computers/configuration.html#raspi-config-cli)
 - https://pinout.xyz/pinout/uart
@@ -139,7 +143,7 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 | 2P-F to 1P-F 2mm to 2.54mm Jumper wires | [Amzn](https://www.amazon.com/dp/B07FM72VBF) | $8 |
 | **Total** |      | **$49** |
 
-### ASSEMBLY
+### Assembly
 
 The Huawei GNSS module has a LEA-M8T chip which supports GPS, Galileo, Beidou, and GLONASS.
 
@@ -155,7 +159,7 @@ Fully assembled:
 
 <img src="https://byo-ntp.github.io/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg">
 
-## PERFORMANCE
+## Performance
 
 ### Chrony
 

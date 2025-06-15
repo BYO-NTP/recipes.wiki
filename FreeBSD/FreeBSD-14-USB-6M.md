@@ -1,21 +1,18 @@
-| date | server | os | gnss | daemon | 🎯 | 🗣️ |
-| ---- | ------ | --- | --- | ----- | --------- | ---------- |
-| 2025-06-04 | Chuwi Larkbox X | FreeBSD 14.2 | u-blox NEO-6M | chrony<BR>NTPsec<BR>ntp | 19 µs | [link](https://github.com/orgs/BYO-NTP/discussions/14)
-| 2025-06 | Raspberry Pi 4 | FreeBSD 14.3 | u-blox NEO-6M | chrony<BR>NTPsec<BR>ntp | 19 µs | [link](https://github.com/orgs/BYO-NTP/discussions/14)
-| 2025-06 | Raspberry Pi 5 | FreeBSD 14.3 | u-blox NEO-6M | chrony<BR>NTPsec<BR>ntp | 19 µs | [link](https://github.com/orgs/BYO-NTP/discussions/14)
+| date |  server  | os  | gnss | daemon | 🎯 | 🗣️ |
+| ---- | :------: | --- | ---- | :----: | -- | -- |
+| 2025-06 | Chuwi Larkbox X<br>Raspberry Pi 4<br>Raspberry Pi 5 | FreeBSD<br>14 | u-blox NEO-6M | chrony<BR>NTPsec<BR>ntp | 19 µs | [link](https://github.com/orgs/BYO-NTP/discussions/14)
 
+## 1. Install OS
 
-## 1. Install FreeBSD
-
-Install instructions for [Pi4](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4), [Pi 5](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-5), or [Larkbox](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Larkbox)
+FreeBSD install instructions for [Pi4](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4), [Pi 5](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-5), or [Larkbox](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Larkbox)
 
 There's also a [Bill of Materials](#Bill-of-Materials) and [assembly](#assembly) instructions below.
 
 ## 2. Program the NEO-6M
 
-Connect the serial pins to the USB adapter (see photo) and connect to a Windows computer that has u-blox u-center installed. Configure your device per recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
+Connect the serial pins to a USB adapter (see photo) and connect to a Windows computer that has u-blox u-center installed. Configure your device per recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
 
-## 3. Configure the USB adapter
+## 3. Configure USB
 
 Plug the USB adapter into the FreeBSD server and a few lines of text should emit to the console, dmesg, and /var/log/messages:
 
@@ -50,34 +47,41 @@ $GPZDA,145936.00,05,06,2025,00,00*6C
 
 It works!
 
-Enable PPS on the UART CTS pin (to match our wiring):
+Grant `ntpd` permission to access the serial device:
+
+```sh
+pw groupmod dialer -m ntpd
+```
+
+The NTP daemons look to `/dev/gps0` by default, so link that to the serial port using [devfs](https://man.freebsd.org/cgi/man.cgi?devfs):
+
+```sh
+grep -q gps0 /dev/devfs.conf && sed -i '' -e 's/^link.*gps0$//g' /dev/devfs.conf
+echo 'link	cuaU0	gps0' >> /etc/devfs.conf
+service devfs restart
+```
+
+## 4. Configure PPS
+
+Enable PPS on the UART CTS pin (to match the wiring, see [ucom](https://man.freebsd.org/cgi/man.cgi?query=ucom&sektion=4&format=html) for details):
 
 ```sh
 sysctl hw.usb.ucom.pps_mode=1
 grep -q pps_mode /boot/loader.conf || echo 'hw.usb.ucom.pps_mode="1"' >> /boot/loader.conf
 ```
 
-## 5. Add Links to /dev/gps0 and /dev/pps0
-
-Create devfs links for the NTP daemons and gpsd:
+Create `/dev/pps0` for the NTP daemons using [devfs](https://man.freebsd.org/cgi/man.cgi?devfs) links:
 
 ```sh
-grep -q gps0 /etc/devfs.conf || cat >> /etc/devfs.conf <<EOL
-link	cuaU0	gps0
+grep -q pps0 /dev/devfs.conf && sed -i '' -e 's/^link.*pps0$//g' /dev/devfs.conf
+cat >> /etc/devfs.conf <<EOL
 link	cuaU0	pps0
 link	cuaU0	gpspps0
 EOL
-
 service devfs restart
 ```
 
-Add the `ntpd` user to the `dialer` group, to grant permission to access the serial device:
-
-```sh
-pw groupmod dialer -m ntpd
-```
-
-## 6. CHOOSE your NTPd
+## 5. Install a NTP daemon
 
 Export REFCLOCK definitions for your ntp daemon:
 
@@ -95,7 +99,7 @@ curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 
 ### [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec)
 
-NTPsec's NMEA+PPS has a pathological case when the GPS fix is lost and PPS drops. The accuracy then is worse than using only the NMEA source. The `gpsd` driver handles that case much better but increasing the poll frequency also works with `nmea` + `pps`.
+NTPsec's NMEA+PPS has a pathological case when the GPS fix is lost and PPS drops. The accuracy then is worse than using only the NMEA source. Increasing the poll frequency as shown improves it but the `gpsd` driver handles that case much better.
 
 #### NTPsec gpsd, pi5
 
@@ -105,6 +109,7 @@ refclock gpsd unit 0   refid NMEA minpoll 3 maxpoll 4 time2 0.068
 refclock gpsd unit 128 refid PPS  minpoll 1 maxpoll 2 time1 0.000004 flag1 1 prefer
 EO_NTPSEC
 )
+curl -sS https://byo-ntp.github.io/tools/gpsd/install.sh | sh
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```
 
@@ -115,6 +120,7 @@ export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
 refclock gpsd mode 1 minpoll 1 maxpoll 3 time2 0.061 prefer
 EO_NTPSEC
 )
+curl -sS https://byo-ntp.github.io/tools/gpsd/install.sh | sh
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```
 
@@ -143,10 +149,10 @@ EO_NTP
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
 
-## REFERENCES
+## References
 
 - FreeBSD wiki [USB/Peripheral/Serial](https://wiki.freebsd.org/USB/Peripherals/Serial)
-- FreeBSD man page [uftdi](https://man.freebsd.org/cgi/man.cgi?query=uftdi)
+- FreeBSD man pages: [uftdi](https://man.freebsd.org/cgi/man.cgi?query=uftdi), [ucom](https://man.freebsd.org/cgi/man.cgi?query=ucom&sektion=4&format=html)
 - ntpq, [ntp](https://www.ntp.org/documentation/4.2.8-series/ntpq/), [ntpsec](https://docs.ntpsec.org/latest/ntpq.html)
   - printf '\e[8;9;80t'; ssh -t $NTP_HOST gnu-watch -n2 ntpq -c peer
 - Sven Reifschneider, [High Precision Time with GPS on Pi](https://reifschneider.digital/blog/high-precision-time-gps-raspberry-pi-ntp)
@@ -166,11 +172,11 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 
 Since modern mini PCs have no serial ports, add one with a USB to TTL serial adapter.
 
-There's a flood of the USB to TTL serial adapters available for ~ $15. Most will work with FreeBSD if they have a FTDI or Silicon Labs USB chip. See the wiki page in the [references](#REFERENCES) section above for more. Sadly, they are all USB 2.0. A USB 3.0 chip could decrease the USB latency.
+There's a flood of the USB to TTL serial adapters available for ~ $15. Most will work with FreeBSD if they have a FTDI or Silicon Labs USB chip. See the wiki page in the [references](#References) section above for more. Sadly, they are all USB 2.0. A USB 3.0 chip could decrease the USB latency.
 
 ![NEO-6M-assembly](https://byo-ntp.github.io/img/NEO-6M/neo-6m-assembly.jpeg)
 
-## PERFORMANCE
+## Performance
 
 ### Chrony
 

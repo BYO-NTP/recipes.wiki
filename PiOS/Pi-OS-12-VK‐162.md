@@ -1,13 +1,16 @@
-| date | server | os | gnss | daemon | 🎯 | 🗣️ |
-| ---- | ------ | --- | --- | ----- | -- | --- |
-| 2025-05 | Raspberry Pi 4 | Pi OS 12 | Stratux VK-162 | chrony<br>NTPsec<br>ntp | | [discuss](https://github.com/orgs/BYO-NTP/discussions/16) |
-| 2025-06 | Raspberry Pi 5 | Pi OS 12 | Stratux VK-162 | chrony<br>NTPsec<br>ntp | | [discuss](https://github.com/orgs/BYO-NTP/discussions/16) |
+| date |  server  | os  | gnss | daemon | 🎯 | 🗣️ |
+| ---- | :------: | --- | ---- | :----: | -- | -- |
+| 2025-05 | Raspberry Pi 4<br>Raspberry Pi 5 | Pi OS<br>12 | Stratux VK-162 | chrony<br>NTPsec<br>ntp | | [discuss](https://github.com/orgs/BYO-NTP/discussions/16) |
 
-## 1. Install Pi OS
+## 1. Install OS
 
 Instructions for [Pi 4](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-4) or [Pi 5](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-5)
 
-## 2. Plug the VK-162 into a USB port
+## 2. Configure the GNSS
+
+Connect the VK-162 to a USB port of a Windows computer with u-blox u-center installed. Configure per the recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
+
+## 3. Configure USB
 
 - symlink /dev/ttyACM0 to /dev/gps0
 - configure the USB serial port for low latency
@@ -24,7 +27,7 @@ udevadm control --reload-rules
 udevadm trigger
 ```
 
-## 3. Install a NTP daemon
+## 4. Install a NTP daemon
 
 Exports a refclock config and then installs (if needed) and configures the NTP daemon.
 
@@ -32,7 +35,7 @@ Exports a refclock config and then installs (if needed) and configures the NTP d
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
-refclock SHM 0 refid NMEA offset 0.051
+refclock SHM 0 refid NMEA offset 0.05
 EO_CHRONY
 )
 curl -sS https://byo-ntp.github.io/tools/gpsd/install.sh | sh
@@ -43,7 +46,7 @@ curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
-refclock nmea mode 8 time1 0.051 baud 115200
+refclock nmea mode 8 time1 0.05 baud 115200
 EO_NTPSEC
 )
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
@@ -53,8 +56,8 @@ curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP
-server 127.127.20.0 mode 88
-fudge 127.127.20.0 refid NMEA time2 0.048 minjitter 0.1
+server 127.127.20.0 minpoll 3 maxpoll 4 mode 88
+fudge 127.127.20.0 refid NMEA time2 0.05 minjitter 0.1
 EO_NTP
 )
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
@@ -64,6 +67,6 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 
 - printf '\e[8;9;80t'; ssh -t $NTP_HOST watch -n2 ntpq -c peer
 
-## PERFORMANCE
+## Performance
 
 <img src="https://byo-ntp.github.io/img/VK-162/chuwi-bsd-u7-sec.png">

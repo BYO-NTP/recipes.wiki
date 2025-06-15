@@ -21,11 +21,11 @@ fetch -o /boot/efi/u-boot.bin https://byo-ntp.github.io/tools/uboot/u-boot-rpi4-
 
 ##  build a silent u-boot
 
-This section is for DIY types, and especially for the author who will likely need to do this again.
+This section is for DIY types, especially for the author who will likely need to do this again.
 
 ### On FreeBSD
 
-If /usr/ports is empty, populate it with these commands:
+If /usr/ports is empty, populate it:
 
 ```sh
 pkg install -y git-lite

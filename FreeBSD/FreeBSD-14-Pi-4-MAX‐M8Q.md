@@ -1,16 +1,17 @@
 | date | server | os | gnss | daemon | 🎯 | 🗣️ |
-| ---- | ------ | --- | --- | ----- | --------- | --- |
-| 2025-05 | Pi 4 | FreeBSD 14 | Waveshare MAX-M8Q | chrony<br>NTPsec<br>ntp | 2 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/1) |
+| ---- | :------: | --- | ---- | :----: | -- | -- |
+| 2025-05 | Pi 4 | FreeBSD<br>14 | Waveshare MAX-M8Q<br>GNSS HAT | chrony<br>NTPsec<br>ntp | 2 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/1) |
 
 <a href="https://byo-ntp.github.io/img/MAX-M8Q/waveshare-max-m8q-land.jpeg"><img src="https://byo-ntp.github.io/img/MAX-M8Q/waveshare-max-m8q-land.jpeg" width="500" alt="Pi 4 with Waveshare MAX-M8Q hat assembled"></a>
 
-## 1. [Install FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4)
+## 1. Install OS
 
-## 2. [Install a silent u-boot](https://github.com/msimerson/BYO-NTP/wiki/FreeBSD-u-boot-silent)
+Install [FreeBSD on Pi 4](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4)
 
-## 3. Reserve the UART for GNSS
+- 1.1 [Install a silent u-boot](https://github.com/msimerson/BYO-NTP/wiki/FreeBSD-u-boot-silent)
+- 1.2 Configure the boot loader
 
-Tell the boot loader to ignore console input. If this isn't done before attaching the hat, the SD will not be bootable. When doing build testing, I perform this step by attaching the SD card to a VM running FreeBSD.
+Tell the FreeBSD boot loader to ignore console input with `autoboot_delay=-1`. If this isn't done before attaching the GNSS hat, the hat will spew data to the console and interrupt the boot process. I perform this step by attaching the SD card to a VM running FreeBSD.
 
 ```sh
 sysrc -f /boot/loader.conf autoboot_delay=-1
@@ -19,43 +20,61 @@ sysrc -f /boot/loader.conf boot_serial=NO
 sysrc -f /boot/loader.conf console=vidconsole
 ```
 
-ttyu0 (aka cuau0) is our GPS hat, tell getty to ignore it:
+## 2. Configure the GNSS
+
+Configure the jumpers to `A` mode and plug a USB cable into the HAT and a Windows computer with u-blox u-center installed. Configure the GNSS per the recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
+
+## 3. Configure the UART
+
+`ttyu0` (aka cuau0) is our GPS hat, tell getty to ignore it:
 
 ```sh
 sed -i '' -e '/^ttyu0/ s/onifconsole/off/' /etc/ttys
 kill -HUP 1
 ```
 
-Alias the serial port to /dev/gps0:
+The NTP daemons look to `/dev/gps0` by default, so link that to the serial port using [devfs](https://man.freebsd.org/cgi/man.cgi?devfs):
 
 ```sh
-grep gps0 /etc/devfs.conf || echo 'link    cuau0 gps0' >> /etc/devfs.conf
+grep -q gps0 /dev/devfs.conf && sed -i '' -e 's/^link.*gps0$//g' /dev/devfs.conf
+echo 'link    cuau0 gps0' >> /etc/devfs.conf
 service devfs restart
 ```
 
-Add the `ntpd` user to the `dialer` group, so it has permission to access the serial device:
+Grant the `ntpd` user permission to the serial device:
 
 ```sh
 pw groupmod dialer -m ntpd
 ```
 
-## 4. Enable PPS
+## 4. Configure PPS
 
-The distributed FreeBSD image doesn't include the overlay we need. Install the package and copy the overlays to the SD card.
+The distributed FreeBSD image doesn't include most Pi overlays. Install the package and copy the overlays to the SD card.
 
 ```sh
 pkg install -y rpi-firmware
 cp -p /usr/local/share/rpi-firmware/overlays/* /boot/efi/overlays/
 ```
 
-Load the [gpsiopps](https://man.freebsd.org/cgi/man.cgi?query=gpiopps&apropos=0&sektion=0&manpath=NetBSD+10.1&arch=default&format=html) kernel module.
+Load the `pps-gpio` overlay by adding this block to /boot/efi/config.txt in the `[all]` section:
 
-```sh
-kldload gpiopps
-echo 'gpiopps_load="YES"' >> /boot/loader.conf
+```
+dtparam=audio=off
+dtoverlay=disable-bt
+dtoverlay=disable-wifi
+
+# Waveshare MAX-M8Q GNSS hat
+dtoverlay=pps-gpio,gpiopin=18
+enable_uart=1
 ```
 
-Allow the `ntpd` user read access:
+Load the FreeBSD [gpsiopps](https://man.freebsd.org/cgi/man.cgi?query=gpiopps&apropos=0&sektion=0&manpath=NetBSD+10.1&arch=default&format=html) kernel module.
+
+```sh
+grep -q gpiopps_load /boot/loader.conf || echo 'gpiopps_load="YES"' >> /boot/loader.conf
+```
+
+Allow the `ntpd` user read access to `gpiopps0`:
 
 ```sh
 cat >> /etc/devfs.rules <<EONTP
@@ -69,41 +88,30 @@ service devfs restart
 NTP daemons (and gpsd) expect to find PPS output at `/dev/pps0` but the gpiopps module mounts it at `/dev/giopps0`. Alias it to `/dev/pps0`.
 
 ```sh
-grep pps0 /etc/devfs.conf || echo 'link    gpiopps0 pps0' >> /etc/devfs.conf
+grep -q pps0 /dev/devfs.conf && sed -i '' -e 's/^link.*pps0$//g' /dev/devfs.conf
+echo 'link    gpiopps0 pps0' >> /etc/devfs.conf
 service devfs restart
 ```
 
-## 5. Pi support for NMEA & PPS
+Reboot and verify
 
-Add to /boot/efi/config.txt in the `[all]` section:
-
-```
-dtparam=audio=off
-dtoverlay=disable-bt
-dtoverlay=disable-wifi
-
-# Waveshare MAX-M8Q GNSS hat
-dtoverlay=pps-gpio,gpiopin=18
-enable_uart=1
-```
-
-## 6. Reboot and verify
-
-Power off your Pi (`poweroff`) and install the GPS hat. Power it on and verify that it's working:
+Power off your Pi (`poweroff`) and install the GPS hat. Power it on and verify that it works:
 
 ```sh
 dmesg | egrep '(uart|pps)'
 ```
 
-```
+```console
 gpiopps0: <GPIO PPS> on ofwbus0
 gpiopps0: PPS input on gpio0 pin 18
 uart0: <PrimeCell UART (PL011)> mem 0x7e201000-0x7e2011ff irq 16 on simplebus0
 ```
 
-## 7. save a refclock config
+## 5. Install a NTP daemon
 
-### chrony
+Export a refclock config and install a NTP daemon.
+
+### [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
@@ -111,9 +119,11 @@ refclock SHM 0         refid NMEA precision 0.02 offset 0.052 noselect
 refclock PPS /dev/pps0 refid PPS  precision 4e-6 lock NMEA poll 2 trust
 EO_CHRONY
 )
+curl -sS https://byo-ntp.github.io/tools/gpsd/install.sh | sh
+curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 ```
 
-### NTPsec
+### [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
@@ -121,9 +131,10 @@ refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.048 baud 115200 mode 8 pref
 refclock pps  refid PPS  minpoll 1 maxpoll 2 time1 0.0
 EO_NTPSEC
 )
+curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```
 
-### ntp
+### [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP
@@ -134,17 +145,15 @@ server 127.127.22.0 minpoll 1 maxpoll 2
 fudge 127.127.22.0 refid PPS time1 0.0
 EO_NTP
 )
+curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
 
-## 8. Install a NTP daemon
+## References
 
-[chrony](https://github.com/BYO-NTP/recipes/wiki/chrony), [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec), or [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp).
-
-## REFERENCES
-
+- Waveshare: [product page](https://www.waveshare.com/max-m8q-gnss-hat.htm), [wiki](https://www.waveshare.com/wiki/MAX-M8Q_GNSS_HAT)
 - [Discussion about this build](https://github.com/orgs/BYO-NTP/discussions/1)
 
-## PERFORMANCE
+## Performance
 
 ### Chrony
 

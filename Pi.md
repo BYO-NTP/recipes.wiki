@@ -7,7 +7,7 @@
 cat /sys/firmware/devicetree/base/model
 ```
 
-## OPTIMIZATION
+## Optimization
 
 ### Ambient Temperature
 
@@ -53,7 +53,7 @@ and settings for them
 - disable-bt: Disables Bluetooth, makes UART0 the primary. Use with `systemctl disable hciuart`
 - enable_uart: Default values for Pi 4 (0) and Pi 5 (1)
 
-## REFERENCE
+## References
 
 - wikipedia [UART](https://en.wikipedia.org/wiki/Universal_asynchronous_receiver-transmitter)
 - Conor Robinson, [Raspberry Pi NTP server](https://conorrobinson.ie/raspberry-pi-ntp-server-part-6/)
