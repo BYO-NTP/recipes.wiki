@@ -32,6 +32,7 @@ This tells us that FreeBSD recognized the USB adapter and [ucom](https://man.fre
 Get some data from it (Control-C to disconnect):
 
 ```sh
+stty -f /dev/cuaU0 raw 115200 cs8 clocal -cstopb
 cat /dev/cuaU0
 ```
 
