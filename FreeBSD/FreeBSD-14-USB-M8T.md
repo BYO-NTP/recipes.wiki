@@ -78,7 +78,8 @@ grep -q pps_mode /boot/loader.conf || echo 'hw.usb.ucom.pps_mode="1"' >> /boot/l
 Create PPS devfs links for the NTP daemons:
 
 ```sh
-grep -q pps0 /dev/devfs.conf && sed -i '' -e 's/^link.*pps0$//g' /dev/devfs.conf
+grep -q pps0 /etc/devfs.conf && rm /dev/pps0 && \
+    sed -i '' -e 's/^link.*pps0$//g' /etc/devfs.conf
 cat >> /etc/devfs.conf <<EOL
 link	cuaU0	pps0
 link	cuaU0	gpspps0
