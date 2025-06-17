@@ -80,7 +80,7 @@ Note that if your GPS hasn't got a fix yet, you may need to wait up to 20 minute
 
 ## 5. Install a NTP daemon
 
-Export a refclock config and installs (if needed) and configures the NTP daemon.
+Each section heading is a link with many more details about installing, configuring, and verifying that particular NTP daemon.
 
 ### [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony)
 
@@ -118,7 +118,7 @@ EO_NTP
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
 
-## 6. Observe
+## Observe
 
 - watch the status in near real time:
   - printf '\e[8;9;80t'; ssh -t pi5 watch -n2 chronyc sources

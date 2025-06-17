@@ -33,7 +33,7 @@ sed -i '' -e '/^ttyu0/ s/onifconsole/off/' /etc/ttys
 kill -HUP 1
 ```
 
-The NTP daemons look to `/dev/gps0` by default, so link that to the serial port using [devfs](https://man.freebsd.org/cgi/man.cgi?devfs):
+The NTP daemons look to `/dev/gps0` by default, so link `gps0` to the serial port using [devfs](https://man.freebsd.org/cgi/man.cgi?devfs):
 
 ```sh
 test -L /dev/gps0 && rm /dev/gps0
@@ -104,7 +104,7 @@ uart0: <PrimeCell UART (PL011)> mem 0x7e201000-0x7e2011ff irq 16 on simplebus0
 
 ## 5. Install a NTP daemon
 
-Export a refclock config and install a NTP daemon.
+Each section heading is a link with many more details about installing, configuring, and verifying that particular NTP daemon.
 
 ### [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony)
 
@@ -142,7 +142,7 @@ EO_NTP
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
 
-## 6. Observe
+## Observe
 
 - watch the status in near real time (requires installing gnu-watch):
   - printf '\e[8;9;80t'; ssh -t pi5 gnu-watch -n2 chronyc sources

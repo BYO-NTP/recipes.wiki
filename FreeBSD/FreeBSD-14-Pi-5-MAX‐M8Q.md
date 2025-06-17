@@ -24,7 +24,7 @@ Avoid interference from the USB mouse:
 sysrc devmatch_blocklist+="ums"
 ```
 
-The NTP daemons look to `/dev/gps0` by default, so link that to the serial port using [devfs](https://man.freebsd.org/cgi/man.cgi?devfs):
+The NTP daemons look to `/dev/gps0` by default, so link `gps0` to the serial port using [devfs](https://man.freebsd.org/cgi/man.cgi?devfs):
 
 ```sh
 test -L /dev/gps0 && rm /dev/gps0
@@ -47,7 +47,7 @@ uslcom0: <Silicon Labs CP2102 USB to UART Bridge Controller, class 0/0, rev 1.10
 
 ## 4. Install a NTP daemon
 
-Export a refclock config and install the NTP daemon:
+Each section heading is a link with many more details about installing, configuring, and verifying that particular NTP daemon.
 
 ### [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony)
 
@@ -88,7 +88,7 @@ EO_NTP
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
 
-## 5. Observe
+## Observe
 
 - watch the status in near real time (requires installing gnu-watch):
   - printf '\e[8;9;80t'; ssh -t pi5 gnu-watch -n2 chronyc sources
@@ -101,7 +101,7 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 - [GNSS](https://github.com/BYO-NTP/recipes/wiki/gnss)
 - [NTP daemons](https://github.com/BYO-NTP/recipes/wiki/ntpd)
 
-## Assembly
+### Assembly
 
 <a href="https://byo-ntp.github.io/img/MAX-M8Q/pi5-ws-m8q-assembly.jpeg"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi5-ws-m8q-assembly.jpeg" width="500" alt="Pi 4 with Waveshare MAX-M8Q hat assembled"></a>
 

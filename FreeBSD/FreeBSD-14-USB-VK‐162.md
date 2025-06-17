@@ -46,7 +46,7 @@ service devfs restart
 
 ## 4. Install a NTP daemon
 
-Export NTP_REFCLOCKS and install the NTP daemon.
+Each section heading is a link with many more details about installing, configuring, and verifying that particular NTP daemon.
 
 ### [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony)
 
@@ -87,7 +87,7 @@ EO_NTP
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
 
-## 5. Observe
+## Observe
 
 - watch the status in near real time (requires installing gnu-watch):
   - printf '\e[8;9;80t'; ssh -t pi5 gnu-watch -n2 chronyc sources

@@ -76,7 +76,7 @@ Hooray!
 
 ## 5. Install a NTP daemon
 
-Export the refclock definitions and install a NTP daemon:
+Each section heading is a link with many more details about installing, configuring, and verifying that particular NTP daemon.
 
 ### [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony)
 
@@ -124,7 +124,7 @@ EO_NTP
 )
 ```
 
-## 5. Observe
+## Observe
 
 - watch the status in near real time:
   - printf '\e[8;9;80t'; ssh -t pi5 watch -n2 chronyc sources

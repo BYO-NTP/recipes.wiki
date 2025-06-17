@@ -76,7 +76,7 @@ EO_NTP
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
 
-## 5. Observe
+## Observe
 
 - watch the status in near real time:
   - printf '\e[8;9;80t'; ssh -t pi5 watch -n2 chronyc sources

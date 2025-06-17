@@ -12,7 +12,7 @@ Install [Pi OS 12](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-5).
 
 There's a [Bill of Materials](#Bill-of-Materials) and [assembly](#assembly) instructions below.
 
-### 2.1 Program the GNSS
+**2.1** Program the GNSS
 
 There are two ways:
 
@@ -88,7 +88,7 @@ Note that if your GPS hasn't got a fix yet, you may need to wait up to 20 minute
 
 ## 5. Install a NTP daemon
 
-Exports a refclock config and then installs (if needed) and configures the NTP daemon.
+Each section heading is a link with many more details about installing, configuring, and verifying that particular NTP daemon.
 
 ### [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony)
 
