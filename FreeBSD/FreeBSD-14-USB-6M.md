@@ -185,14 +185,14 @@ There's a flood of the USB to TTL serial adapters available for ~ $15. Most will
 
 ## Performance
 
-### Chrony
+Chrony
 
 <a href="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-chrony.png" alt="bigger"><img src="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-chrony.png" width="600px"></a>
 
-### NTPsec
+NTPsec
 
 <a href="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-sec.png"><img src="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-sec.png" width="600px"></a>
 
-### ntp
+ntp
 
 <a href="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-ntp.png"><img src="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-ntp.png" width="600px"></a>
