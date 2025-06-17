@@ -4,14 +4,15 @@
 
 ## 1. Install OS
 
-Install [FreeBSD on Pi 4](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4)
+**1.1** Install [FreeBSD on Pi 4](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4)
 
-Install [a silent u-boot](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-u-boot-silent)
+**1.2** Install [a silent u-boot](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-u-boot-silent)
 
 ## 2. Configure the WD22UGRC
 
-- 2.1 Wire the WD22UGRC to a USB to serial TTL adapter. Connect the assembly to a Windows computer with u-blox u-center installed. Configure the LEA-M8T per the recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
-- 2.2 Wire the WD22UGRC to the Pi 4 GPIO headers as shown in the assembly photos below. There's also a [Bill of Materials](#Bill-of-Materials). USB only (no serial) instructions are [here](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-USB-M8T).
+**2.1** Wire the WD22UGRC to a USB to serial TTL adapter. Connect the assembly to a Windows computer with u-blox u-center installed. Configure the LEA-M8T per the recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
+
+**2.2** Wire the WD22UGRC to the Pi 4 GPIO headers as shown in the assembly photos below. There's also a [Bill of Materials](#Bill-of-Materials). USB only (no serial) instructions are [here](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-USB-M8T).
 
 ### 3. Configure UART
 
