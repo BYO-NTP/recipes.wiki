@@ -116,10 +116,10 @@ curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP
-server 127.127.20.0 minpoll 4 maxpoll 4 mode 88 prefer
+server 127.127.20.0 minpoll 3 maxpoll 4 mode 88 prefer
 fudge  127.127.20.0 refid NMEA time2 0.134 minjitter 0.3
 
-server 127.127.22.0 minpoll 4 maxpoll 4
+server 127.127.22.0 minpoll 3 maxpoll 4
 fudge  127.127.22.0 refid PPS time1 0.098 minjitter 0.01
 EO_NTP
 )
@@ -130,7 +130,7 @@ Alternatively, using ntp's GPSD-NG driver:
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP_NG
-server 127.127.46.0 mode 1 prefer
+server 127.127.46.0 minpoll 3 maxpoll 4 mode 1 prefer
 fudge 127.127.46.0 refid PPS time1 0.0 time2 0.120 stratum 6
 EO_NTP_NG
 )

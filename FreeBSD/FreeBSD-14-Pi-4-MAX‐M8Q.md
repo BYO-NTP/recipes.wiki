@@ -140,7 +140,7 @@ export NTP_REFCLOCKS=$(cat <<EO_NTP
 server 127.127.20.0 minpoll 3 maxpoll 4 mode 88 prefer
 fudge  127.127.20.0 refid NMEA time2 0.047 minjitter 0.3
 
-server 127.127.22.0 minpoll 1 maxpoll 2
+server 127.127.22.0 minpoll 3 maxpoll 4
 fudge 127.127.22.0 refid PPS time1 0.0
 EO_NTP
 )

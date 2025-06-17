@@ -115,7 +115,7 @@ curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
-refclock gpsd mode 1 minpoll 1 maxpoll 3 time2 0.061 prefer
+refclock gpsd minpoll 1 maxpoll 3 time2 0.061 mode 1 prefer
 EO_NTPSEC
 )
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
