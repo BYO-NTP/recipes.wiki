@@ -152,6 +152,14 @@ EO_NTP
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
 
+## 6. Observe
+
+- watch the status in near real time (requires installing gnu-watch):
+  - printf '\e[8;9;80t'; ssh -t pi5 gnu-watch -n2 chronyc sources
+  - printf '\e[8;9;80t'; ssh -t pi5 gnu-watch -n2 ntpq -c peer
+- Measure the [offset](https://github.com/BYO-NTP/recipes/wiki/offset)
+- Gather statistics with [telegraf](https://github.com/BYO-NTP/recipes/wiki/telegraf) + influxdb + grafana or similar.
+
 ## References
 
 - FreeBSD wiki [USB/Peripheral/Serial](https://wiki.freebsd.org/USB/Peripherals/Serial)
@@ -160,6 +168,8 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 - ntp, [Configuring NMEA Refclocks NEO-M8T](https://support.ntp.org/Support/ConfiguringNMEARefclocks#A_181BLOX_NEO_45M8T)
 - Austins Nerdy Things - [Revisiting Microsecond Accurate NTP](https://austinsnerdythings.com/2025/02/14/revisiting-microsecond-accurate-ntp-for-raspberry-pi-with-gps-pps-in-2025/)
 - Raspberry Pi [pinout](https://pinout.xyz/pinout/uart)
+- [GNSS](https://github.com/BYO-NTP/recipes/wiki/gnss)
+- [NTP daemons](https://github.com/BYO-NTP/recipes/wiki/ntpd)
 
 ### Bill of Materials
 

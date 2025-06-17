@@ -2,8 +2,6 @@
 | ---- | :------: | --- | ---- | :----: | -- | -- |
 | 2025-06 | Pi 5 | FreeBSD<br>14 | Waveshare MAX-M8Q | chrony<br>NTPsec<br>ntp | 2 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/1) |
 
-<a href="https://byo-ntp.github.io/img/MAX-M8Q/pi5-ws-m8q-assembly.jpeg"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi5-ws-m8q-assembly.jpeg" width="500" alt="Pi 4 with Waveshare MAX-M8Q hat assembled"></a>
-
 ## 0. Notes
 
 Although the Waveshare HAT works fine on the Pi 5 with Pi OS, my attempts to get serial communication with the GPIO serial ports have failed. I suspect that the one PL011 that shows up is the console/debug port. That leaves connecting via USB, with a major loss of precision. 🤷🏼‍ A better choice for a Pi 5 is running [Pi OS](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-M8Q).
@@ -15,6 +13,8 @@ Install [FreeBSD for Pi 5](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi
 ## 2. Configure the GNSS
 
 Configure the jumpers to `A` mode and plug a USB cable into the HAT and a Windows computer with u-blox u-center installed. Configure the GNSS per the recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
+
+See the [Assembly](#Assembly) photo if needed.
 
 ## 3. Configure USB
 
@@ -87,9 +87,22 @@ EO_NTP
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
 
+## 5. Observe
+
+- watch the status in near real time (requires installing gnu-watch):
+  - printf '\e[8;9;80t'; ssh -t pi5 gnu-watch -n2 chronyc sources
+  - printf '\e[8;9;80t'; ssh -t pi5 gnu-watch -n2 ntpq -c peer
+- Measure the [offset](https://github.com/BYO-NTP/recipes/wiki/offset)
+- Gather statistics with [telegraf](https://github.com/BYO-NTP/recipes/wiki/telegraf) + influxdb + grafana or similar.
+
 ## References
 
-- [Discussion about this build](https://github.com/orgs/BYO-NTP/discussions/1)
+- [GNSS](https://github.com/BYO-NTP/recipes/wiki/gnss)
+- [NTP daemons](https://github.com/BYO-NTP/recipes/wiki/ntpd)
+
+## Assembly
+
+<a href="https://byo-ntp.github.io/img/MAX-M8Q/pi5-ws-m8q-assembly.jpeg"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi5-ws-m8q-assembly.jpeg" width="500" alt="Pi 4 with Waveshare MAX-M8Q hat assembled"></a>
 
 ## Performance
 

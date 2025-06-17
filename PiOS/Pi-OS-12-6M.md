@@ -120,12 +120,16 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 
 ## 6. Observe
 
-- printf '\e[8;9;80t'; ssh -t pi5 watch -n2 ntpq -c peer
+- watch the status in near real time:
+  - printf '\e[8;9;80t'; ssh -t pi5 watch -n2 chronyc sources
+  - printf '\e[8;9;80t'; ssh -t pi5 watch -n2 ntpq -c peer
 - Measure the [offset](https://github.com/BYO-NTP/recipes/wiki/offset)
-- Gather statistics with [telegraf](https://github.com/BYO-NTP/recipes/wiki/telegraf) + influxdb + grafana or similar. 
+- Gather statistics with [telegraf](https://github.com/BYO-NTP/recipes/wiki/telegraf) + influxdb + grafana or similar.
 
 ## Reference
 
+- [GNSS](https://github.com/BYO-NTP/recipes/wiki/gnss)
+- [NTP daemons](https://github.com/BYO-NTP/recipes/wiki/ntpd)
 - [Linux PPS](http://linuxpps.org/doku.php)
 - [PPS - Pulse Per Second](https://www.kernel.org/doc/html/latest/driver-api/pps.html)
 - [raspi-config CLI](https://www.raspberrypi.com/documentation/computers/configuration.html#raspi-config-cli)
@@ -134,7 +138,6 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ## Assembly
 
 <a href="https://byo-ntp.github.io/img/NEO-6M/pi5-bsd-6m-ntp.png"><img src="https://byo-ntp.github.io/img/NEO-6M/pi5-bsd-6m-ntp.png"></a>
-
 
 ## Performance
 

@@ -126,8 +126,18 @@ EO_NTP
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
 
+## Observe
+
+- watch the status in near real time:
+  - printf '\e[8;9;80t'; ssh -t pi5 watch -n2 chronyc sources
+  - printf '\e[8;9;80t'; ssh -t pi5 watch -n2 ntpq -c peer
+- Measure the [offset](https://github.com/BYO-NTP/recipes/wiki/offset)
+- Gather statistics with [telegraf](https://github.com/BYO-NTP/recipes/wiki/telegraf) + influxdb + grafana or similar.
+
 ## References
 
+- [GNSS](https://github.com/BYO-NTP/recipes/wiki/gnss)
+- [NTP daemons](https://github.com/BYO-NTP/recipes/wiki/ntpd)
 - [raspi-config CLI](https://www.raspberrypi.com/documentation/computers/configuration.html#raspi-config-cli)
 - https://pinout.xyz/pinout/uart
 - adafruit [pi-setup instructions](https://learn.adafruit.com/adafruit-ultimate-gps-hat-for-raspberry-pi/pi-setup)

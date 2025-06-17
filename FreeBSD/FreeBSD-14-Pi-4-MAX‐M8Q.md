@@ -147,10 +147,19 @@ EO_NTP
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
 
+## 6. Observe
+
+- watch the status in near real time (requires installing gnu-watch):
+  - printf '\e[8;9;80t'; ssh -t pi5 gnu-watch -n2 chronyc sources
+  - printf '\e[8;9;80t'; ssh -t pi5 gnu-watch -n2 ntpq -c peer
+- Measure the [offset](https://github.com/BYO-NTP/recipes/wiki/offset)
+- Gather statistics with [telegraf](https://github.com/BYO-NTP/recipes/wiki/telegraf) + influxdb + grafana or similar.
+
 ## References
 
 - Waveshare: [product page](https://www.waveshare.com/max-m8q-gnss-hat.htm), [wiki](https://www.waveshare.com/wiki/MAX-M8Q_GNSS_HAT)
-- [Discussion about this build](https://github.com/orgs/BYO-NTP/discussions/1)
+- [GNSS](https://github.com/BYO-NTP/recipes/wiki/gnss)
+- [NTP daemons](https://github.com/BYO-NTP/recipes/wiki/ntpd)
 
 ## Performance
 

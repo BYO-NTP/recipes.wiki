@@ -58,7 +58,6 @@ If a time source reports jitter lower than this, NTP will treat it as if it were
 
 - tune based on empirical measurements, use [loop.awk](https://raw.githubusercontent.com/ntp-project/ntp/refs/heads/stable/scripts/stats/loop.awk) to calculate from loopstats log file.
 
-
 ### minpoll & maxpoll
 
 `#millisecondPrecision` For locally connected reference clocks (GNSS), especially units with PPS, set the minpoll and maxpoll down to 4 (16 seconds) to improve the accuracy. Following is an example of the difference:
@@ -69,6 +68,9 @@ Similarly for the poll setting on Chrony:
 
 <img src="https://byo-ntp.github.io/img/MAX-M8Q/chrony-poll.jpg" width="600px">
 
+#### ntp
+
+The lowest possible value for maxpoll on ntp is 4, which is attained by setting `minpoll 3 maxpoll 4`. In my testing against the u-blox 7, 7M, M8Q, and M8T, this yields the best performance. When testing against the ublox 6, even with a clear view of the sky the unit loses its fix several times a day, which causes 10x accuracy losses. Setting `maxpoll 5` greatly reduces the accuracy loss from a fix loss.
 
 ### mindist, [ntpsec](https://docs.ntpsec.org/latest/miscopt.html)
 

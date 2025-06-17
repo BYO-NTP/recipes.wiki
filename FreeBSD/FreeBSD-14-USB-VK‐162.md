@@ -1,8 +1,6 @@
-| date |  server  | os  | gnss | daemon | 🎯 | 🗣️ |
-| ---- | :------: | --- | ---- | :----: | -- | -- |
-| 2025-05 | Raspberry Pi 4 | FreeBSD<br>14 | Stratux VK-162<br>u-blox 7 | chrony<br>NTPsec<br>ntp | 3 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/9)  |
-| 2025-06 | Raspberry Pi 5 | FreeBSD<br>14 | Stratux VK-162<br>u-blox 7 | chrony<br>NTPsec<br>ntp | 3 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/9)  |
-| 2025-05 | Chuwi Larkbox X | FreeBSD<br>14 | Stratux VK-162<br>u-blox 7 | chrony<br>NTPsec<br>ntp | 7 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/7) |
+| date |  server  |  os  | gnss | daemon | 🎯 | 🗣️ |
+| ---- | :------: | :--: | ---- | :----: | -- | -- |
+| 2025-05 | Raspberry Pi 4<br>Raspberry Pi 5<br>Chuwi Larkbox X | FreeBSD<br>14 | Stratux VK-162<br>u-blox 7 | chrony<br>NTPsec<br>ntp | 3 ms<br>3 ms<br>7 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/9)<br>[discuss](https://github.com/orgs/BYO-NTP/discussions/9)<br>[discuss](https://github.com/orgs/BYO-NTP/discussions/7) |
 
 ## 1. Install OS
 
@@ -88,9 +86,19 @@ EO_NTP
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
 
+## 5. Observe
+
+- watch the status in near real time (requires installing gnu-watch):
+  - printf '\e[8;9;80t'; ssh -t pi5 gnu-watch -n2 chronyc sources
+  - printf '\e[8;9;80t'; ssh -t pi5 gnu-watch -n2 ntpq -c peer
+- Measure the [offset](https://github.com/BYO-NTP/recipes/wiki/offset)
+- Gather statistics with [telegraf](https://github.com/BYO-NTP/recipes/wiki/telegraf) + influxdb + grafana or similar.
+
 ## References
 
 - FreeBSD [umodem](https://man.freebsd.org/cgi/man.cgi?query=umodem&apropos=0&sektion=4&manpath=FreeBSD+14.2-RELEASE)
+- [GNSS](https://github.com/BYO-NTP/recipes/wiki/gnss)
+- [NTP daemons](https://github.com/BYO-NTP/recipes/wiki/ntpd)
 
 ## Performance
 
