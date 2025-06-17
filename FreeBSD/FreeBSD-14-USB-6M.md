@@ -47,12 +47,6 @@ $GPZDA,145936.00,05,06,2025,00,00*6C
 
 It works!
 
-Grant `ntpd` permission to access the serial device:
-
-```sh
-pw groupmod dialer -m ntpd
-```
-
 The NTP daemons look to `/dev/gps0` by default, so link that to the serial port using [devfs](https://man.freebsd.org/cgi/man.cgi?devfs):
 
 ```sh

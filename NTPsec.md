@@ -1,4 +1,4 @@
-## INSTALL
+## Install
 
 Install, configure, and start NTPsec.
 
@@ -8,45 +8,45 @@ curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 
 [source code](https://github.com/BYO-NTP/tools/blob/main/ntpsec/install.sh), and [discussion](https://github.com/orgs/BYO-NTP/discussions/5).
 
-## RESTART
+## Restart
 
-### FreeBSD
+FreeBSD
 
 ```sh
 service ntpd restart
 ```
 
-### Pi OS / Debian / Linux
+Pi OS / Debian / Linux
 
 ```sh
 service ntpsec restart
 ```
 
-## VERIFY
+## Observe
 
 - Use [ntpq](https://github.com/BYO-NTP/recipes/wiki/ntpq) commands
 - Measure your [offset](https://github.com/BYO-NTP/recipes/wiki/offset)
 - Use something like [telegraf](https://github.com/BYO-NTP/recipes/wiki/telegraf) + influxdb + grafana for statistics.
 
-## DISABLE
+## Disable
 
-### FreeBSD
+FreeBSD
 
 ```sh
 service ntpd stop
 sysrc ntpd_enable=NO
 ```
 
-### Linux
+Linux
 
 ```sh
 systemctl stop ntpsec
 systemctl disable ntpsec
 ```
 
-## REBUILD / UPDATE / UPGRADE
+## Rebuild / Update / Upgrade
 
-Should it be necessary to build/rebuild NTPsec from sources, these should help.
+Should it be necessary to build/rebuild NTPsec from sources, these instructions should help.
 
 ### FreeBSD [Ports](https://github.com/BYO-NTP/recipes/wiki/FreeBSD#PORTS)
 

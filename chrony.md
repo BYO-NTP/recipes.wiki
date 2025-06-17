@@ -1,12 +1,4 @@
-## INSTALL
-
-### 1. Install [gpsd](https://github.com/BYO-NTP/recipes/wiki/gpsd)
-
-```sh
-curl -sS https://byo-ntp.github.io/tools/gpsd/install.sh | sh
-```
-
-### 2. Install chrony
+## Install chrony
 
 ```sh
 curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
@@ -14,7 +6,7 @@ curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 
 [source code](https://github.com/BYO-NTP/tools/blob/main/chrony/install.sh), [discussion](https://github.com/orgs/BYO-NTP/discussions/3)
 
-## RESTART
+## Restart
 
 For reference, use when needed.
 
@@ -24,7 +16,7 @@ service chronyd start  # FreeBSD
 service chrony restart # Linux
 ```
 
-## VERIFY
+## Observe
 
 ```sh
 chronyc tracking
@@ -40,17 +32,19 @@ After adding the REFCLOCK line(s) and restarting chrony, see what chrony thinks 
 chronyc sources
 ```
 
-        MS Name/IP address         Stratum Poll Reach LastRx Last sample
-        ===============================================================================
-        #- NMEA                          0   4   377    10   +219us[ +219us] +/-  224us
-        #* PPS                           0   4   377     9    -23ns[  -32ns] +/-  166ns
-        ^- -----------------             1   6   377   661  +3304us[+3276us] +/-   44ms
-        ^- ----------------------        2   7   377     9  -1115us[-1115us] +/-   67ms
-        ^- -------------------           3   6   377    20  -1820us[-1820us] +/-   18ms
+```console
+MS Name/IP address         Stratum Poll Reach LastRx Last sample
+===============================================================================
+#- NMEA                          0   4   377    10   +219us[ +219us] +/-  224us
+#* PPS                           0   4   377     9    -23ns[  -32ns] +/-  166ns
+^- -----------------             1   6   377   661  +3304us[+3276us] +/-   44ms
+^- ----------------------        2   7   377     9  -1115us[-1115us] +/-   67ms
+^- -------------------           3   6   377    20  -1820us[-1820us] +/-   18ms
+```
 
 PPS is locked on and NMEA offset is under a µs, this is quite good!
 
-## MONITOR
+## Monitor
 
 Let chrony run for a hour and see how close your build is to the reference:
 

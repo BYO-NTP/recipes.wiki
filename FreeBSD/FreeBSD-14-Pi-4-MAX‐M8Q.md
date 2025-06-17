@@ -42,12 +42,6 @@ echo 'link    cuau0 gps0' >> /etc/devfs.conf
 service devfs restart
 ```
 
-Grant the `ntpd` user permission to the serial device:
-
-```sh
-pw groupmod dialer -m ntpd
-```
-
 ## 4. Configure PPS
 
 The distributed FreeBSD image doesn't include most Pi overlays. Install the package and copy the overlays to the SD card.

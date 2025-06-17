@@ -32,12 +32,6 @@ echo 'link	cuau0	gps0' >> /etc/devfs.conf
 service devfs restart
 ```
 
-Grant `ntpd` access to `/dev/cuau0` by adding the `ntpd` user to the `dialer` group:
-
-```sh
-pw groupmod dialer -m ntpd
-```
-
 ## 4. Configure PPS
 
 The distributed FreeBSD image is missing most Pi overlays. Install them and copy to the SD card.

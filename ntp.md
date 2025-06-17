@@ -1,8 +1,8 @@
-## INSTALL
+## Install
 
 FreeBSD has included the reference ntp daemon and PPS kernel support since the FreeBSD 3 release in 1998. The installer merely configures it for you.
 
-On Pi OS / Debian, installing `ntp` from packages will get you ntpsec. To run the canonical ntpd, it must be built from source. The install.sh script does it for you.
+On Pi OS / Debian, installing `ntp` from packages will get you ntpsec. To run the canonical ntpd, it must be built from source. The `install.sh` script does this for you.
 
 ```sh
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
@@ -10,23 +10,29 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 
 [source code](https://github.com/BYO-NTP/tools/blob/main/ntp/install.sh), and [discussion](https://github.com/orgs/BYO-NTP/discussions/4).
 
-## VERIFY
+## Verify
 
 - Use [ntpq](https://github.com/BYO-NTP/recipes/wiki/ntpq) commands
   - printf '\e[8;9;80t'; ssh -t $NTP_HOST gnu-watch -n2 ntpq -c peer
 - After an hour or three, measure the [offset](https://github.com/BYO-NTP/recipes/wiki/offset). Update the time2 offset.
 - Use something like [telegraf](https://github.com/BYO-NTP/recipes/wiki/telegraf) + influxdb + grafana for statistics.
 
-## DISABLE
+## Disable
 
-### FreeBSD
+Programatically:
+
+```sh
+curl -sS https://byo-ntp.github.io/tools/ntp/disable.sh | sh
+```
+
+Manually on FreeBSD:
 
 ```sh
 service ntpd stop
 sysrc ntpd_enable=NO
 ```
 
-### Linux
+Manually on Linux:
 
 ```sh
 systemctl stop ntpd
@@ -48,7 +54,7 @@ systemctl disable ntpd
 - [NTP Pool Project](https://www.ntppool.org/en/use.html)
 - Meinberg [Windows port](https://www.meinbergglobal.com/english/sw/ntp.htm)
 
-## UPGRADE
+## Upgrade
 
 ### FreeBSD pkg upgrade
 

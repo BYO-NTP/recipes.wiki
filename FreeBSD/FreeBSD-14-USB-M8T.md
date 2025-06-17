@@ -60,12 +60,6 @@ echo 'link	cuaU0	gps0' >> /etc/devfs.conf
 service devfs restart
 ```
 
-Grant the `ntpd` user permission to the serial device:
-
-```sh
-pw groupmod dialer -m ntpd
-```
-
 ## 4. Configure PPS
 
 Enable PPS on the UART CTS pin (to match the wiring, see [ucom](https://man.freebsd.org/cgi/man.cgi?query=ucom&sektion=4&format=html) for details):
