@@ -27,7 +27,7 @@ sysrc devmatch_blocklist+="ums"
 The NTP daemons look to `/dev/gps0` by default, so link that to the serial port using [devfs](https://man.freebsd.org/cgi/man.cgi?devfs):
 
 ```sh
-grep -q gps0 /dev/devfs.conf && sed -i '' -e 's/^link.*gps0$//g' /dev/devfs.conf
+grep -q gps0 /etc/devfs.conf && sed -i '' -e 's/^link.*gps0$//g' /etc/devfs.conf
 echo 'link    cuaU0 gps0' >> /etc/devfs.conf
 service devfs restart
 ```

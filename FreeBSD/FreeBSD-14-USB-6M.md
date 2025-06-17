@@ -56,7 +56,7 @@ pw groupmod dialer -m ntpd
 The NTP daemons look to `/dev/gps0` by default, so link that to the serial port using [devfs](https://man.freebsd.org/cgi/man.cgi?devfs):
 
 ```sh
-grep -q gps0 /dev/devfs.conf && sed -i '' -e 's/^link.*gps0$//g' /dev/devfs.conf
+grep -q gps0 /etc/devfs.conf && sed -i '' -e 's/^link.*gps0$//g' /etc/devfs.conf
 echo 'link	cuaU0	gps0' >> /etc/devfs.conf
 service devfs restart
 ```
@@ -73,7 +73,7 @@ grep -q pps_mode /boot/loader.conf || echo 'hw.usb.ucom.pps_mode="1"' >> /boot/l
 Create `/dev/pps0` for the NTP daemons using [devfs](https://man.freebsd.org/cgi/man.cgi?devfs) links:
 
 ```sh
-grep -q pps0 /dev/devfs.conf && sed -i '' -e 's/^link.*pps0$//g' /dev/devfs.conf
+grep -q pps0 /etc/devfs.conf && sed -i '' -e 's/^link.*pps0$//g' /etc/devfs.conf
 cat >> /etc/devfs.conf <<EOL
 link	cuaU0	pps0
 link	cuaU0	gpspps0

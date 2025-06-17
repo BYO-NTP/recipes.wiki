@@ -1,5 +1,5 @@
 | date |  server  |  os  | gnss | daemon | 🎯 | 🗣️ |
-| ---- | :------: | :--: | ---- | :----: | -- | -- |
+| ---- | :------: | :--: | :--: | :----: | -- | -- |
 | 2025-05 | Raspberry Pi 4<br>Raspberry Pi 5<br>Chuwi Larkbox X | FreeBSD<br>14 | Stratux VK-162<br>u-blox 7 | chrony<br>NTPsec<br>ntp | 3 ms<br>3 ms<br>7 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/9)<br>[discuss](https://github.com/orgs/BYO-NTP/discussions/9)<br>[discuss](https://github.com/orgs/BYO-NTP/discussions/7) |
 
 ## 1. Install OS
@@ -35,10 +35,10 @@ And there we find `cuaU0`!
 /dev/cuaU0      /dev/cuaU0.init /dev/cuaU0.lock
 ```
 
-The NTP daemons look to `/dev/gps0` by default, so link that to the serial port using [devfs](https://man.freebsd.org/cgi/man.cgi?devfs):
+The NTP daemons look to `/dev/gps0` by default, so link `gps0` to the serial port using [devfs](https://man.freebsd.org/cgi/man.cgi?devfs):
 
 ```sh
-grep -q gps0 /dev/devfs.conf && sed -i '' -e 's/^link.*gps0$//g' /dev/devfs.conf
+grep -q gps0 /etc/devfs.conf && sed -i '' -e 's/^link.*gps0$//g' /etc/devfs.conf
 echo 'link    cuaU0 gps0' >> /etc/devfs.conf
 service devfs restart
 ```
