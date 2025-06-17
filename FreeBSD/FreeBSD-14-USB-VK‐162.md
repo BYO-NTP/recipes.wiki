@@ -103,14 +103,14 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 
 ## Performance
 
-### chrony
+chrony
 
 <a href="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-chrony.png"><img src="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-chrony.png" width="700px"></a>
 
-### NTPsec
+NTPsec
 
 <a href="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-sec.png"><img src="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-sec.png" width="700px"></a>
 
-### ntp
+ntp
 
 <a href="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-ntp.png"><img src="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-ntp.png" width="700px"></a>

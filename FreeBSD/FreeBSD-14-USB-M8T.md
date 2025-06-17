@@ -187,14 +187,14 @@ And this photo shows it all wired up:
 
 ## Performance
 
-### chrony
+chrony
 
 <a href="https://byo-ntp.github.io/img/WD22UGRC/larkbox-bsd-m8t-chrony.png"><img src="https://byo-ntp.github.io/img/WD22UGRC/larkbox-bsd-m8t-chrony.png"></a>
 
-### NTPsec
+NTPsec
 
 <a href="https://byo-ntp.github.io/img/WD22UGRC/larkbox-bsd-m8t-sec.png"><img src="https://byo-ntp.github.io/img/WD22UGRC/larkbox-bsd-m8t-sec.png"></a>
 
-### ntp
+ntp
 
 <a href="https://byo-ntp.github.io/img/WD22UGRC/larkbox-bsd-m8t-ntp.png"><img src="https://byo-ntp.github.io/img/WD22UGRC/larkbox-bsd-m8t-ntp.png"></a>

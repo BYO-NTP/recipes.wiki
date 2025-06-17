@@ -92,4 +92,14 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 
 ## Performance
 
-<img src="https://byo-ntp.github.io/img/VK-162/chuwi-bsd-u7-sec.png">
+chrony
+
+<img src="https://byo-ntp.github.io/img/VK-162/pi4-pios-u7-chrony.png">
+
+NTPsec
+
+<img src="https://byo-ntp.github.io/img/VK-162/pi4-pios-u7-sec.png">
+
+ntp
+
+<img src="https://byo-ntp.github.io/img/VK-162/pi4-pios-u7-ntp.png">

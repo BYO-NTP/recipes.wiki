@@ -1,5 +1,5 @@
-| date |  server  | os  | gnss | daemon | 🎯 | 🗣️ |
-| ---- | :------: | --- | ---- | :----: | -- | -- |
+| date |  server  |  os  | gnss | daemon | 🎯 | 🗣️ |
+| ---- | :------: | :--: | :--: | :----: | -- | -- |
 | 2025-05 | Raspberry Pi 4 | FreeBSD<br>14 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony<br>NTPsec<br>ntp | 1.41 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/10) |
 
 ## 1. Install OS
@@ -199,16 +199,16 @@ Here it's wired to the Pi GPIO:
 
 <img src="https://byo-ntp.github.io/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg">
 
-## PERFORMANCE
+## Performance
 
-### Chrony
+Chrony
 
 <a href="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-chrony.png"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-chrony.png" width="700px"></a>
 
-### NTPsec
+NTPsec
 
 <a href="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-sec.png"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-sec.png" width="700px"></a>
 
-### ntp
+ntp
 
 <a href="https://byo-ntp.github.io/img/WD22UGRC/pi4-pios-m8t-ntp.png"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-pios-m8t-ntp.png" width="700px"></a>

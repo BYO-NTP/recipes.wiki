@@ -18,6 +18,8 @@ Add these lines:
 
 ## 4. ntpq
 
-## PERFORMANCE
+## 5. Observe
+
+## Performance
 
 <img src="https://byo-ntp.github.io/img/VK-162/larkbox-win-u7.png" width="700px">

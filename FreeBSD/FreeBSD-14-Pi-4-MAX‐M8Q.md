@@ -164,14 +164,14 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 
 ## Performance
 
-### Chrony
+Chrony
 
 <a href="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-chrony.png"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-chrony.png" width="700px"></a>
 
-### NTPsec
+NTPsec
 
 <a href="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntpsec.png"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntpsec.png" width="700px"></a>
 
-### ntp
+ntp
 
 <a href="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntp.png"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntp.png" width="700px"></a>
