@@ -8,7 +8,7 @@
 
 Install [FreeBSD on Pi 4](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4)
 
-- 1.1 [Install a silent u-boot](https://github.com/msimerson/BYO-NTP/wiki/FreeBSD-u-boot-silent)
+- 1.1 [Install a silent u-boot](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-u-boot-silent)
 - 1.2 Configure the boot loader
 
 Tell the FreeBSD boot loader to ignore console input with `autoboot_delay=-1`. If this isn't done before attaching the GNSS hat, the hat will spew data to the console and interrupt the boot process. I perform this step by attaching the SD card to a VM running FreeBSD.
@@ -119,7 +119,6 @@ refclock SHM 0         refid NMEA precision 0.02 offset 0.052 noselect
 refclock PPS /dev/pps0 refid PPS  precision 4e-6 lock NMEA poll 2 trust
 EO_CHRONY
 )
-curl -sS https://byo-ntp.github.io/tools/gpsd/install.sh | sh
 curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 ```
 

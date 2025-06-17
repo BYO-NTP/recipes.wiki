@@ -55,7 +55,6 @@ export NTP_REFCLOCKS=$(cat <<EO_CHRONY
 refclock SHM 0 refid NMEA precision 0.02 offset 0.052 poll 4 trust
 EO_CHRONY
 )
-curl -sS https://byo-ntp.github.io/tools/gpsd/install.sh | sh
 curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 ```
 
@@ -72,7 +71,6 @@ export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
 refclock gpsd mode 2 refid NMEA minpoll 2 maxpoll 4 time2 0.055 prefer
 EO_NTPSEC
 )
-curl -sS https://byo-ntp.github.io/tools/gpsd/install.sh | sh
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```
 

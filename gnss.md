@@ -55,6 +55,8 @@ This site defines accuracy as the most inaccurate reading measured during a 12 h
 - Phil Randal, [A Raspberry Pi Stratum 1 NTP Server](https://www.philrandal.co.uk/blog/archives/2019/04/entry_213.html)
 - [Advanced Ublox M8 tuning](https://github.com/tiagofreire-pt/rpi_uputronics_stratum1_chrony/blob/main/steps/advanced_ublox_m8_tuning.md)
 - pinout.xyz, [GPS boards](https://pinout.xyz/boards/#type=GPS)
+- [U-BLOX GNSS Modules, Features, Options, Frequencies](https://gnss.store/blog/post/gnss-modules-features-and-options.html)
+- [So Different Timing](https://gnss.store/blog/post/so-different-timing.html)
 
 ### PPS loss
 
@@ -63,3 +65,12 @@ This is how NTPsec handles the loss of PPS sync (GPS fix) from a u-blox 6M.
 <img src="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-sec-pps.png">
 
 Not good! When faced with a weak module or weak radio signals, I've had better luck switching to NTPsec's `gpsd` driver.
+
+## u-blox GNSS receivers
+
+- The best for timing: ZED-F9T, F10T, LEA-M8F
+- 6, 7, 8: GPS only
+- M8: GPS, GLONASS, Beidou B1I, 72 channels, 2-3 simultaneous
+- M9: GPS, GLONASS, Galileo, Beidou, 96 channels, 4 simultaneous
+- M10: low-power M9
+- F9, F10: dual frequency, 184 channels, active antenna only

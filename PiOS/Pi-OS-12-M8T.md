@@ -98,7 +98,6 @@ refclock SHM 0         refid NMEA precision 0.03 poll 2 offset 0.120
 refclock PPS /dev/pps0 refid PPS  precision 4e-7 poll 2 lock NMEA trust
 EO_CHRONY
 )
-curl -sS https://byo-ntp.github.io/tools/gpsd/install.sh | sh
 curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 ```
 
@@ -163,12 +162,12 @@ Fully assembled:
 
 ### Chrony
 
-<img src="https://byo-ntp.github.io/img/WD22UGRC/pi5-pios-m8t-chrony.png">
+<a href="https://byo-ntp.github.io/img/WD22UGRC/pi5-pios-m8t-chrony.png"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi5-pios-m8t-chrony.png"></a>
 
 ### NTPsec
 
-<img src="https://byo-ntp.github.io/img/WD22UGRC/pi5-pios-m8t-sec.png">
+<a href="https://byo-ntp.github.io/img/WD22UGRC/pi5-pios-m8t-sec.png"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi5-pios-m8t-sec.png"></a>
 
 ### ntp
 
-<img src="https://byo-ntp.github.io/img/WD22UGRC/pi5-pios-m8t-ntp.png">
+<a href="https://byo-ntp.github.io/img/WD22UGRC/pi5-pios-m8t-ntp.png"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi5-pios-m8t-ntp.png"></a>

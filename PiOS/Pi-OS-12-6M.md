@@ -1,0 +1,151 @@
+| date |  server  | os  | gnss | daemon | 🎯 | 🗣️ |
+| ---- | :------: | --- | ---- | :----: | -- | -- |
+| 2025-06 | Raspberry Pi 4<br>Raspberry Pi 5 | Pi OS<br>12 | u-blox NEO-6M | chrony<br>NTPsec<br>ntp |  | [discuss](https://github.com/orgs/BYO-NTP/discussions/17) |
+
+## 1. Install OS
+
+Instructions for [Pi 4](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-4) or [Pi 5](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-5)
+
+## 2. Configure the GNSS
+
+Connect the NEO-6M to a USB to Serial TTL adapter and plug the USB port into a Windows computer with u-blox u-center installed. Configure per the recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
+
+After the GNSS is configured, wire it to the Pi as shown in the [assembly](#Assembly) section below.
+
+## 3. Configure the UART
+
+Liberate the serial port from the console:
+
+```sh
+raspi-config nonint do_serial_cons 0
+raspi-config nonint do_serial_hw 1
+systemctl disable --now serial-getty@ttyAMA0.service
+systemctl mask serial-getty@ttyAMA0.service
+```
+
+Create a symlink to `/dev/gps0`, and enable `low_latency` on the serial port:
+
+```sh
+apt install -y setserial
+cat > /etc/udev/rules.d/10-gps.rules <<EOL
+# symlink /dev/ttyAMA0 to /dev/gps0
+KERNEL=="ttyAMA0", SYMLINK+="gps0", GROUP="dialout", MODE="0660"
+
+# configure the serial port for low latency.
+KERNEL=="ttyAMA0", RUN+="/bin/setserial /dev/ttyAMA0 low_latency"
+EOL
+udevadm control --reload-rules
+```
+
+## 4. Enable PPS
+
+```sh
+apt install -y pps-tools
+grep -q pps-gpio /boot/firmware/config.txt || cat >> /boot/firmware/config.txt <<EOWD
+
+# u-Blox NEO-6M
+dtoverlay=pps-gpio,gpiopin=18
+enable_uart=1
+
+EOWD
+reboot
+```
+
+Verify that the PPS module loaded:
+
+```sh
+lsmod | grep pps
+```
+
+```console
+pps_gpio               12288  0
+```
+
+Test that PPS pulses are present (Control-C to cancel):
+
+```sh
+ppstest /dev/pps0
+```
+
+```console
+trying PPS source "/dev/pps0"
+found PPS source "/dev/pps0"
+ok, found 1 source(s), now start fetching data...
+source 0 - assert 1747026175.000003161, sequence: 4756 - clear  1747023968.100025259, sequence: 2549
+source 0 - assert 1747026176.000000660, sequence: 4757 - clear  1747023968.100025259, sequence: 2549
+^C
+```
+
+Note that if your GPS hasn't got a fix yet, you may need to wait up to 20 minutes before you get PPS output. Also, check the board and see that the PPS LED is blinking. If not, wait until it is. If necessary, move it outdoors where it has a clear view of the entire sky.
+
+## 5. Install a NTP daemon
+
+Export a refclock config and installs (if needed) and configures the NTP daemon.
+
+### [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony)
+
+```sh
+export NTP_REFCLOCKS=$(cat <<EO_CHRONY
+refclock SHM 0         refid NMEA precision 0.03 poll 2 offset 0.120
+refclock PPS /dev/pps0 refid PPS  precision 4e-7 poll 2 lock NMEA trust
+EO_CHRONY
+)
+curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
+```
+
+### [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec)
+
+```sh
+export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
+refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.125 prefer mode 8 baud 115200
+refclock pps  refid PPS  minpoll 1 maxpoll 2
+EO_NTPSEC
+)
+curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
+```
+
+### [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp)
+
+```sh
+export NTP_REFCLOCKS=$(cat <<EO_NTP
+server 127.127.20.0 minpoll 3 maxpoll 4 mode 88
+fudge  127.127.20.0 refid NMEA time2 0.115 minjitter 0.003
+
+server 127.127.22.0 minpoll 1 maxpoll 2 prefer
+fudge  127.127.22.0 refid PPS
+EO_NTP
+)
+curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
+```
+
+## 6. Observe
+
+- printf '\e[8;9;80t'; ssh -t pi5 watch -n2 ntpq -c peer
+- Measure the [offset](https://github.com/BYO-NTP/recipes/wiki/offset)
+- Gather statistics with [telegraf](https://github.com/BYO-NTP/recipes/wiki/telegraf) + influxdb + grafana or similar. 
+
+## Reference
+
+- [Linux PPS](http://linuxpps.org/doku.php)
+- [PPS - Pulse Per Second](https://www.kernel.org/doc/html/latest/driver-api/pps.html)
+- [raspi-config CLI](https://www.raspberrypi.com/documentation/computers/configuration.html#raspi-config-cli)
+- https://pinout.xyz/pinout/uart
+
+## Assembly
+
+<a href="https://byo-ntp.github.io/img/NEO-6M/pi5-bsd-6m-ntp.png"><img src="https://byo-ntp.github.io/img/NEO-6M/pi5-bsd-6m-ntp.png"></a>
+
+
+## Performance
+
+### Chrony
+
+<a href="https://byo-ntp.github.io/img/NEO-6M/pi5-pios-6m-chrony.png"><img src="https://byo-ntp.github.io/img/NEO-6M/pi5-pios-6m-chrony.png" width="700px"></a>
+
+### NTPsec
+
+<a href="https://byo-ntp.github.io/img/NEO-6M/pi5-pios-6m-ntp.png"><img src="https://byo-ntp.github.io/img/NEO-6M/pi5-pios-6m-ntp.png" width="700px"></a>
+
+### ntp
+
+<a href="https://byo-ntp.github.io/img/NEO-6M/pi5-pios-6m-ntpsec.png"><img src="https://byo-ntp.github.io/img/NEO-6M/pi5-pios-6m-ntpsec.png" width="700px"></a>

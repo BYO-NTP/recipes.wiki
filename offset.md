@@ -30,15 +30,19 @@ chmod 755 ntp-offset.sh
 ./ntp-offset.sh PPS
 ```
 
-        Calculating offset for PPS in /var/log/chrony/statistics.log
-        0.0100531 ms
+```console
+Calculating offset for PPS in /var/log/chrony/statistics.log
+0.0100531 ms
+```
 
 ```sh
 ./ntp-offset.sh NMEA
 ```
 
-        Calculating offset for NMEA in /var/log/chrony/statistics.log
-        -1.23626 ms
+```console
+Calculating offset for NMEA in /var/log/chrony/statistics.log
+-1.23626 ms
+```
 
 ## TIPS
 
@@ -49,11 +53,11 @@ chmod 755 ntp-offset.sh
   - check with `ntpq -c pe`. Assure ntpd has locked onto a `*remote` and the offset is in the single digits.
 - Assure your GPS has a fix
 - add "stratum 16" to the refclocks so ntpd ignores them
-  - for chrony, use 'noselect'
+  - use `noselect`
   - time1 = time2 = 0.0
   - collect data for 1+ hours
 
-```sh
+```console
 ➜ ./ntp-offset.sh PPS
 Calculating offset for PPS in /var/log/ntp/peerstats
 -101.659 ms
@@ -74,7 +78,7 @@ What's this you say? 101 ms offset for a PPS signal?  Yep, this is a LEA-M8T att
 - wait some minutes...
   - gaze at the beauty:
 
-```sh
+```console
 ➜ ntpq -c pe
      remote           refid      st t when poll reach   delay   offset  jitter
 ==============================================================================

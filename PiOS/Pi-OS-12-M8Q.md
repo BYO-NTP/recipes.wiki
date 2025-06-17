@@ -86,7 +86,6 @@ refclock SHM 0 refid NMEA offset 0.057 precision .02
 refclock PPS /dev/pps0 refid PPS lock NMEA poll 2 precision 3e-6 trust
 EO_CHRONY
 )
-curl -sS https://byo-ntp.github.io/tools/gpsd/install.sh | sh
 curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 ```
 
@@ -109,7 +108,6 @@ refclock shm unit 0 refid NMEA minpoll 3 maxpoll 4 time1 0.053
 refclock shm unit 2 refid PPS  minpoll 1 maxpoll 2 prefer
 EO_NTPSEC_SHM
 )
-curl -sS https://byo-ntp.github.io/tools/gpsd/install.sh | sh
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```
 
