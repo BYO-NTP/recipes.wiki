@@ -62,7 +62,7 @@ If a time source reports jitter lower than this, NTP will treat it as if it were
 
 `#millisecondPrecision` For locally connected reference clocks (GNSS), especially units with PPS, set the minpoll and maxpoll down to 4 (16 seconds) to improve the accuracy. Following is an example of the difference:
 
-<img src="https://byo-ntp.github.io/img/LEA-M8T/ntp-minpoll-maxpoll.png" width="600px">
+<img src="https://byo-ntp.github.io/img/ntp/ntp-minpoll-maxpoll.png" width="600px">
 
 Similarly for the poll setting on Chrony:
 
@@ -78,7 +78,7 @@ For NTP refclock sources without PPS (cheap USB GPS), relaxing mindist to 0.05 (
 
 For NTP servers with a well-configured GNSS reference clock, the NMEA source is typically within 0.050 seconds and the PPS source is typically within .000005 seconds. In order for PPS to **remain** active, it _must_ have a reliable peer to number the seconds. The following graph shows what losing the PPS peer looks like when the NMEA source wanders out of the zoo with no other peer available.
 
-<img src="https://byo-ntp.github.io/img/docs/prefer-or-mindist.png" width="600px">
+<a href="https://byo-ntp.github.io/img/ntp/prefer-or-mindist.png"><img src="https://byo-ntp.github.io/img/ntp/prefer-or-mindist.png" width="600px"></a>
 
 Ways to avoid losing our peer are:
 
