@@ -10,7 +10,7 @@ Write the latest release of FreeBSD 14 to a SD card. Change `/dev/disk4` to the 
 export PI_IMG="FreeBSD-14.3-RELEASE-arm64-aarch64-RPI.img.xz"
 export PI_ISO="https://download.freebsd.org/releases/arm64/aarch64/ISO-IMAGES"
 curl -o $PI_IMG -z $PI_IMG $PI_ISO/14.3/$PI_IMG
-xzcat $PI_IMG | sudo dd of=/dev/disk4 bs=1M conv=sync status=progress
+xzcat $PI_IMG | sudo dd of=/dev/disk4 conv=sync status=progress
 ```
 
 Insert the SD card into the Pi 4 and boot onto it.
