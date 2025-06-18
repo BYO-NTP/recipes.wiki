@@ -24,6 +24,8 @@ sysrc -f /boot/loader.conf console=vidconsole
 
 Configure the jumpers to `A` mode and plug a USB cable into the HAT and a Windows computer with u-blox u-center installed. Configure the GNSS per the recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
 
+Restore the jumpers to 'B' mode and connect the hat to your Pi.
+
 ## 3. Configure the UART
 
 `ttyu0` (aka cuau0) is our GPS hat, tell getty to ignore it:
