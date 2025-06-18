@@ -93,7 +93,7 @@ curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 
 ### [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec)
 
-NTPsec's NMEA+PPS has a pathological case when the GPS fix is lost and PPS drops. The accuracy then is worse than using only the NMEA source. Increasing the poll frequency as shown improves it but the `gpsd` driver handles that case much better.
+NTPsec's NMEA+PPS has a pathological case when the GPS fix is lost and PPS drops. The accuracy then is worse than using only the NMEA source. Increasing the poll frequency as shown improves it but the [gpsd driver](https://docs.ntpsec.org/latest/driver_gpsd.html) handles that case much better.
 
 NTPsec gpsd, pi5
 
@@ -121,7 +121,7 @@ NTPsec nmea
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
 refclock nmea refid NMEA minpoll 4 maxpoll 5 time2 0.073 prefer mode 8 baud 115200
-refclock pps  refid PPS  minpoll 3 maxpoll 4 time1 0.1   prefer
+refclock pps  refid PPS  minpoll 3 maxpoll 5 time1 0.1   prefer
 EO_NTPSEC
 )
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh

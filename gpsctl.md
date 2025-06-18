@@ -1,8 +1,9 @@
 gpsctl is a small cli program maintained by Phil Randal that programs a u-blox based GNSS receiver based on settings in a config file.
 
-## INSTALL
+## Install
 
 ```sh
+apt install -y git
 cd
 git clone https://github.com/philrandal/gpsctl
 cd gpsctl
@@ -11,12 +12,18 @@ sudo cp gpsctl /usr/local/bin
 sudo cp etc/gpsctl.conf /etc/gpsctl.conf
 ```
 
-## CONFIGURE
+## Configure
 
 ```sh
 cd
-curl -o gpsctl.conf https://byo-ntp.github.io/tools/gpsctl/gpsctl-u8.conf
+curl -o /etc/gpsctl.conf https://byo-ntp.github.io/tools/gpsctl/gpsctl-u8.conf
 $EDITOR gpsctl.conf
+```
+
+## Make It So
+
+```sh
+/usr/local/bin/gpsctl -a -B 115200 --configure_for_timing -vv
 ```
 
 ## References

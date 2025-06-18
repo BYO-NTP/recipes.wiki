@@ -97,8 +97,8 @@ curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
-refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.125 prefer mode 8 baud 115200
-refclock pps  refid PPS  minpoll 1 maxpoll 2
+refclock nmea refid NMEA minpoll 3 maxpoll 5 time2 0.125 prefer mode 8 baud 115200
+refclock pps  refid PPS  minpoll 2 maxpoll 4
 EO_NTPSEC
 )
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
@@ -108,7 +108,7 @@ curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP
-server 127.127.20.0 minpoll 3 maxpoll 4 mode 88
+server 127.127.20.0 minpoll 3 maxpoll 6 mode 88
 fudge  127.127.20.0 refid NMEA time2 0.115 minjitter 0.003
 
 server 127.127.22.0 minpoll 3 maxpoll 4 prefer

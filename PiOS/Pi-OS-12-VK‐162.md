@@ -65,6 +65,8 @@ EO_NTPSEC
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```
 
+The [gpsd driver](https://docs.ntpsec.org/latest/driver_gpsd.html) would improve accuracy here, but it's not built into the apt package.
+
 ### [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp)
 
 ```sh

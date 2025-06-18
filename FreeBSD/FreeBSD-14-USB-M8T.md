@@ -116,7 +116,7 @@ server 127.127.20.0 minpoll 3 maxpoll 4 mode 88 prefer
 fudge  127.127.20.0 refid NMEA time2 0.134 minjitter 0.3
 
 server 127.127.22.0 minpoll 3 maxpoll 4
-fudge  127.127.22.0 refid PPS time1 0.098 minjitter 0.01
+fudge  127.127.22.0 refid PPS time1 0.1 minjitter 0.005
 EO_NTP
 )
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
