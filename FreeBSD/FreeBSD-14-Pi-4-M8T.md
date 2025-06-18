@@ -177,19 +177,23 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 
 The Huawei GNSS module has a LEA-M8T chip which supports GPS, Galileo, Beidou, and GLONASS. In the PNW, I regularly get simultaneous 3D fixes from both GPS and Galileo satnav systems.
 
+### Assembly
+
 This photo shows the pinouts on the board. Note that you MUST cross the TxD and RxD pins. If the module isn't spewing data, check that the pins are crossed.
 
 Pins: 1 ANT 3V3, 2 3V3/VCC, 3 TXD, 4 NC, 5 RXD, 6 TP1/1PPS, 7 NC TP2, 8 GND
 
 <a href=“https://byo-ntp.github.io/img/WD22UGRC/Huawei-WD22UGRC-LEA-M8T.jpg”><img src="https://byo-ntp.github.io/img/WD22UGRC/Huawei-WD22UGRC-LEA-M8T.jpg" width="400px"></a>
 
+Click photos to embiggen.
+
 Here it's wired to a USB adapter:
 
-<img src="https://byo-ntp.github.io/img/WD22UGRC/Huawei-WD22UGRC-assembled.jpeg" width="400px">
+<a href="https://byo-ntp.github.io/img/WD22UGRC/Huawei-WD22UGRC-assembled.jpeg"><img src="https://byo-ntp.github.io/img/WD22UGRC/Huawei-WD22UGRC-assembled.jpeg" width="400px"></a>
 
 Here it's wired to the Pi GPIO:
 
-<img src="https://byo-ntp.github.io/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg" width="400px">
+<a href="https://byo-ntp.github.io/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg"><img src="https://byo-ntp.github.io/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg" width="400px"></a>
 
 ## Performance
 
