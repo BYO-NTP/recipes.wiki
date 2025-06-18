@@ -33,12 +33,12 @@ cp -r ~matt/.ssh /root/ && chown -R root:wheel /root/.ssh
 sysrc sshd_flags="-o PermitRootLogin=without-password -o KbdInteractiveAuthentication=no"
 service sshd restart
 exit; exit  # disconnect
-ssh root@pi4
+ssh root@chuwi
 ```
 
 ### enable re1
 
-To enable the 2.5Gb NIC, use the newer drivers:
+To enable the 2.5Gb NIC, install the newer drivers:
 
 ```sh
 pkg install -y realtek-re-kmod
