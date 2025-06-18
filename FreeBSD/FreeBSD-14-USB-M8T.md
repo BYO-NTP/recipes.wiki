@@ -1,5 +1,5 @@
-| date |  server  | os  | gnss | daemon |  🎯  | 🗣️ |
-| ---- | :------: | --- | ---- | :----: | -- | -- |
+| date |  server  |  os  | gnss | daemon |  🎯 | 🗣️ |
+| ---- | :------: | :--: | :--: | :----: | --- | -- |
 | 2025-05 | Chuwi Larkbox X | FreeBSD<br>14 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony<br>NTPsec<br>ntp | 12µs | [link](https://github.com/orgs/BYO-NTP/discussions/8)
 | 2025-06 | Raspberry Pi 5 | FreeBSD<br>14 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony<br>NTPsec<br>ntp | 12µs | [link](https://github.com/orgs/BYO-NTP/discussions/8)
 
@@ -122,15 +122,39 @@ EO_NTP
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
 
-Alternatively, using ntp's GPSD-NG driver:
+Alternatively, using ntp's [GPSD-NG driver](https://www.ntp.org/documentation/drivers/driver46/) with gpsd:
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP_NG
-server 127.127.46.0 minpoll 3 maxpoll 4 mode 1 prefer
-fudge 127.127.46.0 refid PPS time1 0.0 time2 0.120 stratum 6
+server 127.127.46.0 minpoll 3 maxpoll 4 mode 0 prefer
+fudge 127.127.46.0 refid NMEA time2 0.15 
+
+server 127.127.46.128 minpoll 3 maxpoll 4 prefer
+fudge 127.127.46.128 refid PPS flag1 1 time1 0.0
 EO_NTP_NG
 )
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
+```
+
+If you get errors in /var/log/messages like this:
+
+```console
+ gpsd[88151]: gpsd:ERROR: response: {"class":"ERROR","message":"No such device as /dev/cuaU0"}
+ ```
+
+Then the solution is to change the device name that gpsd is configured to listen on:
+
+ ```diff
+ - gpsd_devices="/dev/gps0 /dev/pps0"
+ + gpsd_devices="/dev/cuaU0 /dev/pps0"
+```
+
+That can be done with these commands:
+
+```sh
+sysrc gpsd_devices="/dev/cuaU0 /dev/pps0"
+service gpsd restart
+service ntpd restart
 ```
 
 ## Observe
