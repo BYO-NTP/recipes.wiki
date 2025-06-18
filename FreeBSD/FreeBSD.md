@@ -24,7 +24,7 @@ test -e /etc/localtime || tzsetup
 pkg install -y curl
 ```
 
-This is primarily helpful for the documentation author. One could instead, substitue `fetch -o -` when a `curl -sS` is encountered in the build documents.
+This is primarily helpful for the documentation author. Many of the scripts use curl as a platform independent URL fetcher.
 
 ### TTYS
 
