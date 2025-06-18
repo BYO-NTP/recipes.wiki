@@ -181,7 +181,7 @@ This photo shows the pinouts on the board. Note that you MUST cross the TxD and 
 
 Pins: 1 ANT 3V3, 2 3V3/VCC, 3 TXD, 4 NC, 5 RXD, 6 TP1/1PPS, 7 NC TP2, 8 GND
 
-<img src="https://byo-ntp.github.io/img/WD22UGRC/Huawei-WD22UGRC-LEA-M8T.jpg">
+<a href=“https://byo-ntp.github.io/img/WD22UGRC/Huawei-WD22UGRC-LEA-M8T.jpg”><img src="https://byo-ntp.github.io/img/WD22UGRC/Huawei-WD22UGRC-LEA-M8T.jpg" width=“400px”></a>
 
 Here it's wired to a USB adapter:
 
