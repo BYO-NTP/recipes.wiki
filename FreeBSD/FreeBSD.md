@@ -18,14 +18,6 @@ ntpdate pool.ntp.org
 test -e /etc/localtime || tzsetup
 ```
 
-### CURL
-
-```sh
-pkg install -y curl
-```
-
-This is primarily helpful for the documentation author. Many of the scripts use curl as a platform independent URL fetcher.
-
 ### TTYS
 
 Disable needless ttys:
@@ -48,6 +40,14 @@ FreeBSD: {
 EOF
 pkg upgrade -y
 ```
+
+### CURL
+
+```sh
+pkg install -y curl
+```
+
+This is primarily helpful for the documentation author. Many of the scripts use curl as a platform independent URL fetcher.
 
 ### ZSH
 
