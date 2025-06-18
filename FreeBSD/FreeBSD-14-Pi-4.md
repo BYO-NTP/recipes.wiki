@@ -4,16 +4,25 @@
 
 ## INSTALL
 
-Write the latest release of FreeBSD 14 to a SD card. Change `/dev/disk4` to the apex of the SD card disk (ie, not a partition) mounted on your system.
+Download the FreeBSD 14.2 for Pi 4 ISO image:
 
 ```sh
-export PI_IMG="FreeBSD-14.3-RELEASE-arm64-aarch64-RPI.img.xz"
+export PI_IMG="FreeBSD-14.2-RELEASE-arm64-aarch64-RPI.img.xz"
 export PI_ISO="https://download.freebsd.org/releases/arm64/aarch64/ISO-IMAGES"
-curl -o $PI_IMG -z $PI_IMG $PI_ISO/14.3/$PI_IMG
+curl -o $PI_IMG -z $PI_IMG $PI_ISO/14.2/$PI_IMG
+```
+
+Write the image to a SD card.
+
+1. On a desktop computer, use the [Raspberry Pi Imager](https://www.raspberrypi.com/software/). For the Operating System menu, click `Choose OS` -> `Use custom` -> and select the FreeBSD image you downloaded.
+
+2. On a Unix-like computer, use `dd` to write the image to the SD card. Change `/dev/disk4` to the apex of the SD card disk (ie, not a partition) mounted on your system.
+
+```sh
 xzcat $PI_IMG | sudo dd of=/dev/disk4 conv=sync status=progress
 ```
 
-Insert the SD card into the Pi 4 and boot onto it.
+Insert the fresh baked SD card into the Pi 4 and boot onto it.
 
 ## CONFIGURE
 
