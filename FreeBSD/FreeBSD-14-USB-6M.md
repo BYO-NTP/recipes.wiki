@@ -181,12 +181,12 @@ There's a flood of the USB to TTL serial adapters available for ~ $15. Most will
 
 Chrony
 
-<a href="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-chrony.png" alt="bigger"><img src="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-chrony.png" width="600px"></a>
+<a href="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-chrony.png" target="_blank" alt="bigger"><img src="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-chrony.png" width="600px"></a>
 
 NTPsec
 
-<a href="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-sec.png"><img src="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-sec.png" width="600px"></a>
+<a href="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-sec.png" width="600px"></a>
 
 ntp
 
-<a href="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-ntp.png"><img src="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-ntp.png" width="600px"></a>
+<a href="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-ntp.png" width="600px"></a>

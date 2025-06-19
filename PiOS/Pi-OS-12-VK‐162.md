@@ -96,12 +96,12 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 
 chrony
 
-<img src="https://byo-ntp.github.io/img/VK-162/pi4-pios-u7-chrony.png">
+<a href="https://byo-ntp.github.io/img/VK-162/pi4-pios-u7-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/VK-162/pi4-pios-u7-chrony.png" width="600px"></a>
 
 NTPsec
 
-<img src="https://byo-ntp.github.io/img/VK-162/pi4-pios-u7-sec.png">
+<a href="https://byo-ntp.github.io/img/VK-162/pi4-pios-u7-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/VK-162/pi4-pios-u7-sec.png" width="600px"></a>
 
 ntp
 
-<img src="https://byo-ntp.github.io/img/VK-162/pi4-pios-u7-ntp.png">
+<a href="https://byo-ntp.github.io/img/VK-162/pi4-pios-u7-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/VK-162/pi4-pios-u7-ntp.png" width="600px"></a>

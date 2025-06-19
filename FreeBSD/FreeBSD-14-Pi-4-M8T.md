@@ -56,7 +56,7 @@ Load the [gpsiopps](https://man.freebsd.org/cgi/man.cgi?query=gpiopps&apropos=0&
 
 ```sh
 kldload gpiopps
-echo 'gpiopps_load="YES"' >> /boot/loader.conf
+sysrc -f /boot/loader.conf gpiopps_load="YES"
 grep -q pps0 /etc/devfs.conf && sed -i '' -e 's/^link.*pps0$//g' /etc/devfs.conf
 echo 'link    gpiopps0 pps0' >> /etc/devfs.conf
 ```
@@ -88,18 +88,15 @@ uart0: <PrimeCell UART (PL011)> mem 0x7e201000-0x7e2011ff irq 16 on simplebus0
 Read some data from gps0: (Control-C to disconnect):
 
 ```sh
+stty -f /dev/gps0 raw 115200 cs8 clocal -cstopb
 cat /dev/gps0
 ```
 
 ```console
 $GNRMC,203047.00,A,4746.15203,N,12219.54384,W,0.000,,120525,,,A,V*06
-
 $GNZDA,203047.00,12,05,2025,00,00*79
-
 $GNRMC,203048.00,A,4746.15203,N,12219.54384,W,0.000,,120525,,,A,V*09
-
 $GNZDA,203048.00,12,05,2025,00,00*76
-
 $GNRMC,203049.00,A,4746.15203,N,12219.54
 ^C
 ```
@@ -179,32 +176,32 @@ The Huawei GNSS module has a LEA-M8T chip which supports GPS, Galileo, Beidou, a
 
 ### Assembly
 
-This photo shows the pinouts on the board. Note that you MUST cross the TxD and RxD pins. If the module isn't spewing data, check that the pins are crossed.
+This photo shows the pinouts on the board. Note that you MUST cross the TxD and RxD pins. If the module isn't spewing data, check that the pins are crossed. If your antenna supports it (all of mine do), connect 5V to `pin 1`.
 
 Pins: 1 ANT 3V3, 2 3V3/VCC, 3 TXD, 4 NC, 5 RXD, 6 TP1/1PPS, 7 NC TP2, 8 GND
 
-<a href=“https://byo-ntp.github.io/img/WD22UGRC/Huawei-WD22UGRC-LEA-M8T.jpg”><img src="https://byo-ntp.github.io/img/WD22UGRC/Huawei-WD22UGRC-LEA-M8T.jpg" width="400px"></a>
+<a href="https://byo-ntp.github.io/img/WD22UGRC/Huawei-WD22UGRC-LEA-M8T.jpg" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/Huawei-WD22UGRC-LEA-M8T.jpg" width="400px"></a>
 
 Click photos to embiggen.
 
 Here it's wired to a USB adapter:
 
-<a href="https://byo-ntp.github.io/img/WD22UGRC/Huawei-WD22UGRC-assembled.jpeg"><img src="https://byo-ntp.github.io/img/WD22UGRC/Huawei-WD22UGRC-assembled.jpeg" width="400px"></a>
+<a href="https://byo-ntp.github.io/img/WD22UGRC/Huawei-WD22UGRC-assembled.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/Huawei-WD22UGRC-assembled.jpeg" width="400px"></a>
 
 Here it's wired to the Pi GPIO:
 
-<a href="https://byo-ntp.github.io/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg"><img src="https://byo-ntp.github.io/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg" width="400px"></a>
+<a href="https://byo-ntp.github.io/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg" width="400px"></a>
 
 ## Performance
 
 Chrony
 
-<a href="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-chrony.png"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-chrony.png" width="700px"></a>
+<a href="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-chrony.png" width="700px"></a>
 
 NTPsec
 
-<a href="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-sec.png"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-sec.png" width="700px"></a>
+<a href="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-sec.png" width="700px"></a>
 
 ntp
 
-<a href="https://byo-ntp.github.io/img/WD22UGRC/pi4-pios-m8t-ntp.png"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-pios-m8t-ntp.png" width="700px"></a>
+<a href="https://byo-ntp.github.io/img/WD22UGRC/pi4-pios-m8t-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-pios-m8t-ntp.png" width="700px"></a>

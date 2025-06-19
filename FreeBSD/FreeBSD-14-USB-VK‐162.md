@@ -116,12 +116,12 @@ service ntpd restart
 
 chrony
 
-<a href="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-chrony.png"><img src="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-chrony.png" width="700px"></a>
+<a href="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-chrony.png" width="500px"></a>
 
 NTPsec
 
-<a href="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-sec.png"><img src="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-sec.png" width="700px"></a>
+<a href="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-sec.png" width="500px"></a>
 
 ntp
 
-<a href="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-ntp.png"><img src="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-ntp.png" width="700px"></a>
+<a href="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-ntp.png" width="500px"></a>

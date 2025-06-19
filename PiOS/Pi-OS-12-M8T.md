@@ -172,12 +172,12 @@ Fully assembled:
 
 Chrony
 
-<a href="https://byo-ntp.github.io/img/WD22UGRC/pi5-pios-m8t-chrony.png"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi5-pios-m8t-chrony.png"></a>
+<a href="https://byo-ntp.github.io/img/WD22UGRC/pi5-pios-m8t-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi5-pios-m8t-chrony.png" width="600px"></a>
 
 NTPsec
 
-<a href="https://byo-ntp.github.io/img/WD22UGRC/pi5-pios-m8t-sec.png"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi5-pios-m8t-sec.png"></a>
+<a href="https://byo-ntp.github.io/img/WD22UGRC/pi5-pios-m8t-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi5-pios-m8t-sec.png" width="600px"></a>
 
 ntp
 
-<a href="https://byo-ntp.github.io/img/WD22UGRC/pi5-pios-m8t-ntp.png"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi5-pios-m8t-ntp.png"></a>
+<a href="https://byo-ntp.github.io/img/WD22UGRC/pi5-pios-m8t-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi5-pios-m8t-ntp.png" width="600px"></a>

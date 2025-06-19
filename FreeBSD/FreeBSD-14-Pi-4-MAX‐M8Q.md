@@ -68,13 +68,14 @@ EOF
 Load the FreeBSD [gpsiopps](https://man.freebsd.org/cgi/man.cgi?query=gpiopps&apropos=0&sektion=0&manpath=NetBSD+10.1&arch=default&format=html) kernel module.
 
 ```sh
-grep -q gpiopps_load /boot/loader.conf || echo 'gpiopps_load="YES"' >> /boot/loader.conf
+sysrc -f /boot/loader.conf gpiopps_load="YES"
+kldload gpiopps
 ```
 
 Allow the `ntpd` user read access to `gpiopps0`:
 
 ```sh
-cat >> /etc/devfs.rules <<EONTP
+grep -q gpiopps0 /etc/devfs.rules || cat >> /etc/devfs.rules <<EONTP
 [devfsrules_ntp=10]
 add path 'gpiopps0' mode 0660 group ntpd
 EONTP
@@ -162,12 +163,12 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 
 Chrony
 
-<a href="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-chrony.png"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-chrony.png" width="700px"></a>
+<a href="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-chrony.png" width="700px"></a>
 
 NTPsec
 
-<a href="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntpsec.png"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntpsec.png" width="700px"></a>
+<a href="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntpsec.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntpsec.png" width="700px"></a>
 
 ntp
 
-<a href="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntp.png"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntp.png" width="700px"></a>
+<a href="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntp.png" width="700px"></a>
