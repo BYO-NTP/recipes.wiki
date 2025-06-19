@@ -15,9 +15,8 @@ sudo cp etc/gpsctl.conf /etc/gpsctl.conf
 ## Configure
 
 ```sh
-cd
 curl -o /etc/gpsctl.conf https://byo-ntp.github.io/tools/gpsctl/gpsctl-u8.conf
-$EDITOR gpsctl.conf
+$EDITOR /etc/gpsctl.conf
 ```
 
 ## Make It So
