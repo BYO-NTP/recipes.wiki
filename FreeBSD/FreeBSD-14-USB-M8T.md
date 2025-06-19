@@ -1,7 +1,6 @@
 | date |  server  |  os  | gnss | daemon |  🎯 | 🗣️ |
 | ---- | :------: | :--: | :--: | :----: | --- | -- |
-| 2025-05 | Chuwi Larkbox X | FreeBSD<br>14 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony<br>NTPsec<br>ntp | 12µs | [link](https://github.com/orgs/BYO-NTP/discussions/8)
-| 2025-06 | Raspberry Pi 5 | FreeBSD<br>14 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony<br>NTPsec<br>ntp | 12µs | [link](https://github.com/orgs/BYO-NTP/discussions/8)
+| 2025-05 | Chuwi Larkbox X<br>Raspberry Pi 5 | FreeBSD<br>14 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony<br>NTPsec<br>ntp | 12µs | [link](https://github.com/orgs/BYO-NTP/discussions/8)
 
 ## 1. Install OS
 
@@ -38,13 +37,9 @@ cat /dev/cuaU0
 
 ```console
 $GNRMC,203047.00,A,4746.15203,N,12219.54384,W,0.000,,120525,,,A,V*06
-
 $GNZDA,203047.00,12,05,2025,00,00*79
-
 $GNRMC,203048.00,A,4746.15203,N,12219.54384,W,0.000,,120525,,,A,V*09
-
 $GNZDA,203048.00,12,05,2025,00,00*76
-
 $GNRMC,203049.00,A,4746.15203,N,12219.54
 ^C
 ```
@@ -66,14 +61,14 @@ Enable PPS on the UART CTS pin (to match the wiring, see [ucom](https://man.free
 
 ```sh
 sysctl hw.usb.ucom.pps_mode=1
-grep -q pps_mode /boot/loader.conf || echo 'hw.usb.ucom.pps_mode="1"' >> /boot/loader.conf
+sysrc -f /boot/loader.conf hw.usb.ucom.pps_mode=1
 ```
 
 Create PPS devfs links for the NTP daemons:
 
 ```sh
-grep -q pps0 /etc/devfs.conf && rm /dev/pps0 && \
-    sed -i '' -e 's/^link.*pps0$//g' /etc/devfs.conf
+test -L /dev/pps0 && rm /dev/pps0
+grep -q pps0 /etc/devfs.conf && sed -i '' -e 's/^link.*pps0$//g' /etc/devfs.conf
 cat >> /etc/devfs.conf <<EOL
 link	cuaU0	pps0
 link	cuaU0	gpspps0
@@ -108,6 +103,17 @@ EO_NTPSEC
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```
 
+Alternatively, using the [GPSD JSON driver](https://docs.ntpsec.org/latest/driver_gpsd.html):
+
+```sh
+export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
+refclock gpsd unit 0   refid NMEA minpoll 3 maxpoll 4 time2 0.068
+refclock gpsd unit 128 refid PPS  minpoll 1 maxpoll 2 time1 0.000004 flag1 1 prefer
+EO_NTPSEC
+)
+curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
+```
+
 ### [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp)
 
 ```sh
@@ -134,27 +140,6 @@ fudge 127.127.46.128 refid PPS flag1 1 time1 0.0
 EO_NTP_NG
 )
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
-```
-
-If you get errors in /var/log/messages like this:
-
-```console
- gpsd[88151]: gpsd:ERROR: response: {"class":"ERROR","message":"No such device as /dev/cuaU0"}
- ```
-
-Then the solution is to change the device name that gpsd is configured to listen on:
-
- ```diff
- - gpsd_devices="/dev/gps0 /dev/pps0"
- + gpsd_devices="/dev/cuaU0 /dev/pps0"
-```
-
-That can be done with these commands:
-
-```sh
-sysrc gpsd_devices="/dev/cuaU0 /dev/pps0"
-service gpsd restart
-service ntpd restart
 ```
 
 ## Observe

@@ -2,7 +2,7 @@
 | ---- | :------: | --- | ---- | :----: | -- | -- |
 | 2025-05 | Pi 4 | FreeBSD<br>14 | Waveshare MAX-M8Q<br>GNSS HAT | chrony<br>NTPsec<br>ntp | 2 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/1) |
 
-<a href="https://byo-ntp.github.io/img/MAX-M8Q/waveshare-max-m8q-land.jpeg"><img src="https://byo-ntp.github.io/img/MAX-M8Q/waveshare-max-m8q-land.jpeg" width="500" alt="Pi 4 with Waveshare MAX-M8Q hat assembled"></a>
+<a href="https://byo-ntp.github.io/img/MAX-M8Q/waveshare-max-m8q-land.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/waveshare-max-m8q-land.jpeg" width="400" alt="Pi 4 with Waveshare MAX-M8Q hat assembled"></a>
 
 ## 1. Install OS
 
@@ -14,10 +14,8 @@ Install [FreeBSD on Pi 4](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-
 Tell the FreeBSD boot loader to ignore console input with `autoboot_delay=-1`. If this isn't done before attaching the GNSS hat, the hat will spew data to the console and interrupt the boot process. I perform this step by attaching the SD card to a VM running FreeBSD.
 
 ```sh
-sysrc -f /boot/loader.conf autoboot_delay=-1
-sysrc -f /boot/loader.conf boot_multicons=NO
-sysrc -f /boot/loader.conf boot_serial=NO
-sysrc -f /boot/loader.conf console=vidconsole
+sysrc -f /boot/loader.conf autoboot_delay=-1 \
+    console=vidconsole boot_multicons=NO boot_serial=NO
 ```
 
 ## 2. Configure the GNSS

@@ -1,5 +1,5 @@
-| date | server | os | gnss | daemon | 🎯 | 🗣️ |
-| ---- | :------: | --- | ---- | :----: | -- | -- |
+| date | server |  os | gnss | daemon | 🎯 | 🗣️ |
+| ---- | :----: | :-: | :--: | :----: | -- | -- |
 | 2025-06 | Pi 5 | FreeBSD<br>14 | Waveshare MAX-M8Q | chrony<br>NTPsec<br>ntp | 2 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/1) |
 
 ## 0. Notes
@@ -102,6 +102,8 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 - [NTP daemons](https://github.com/BYO-NTP/recipes/wiki/ntpd)
 
 ### Assembly
+
+Regrettably not pictured, the USB cable running from the GNSS HAT to the Pi.
 
 <a href="https://byo-ntp.github.io/img/MAX-M8Q/pi5-ws-m8q-assembly.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi5-ws-m8q-assembly.jpeg" width="500" alt="Pi 4 with Waveshare MAX-M8Q hat assembled"></a>
 
