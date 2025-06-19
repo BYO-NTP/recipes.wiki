@@ -1,6 +1,7 @@
 # ubxtool
 
 
+```sh
 ubxtool -h
 ubxtool -p CONFIG
 ubxtool -p MON-VER
@@ -10,15 +11,19 @@ ubxtool -p RESET
 
 ubxtool -e BINARY
 ubxtool -d NMEA
+```
 
+perform a Time Survey In
 
-# perform a Time Survey In
+```sh
 ubxtool -P 22 -p TIM-SVIN
 ubxtool -P 22 -p CFG-TMODE2
 ubxtool -P 22 -e SURVEYIN,60,200000
 ubxtool -P 22 -e SURVEYIN,500,200000
 ubxtool -P 22 -p TIM-SVIN
+```
 
+```sh
 ubxtool -P 27.11 -p NAV-SVIN
 ubxtool -p NAV-SVIN
 ubxtool -p CFG-NAV5
@@ -37,6 +42,7 @@ ubxtool -w1 -p SAVE
 ubxtool -e NMEA
 ubxtool -p CFG-TP5
 ubxtool -g CFG-TP5
+```
 
 ubxtool -P 18.00 -p MON-VER
 
