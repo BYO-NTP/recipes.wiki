@@ -6,17 +6,9 @@ Set the hostname of your Influx DB server
 export INFLUX_DB_HOST=""
 ```
 
-### Install FreeBSD
+Install telegraf:
 
 ```sh
-export TELEGRAF_CONF=/usr/local/etc/telegraf.conf
-fetch -o - "https://byo-ntp.github.io/tools/telegraf/install.sh" | sh
-```
-
-### Install Linux
-
-```sh
-export TELEGRAF_CONF=/etc/telegraf/telegraf.conf
 curl -sS "https://byo-ntp.github.io/tools/telegraf/install.sh" | sh
 ```
 
@@ -28,7 +20,7 @@ Run the temperature.sh script and see how many of cpu, cpu frequency, disk, and 
 /usr/local/sbin/temperature.sh all
 ```
 
-```
+```console
 cpu,host=pi4.example.com freq0=600
 cpu,host=pi4.example.com temp0=45.764
 gpu,host=pi4.example.com temp=46.2
@@ -39,6 +31,18 @@ The install script should have enabled those in telegraf.conf.
 ## Configure
 
 Test telegraf by running it as the telegraf user:
+
+### Configure FreeBSD
+
+```sh
+export TELEGRAF_CONF=/usr/local/etc/telegraf.conf
+```
+
+### Configure Linux
+
+```sh
+export TELEGRAF_CONF=/etc/telegraf/telegraf.conf
+```
 
 ```sh
 sudo -u telegraf telegraf --config $TELEGRAF_CONF --once --debug --test
