@@ -76,12 +76,26 @@ curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ### [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp)
 
 ```sh
-export NTP_REFCLOCKS=$(cat <<EO_NTP
+export NTP_REFCLOCKS=$(cat <<EO_NTP_NMEA
 server 127.127.20.0 minpoll 3 maxpoll 4 mode 88 prefer
-fudge 127.127.20.0 refid NMEA time2 0.048 minjitter 0.1
-EO_NTP
+fudge 127.127.20.0 refid NMEA time2 0.048 minjitter 0.05
+EO_NTP_NMEA
 )
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
+```
+
+Alternatively, using ntp's [GPSD-NG driver](https://www.ntp.org/documentation/drivers/driver46/) with gpsd:
+
+```sh
+export NTP_REFCLOCKS=$(cat <<EO_NTP_GPSD
+server 127.127.46.0 minpoll 3 maxpoll 4 mode 0 prefer
+fudge 127.127.46.0 refid NMEA time2 0.05 minjitter 0.05
+EO_NTP_GPSD
+)
+curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
+gpsd_devices="/dev/cuaU0"
+service gpsd restart
+service ntpd restart
 ```
 
 ## Observe

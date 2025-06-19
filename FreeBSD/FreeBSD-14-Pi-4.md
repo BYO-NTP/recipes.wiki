@@ -61,3 +61,4 @@ Pick and choose from the [FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeB
 
 - FreeBSD [14.3 download images](https://download.freebsd.org/releases/arm64/aarch64/ISO-IMAGES/14.3/)
 - [Linux/FreeBSD + DTS overlay](https://mywushublog.com/2020/04/stratum-1-raspberry-pi-time-server/)
+- git repo: [Raspberry Pi overlays](https://github.com/raspberrypi/firmware/tree/master/boot/overlays)

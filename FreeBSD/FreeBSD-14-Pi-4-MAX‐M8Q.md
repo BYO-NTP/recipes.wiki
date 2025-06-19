@@ -55,14 +55,14 @@ cp -p /usr/local/share/rpi-firmware/overlays/* /boot/efi/overlays/
 
 Load the `pps-gpio` overlay by adding this block to /boot/efi/config.txt in the `[all]` section:
 
-```
-dtparam=audio=off
-dtoverlay=disable-bt
-dtoverlay=disable-wifi
+```sh
+grep -q pps-gpio /boot/efi/config.txt || cat >> /boot/efi/config.txt <<EOF
 
 # Waveshare MAX-M8Q GNSS hat
 dtoverlay=pps-gpio,gpiopin=18
 enable_uart=1
+
+EOF
 ```
 
 Load the FreeBSD [gpsiopps](https://man.freebsd.org/cgi/man.cgi?query=gpiopps&apropos=0&sektion=0&manpath=NetBSD+10.1&arch=default&format=html) kernel module.

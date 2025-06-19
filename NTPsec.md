@@ -82,8 +82,10 @@ PYTHONARCHDIR=/usr/lib/python3/dist-packages
 
 - [NTPsec](https://www.ntpsec.org/)
   - [Miscellaneous Commands and Options](https://docs.ntpsec.org/latest/miscopt.html)
-  - [NMEA driver](https://docs.ntpsec.org/latest/driver_nmea.html)
-  - [PPS driver](https://docs.ntpsec.org/latest/driver_pps.html)
-  - [SHM driver](https://docs.ntpsec.org/latest/driver_shm.html)
+  - [Reference Clock Support](https://docs.ntpsec.org/latest/refclock.html)
+    - [NMEA driver](https://docs.ntpsec.org/latest/driver_nmea.html)
+    - [PPS driver](https://docs.ntpsec.org/latest/driver_pps.html)
+    - [SHM driver](https://docs.ntpsec.org/latest/driver_shm.html)
+    - [gpsd driver](https://docs.ntpsec.org/latest/driver_gpsd.html)
   - [PPSAPI Interface for Precision Time Signals](https://docs.ntpsec.org/latest/kernpps.html)
 - [NTP Pool Project](https://www.ntppool.org/en/use.html)
