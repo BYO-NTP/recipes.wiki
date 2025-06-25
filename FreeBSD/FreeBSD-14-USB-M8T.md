@@ -31,7 +31,6 @@ This tells us that FreeBSD recognized the USB adapter and [ucom](https://man.fre
 Get some data from it (Control-C to disconnect):
 
 ```sh
-stty -f /dev/cuaU0 raw 115200 cs8 clocal -cstopb
 cat /dev/cuaU0
 ```
 
@@ -61,7 +60,7 @@ Enable PPS on the UART CTS pin (to match the wiring, see [ucom](https://man.free
 
 ```sh
 sysctl hw.usb.ucom.pps_mode=1
-sysrc -f /boot/loader.conf hw.usb.ucom.pps_mode=1
+grep -q pps_mode /boot/loader.conf || echo 'hw.usb.ucom.pps_mode=1' >> /boot/loader.conf
 ```
 
 Create PPS devfs links for the NTP daemons:
