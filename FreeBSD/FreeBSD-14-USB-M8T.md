@@ -84,8 +84,8 @@ Each section heading is a link with many more details about installing, configur
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
-refclock SHM 0 refid NMEA offset 0.140 precision 0.02
-refclock PPS /dev/pps0 refid PPS lock NMEA trust poll 2
+refclock SHM 0         refid NMEA offset 0.140 precision 0.02 poll 2
+refclock PPS /dev/pps0 refid PPS  offset 0.1   precision 5e-6 poll 2 lock NMEA trust
 EO_CHRONY
 )
 curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
@@ -96,7 +96,7 @@ curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
 refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.135 prefer mode 8 baud 115200
-refclock pps  refid PPS  minpoll 1 maxpoll 2 time1 0.101 prefer
+refclock pps  refid PPS  minpoll 1 maxpoll 2 time1 0.1 prefer
 EO_NTPSEC
 )
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
@@ -106,7 +106,7 @@ Alternatively, using the [GPSD JSON driver](https://docs.ntpsec.org/latest/drive
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
-refclock gpsd unit 0   refid NMEA minpoll 3 maxpoll 4 time2 0.068
+refclock gpsd unit 0   refid NMEA minpoll 3 maxpoll 4 time2 0.1
 refclock gpsd unit 128 refid PPS  minpoll 1 maxpoll 2 time1 0.000004 flag1 1 prefer
 EO_NTPSEC
 )

@@ -97,22 +97,24 @@ curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
-refclock nmea refid NMEA minpoll 3 maxpoll 5 time2 0.125 prefer mode 8 baud 115200
+refclock nmea refid NMEA minpoll 3 maxpoll 5 time2 0.07 prefer mode 8 baud 115200
 refclock pps  refid PPS  minpoll 3 maxpoll 4
 EO_NTPSEC
 )
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```
 
+Note: for pi5, `time2 0.06` worked better.
+
 ### [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP
-server 127.127.20.0 minpoll 3 maxpoll 6 mode 88
-fudge  127.127.20.0 refid NMEA time2 0.115 minjitter 0.003
+server 127.127.20.0 minpoll 3 maxpoll 6 mode 88 prefer
+fudge  127.127.20.0 refid NMEA time2 0.07 minjitter 0.02
 
 server 127.127.22.0 minpoll 3 maxpoll 4 prefer
-fudge  127.127.22.0 refid PPS
+fudge  127.127.22.0 refid PPS minjitter 0.005
 EO_NTP
 )
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh

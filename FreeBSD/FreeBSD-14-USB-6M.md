@@ -62,7 +62,7 @@ Enable PPS on the UART CTS pin (to match the wiring, see [ucom](https://man.free
 
 ```sh
 sysctl hw.usb.ucom.pps_mode=1
-sysrc -f /boot/loader.conf hw.usb.ucom.pps_mode=1
+grep -q pps_mode /boot/loader.conf || echo 'hw.usb.ucom.pps_mode=1' >> /boot/loader.conf
 ```
 
 Create `/dev/pps0` for the NTP daemons using [devfs](https://man.freebsd.org/cgi/man.cgi?devfs) links:

@@ -62,7 +62,7 @@ Note: on the pi4, I needed `offset -0.009`
 
 ### [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec)
 
-When used with USB connected GNSS, the `gpsd` driver typically increases precision by a decimal place, so it's the default here:
+When used with USB connected GNSS, the [gpsd](https://docs.ntpsec.org/latest/driver_gpsd.html) driver typically increases precision by a decimal place, so it's the default here:
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
