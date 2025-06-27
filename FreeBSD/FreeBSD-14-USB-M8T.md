@@ -105,10 +105,10 @@ curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 Alternatively, using the [GPSD JSON driver](https://docs.ntpsec.org/latest/driver_gpsd.html):
 
 ```sh
-export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
-refclock gpsd unit 0   refid NMEA minpoll 3 maxpoll 4 time2 0.1
-refclock gpsd unit 128 refid PPS  minpoll 1 maxpoll 2 time1 0.000004 flag1 1 prefer
-EO_NTPSEC
+export NTP_REFCLOCKS=$(cat <<EO_NTPSEC_GPSD
+refclock gpsd unit 0   refid NMEA minpoll 3 maxpoll 4 time2 0.1 prefer
+refclock gpsd unit 128 refid PPS  minpoll 1 maxpoll 2 time1 0.0 flag1 1
+EO_NTPSEC_GPSD
 )
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```
@@ -118,10 +118,10 @@ curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP
 server 127.127.20.0 minpoll 3 maxpoll 4 mode 88 prefer
-fudge  127.127.20.0 refid NMEA time2 0.134 minjitter 0.3
+fudge  127.127.20.0 refid NMEA time2 0.134 minjitter 0.3 mindist 0.1
 
 server 127.127.22.0 minpoll 3 maxpoll 4
-fudge  127.127.22.0 refid PPS time1 0.1 minjitter 0.005
+fudge  127.127.22.0 refid PPS time1 0.1 minjitter 0.02
 EO_NTP
 )
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
@@ -151,8 +151,7 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 
 ## References
 
-- FreeBSD wiki [USB/Peripheral/Serial](https://wiki.freebsd.org/USB/Peripherals/Serial)
-- FreeBSD man page [uftdi](https://man.freebsd.org/cgi/man.cgi?query=uftdi)
+- [usb](https://github.com/BYO-NTP/recipes/wiki/usb)
 - ntpq, [ntp](https://www.ntp.org/documentation/4.2.8-series/ntpq/), [ntpsec](https://docs.ntpsec.org/latest/ntpq.html)
 - ntp, [Configuring NMEA Refclocks NEO-M8T](https://support.ntp.org/Support/ConfiguringNMEARefclocks#A_181BLOX_NEO_45M8T)
 - Austins Nerdy Things - [Revisiting Microsecond Accurate NTP](https://austinsnerdythings.com/2025/02/14/revisiting-microsecond-accurate-ntp-for-raspberry-pi-with-gps-pps-in-2025/)
@@ -173,11 +172,9 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 
 ### Assembly
 
-Since the Larkbox X has no serial ports, add one with a USB to TTL serial adapter.
+Since the Larkbox X has no serial ports, add one with a USB to TTL serial adapter. See the [USB](https://github.com/BYO-NTP/recipes/wiki/usb) page for tips and more info.
 
 The Huawei GPS module has a LEA-M8T chip which supports GPS, Galileo, Beidou, and GLONASS. In the PNW, I regularly get simultaneous 3D fixes from both GPS and Galileo satnav systems.
-
-There's a flood of the USB to TTL serial adapters available for ~ $15. Most will work with FreeBSD if they have a FTDI or Silicon Labs USB chip. Sadly, they are all USB 2.0. I've been unable to locate one with a USB 3.0 chip, which would decrease the USB latency.
 
 This photo shows the pinouts on the board. Note that you MUST cross the TxD and RxD pins. If the module isn't spewing data, check that the pins are reversed.
 
@@ -193,7 +190,7 @@ And this photo shows it all wired up:
 
 chrony
 
-<a href="https://byo-ntp.github.io/img/WD22UGRC/larkbox-bsd-m8t-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/larkbox-bsd-m8t-chrony.png"></a>
+<a href="https://byo-ntp.github.io/img/WD22UGRC/pi5-bsd-m8t-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi5-bsd-m8t-chrony.png"></a>
 
 NTPsec
 

@@ -59,23 +59,19 @@ make install clean
 
 ### Linux build from source
 
-Current state: FUBAR. After installing the newer NTPsec, it won't work with ntpq due to the python library version mismatches. Which is dreadfully difficult if you want to:
-
-- build NTPsec with the gpsd JSON driver. 😮‍💨
-- build NTPsec newer than 1.2.2 (2022-12-28) in 2025
+Useful to build NTPsec with the gpsd refclock, or to build a version newer than Debian 12's v1.2.2, released in 2022-12-28.
 
 ```sh
+apt install -y git
 git clone --depth=1 https://github.com/ntpsec/ntpsec.git
 cd ntpsec
-./waf configure --prefix=/usr
+export PYTHONPATH=/usr/local/lib/python3.11/site-packages
+./buildprep
+./waf configure --refclock=local,nmea,pps,shm,gpsd \
+    --pythondir=/usr/local/lib/python3.11/dist-packages \
+    --pythonarchdir=/usr/local/lib/python3.11/dist-packages
 ./waf build
 ./waf install
-
-PYTHONPATH=/usr/lib/python3/dist-packages
-PYTHONARCHDIR=/usr/lib/python3/dist-packages
-
---pythondir=/usr/lib/python3.11/dist-packages \
---pythonarchdir=/usr/lib/python3.11/dist-packages
 ```
 
 ## References

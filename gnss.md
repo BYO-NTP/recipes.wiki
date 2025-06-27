@@ -4,28 +4,29 @@
 
 - configure your GNSS receiver to speak at 115200 baud.
   - unless using an ancient server, ignore the warnings about ntp overflow
-  - use `gpsd --passive` to prevent [gpsd](https://github.com/BYO-NTP/recipes/wiki/gpsd) from changing your settings, including a reset to 9600 baud
+  - use `gpsd --passive` to prevent [gpsd](https://github.com/BYO-NTP/recipes/wiki/gpsd) from changing your settings, like switching off NMEA output or resetting the baud to 9600.
 - if you can, configure the GNSS to only send necessary messages:
-  - with chrony + gpsd, at least RMC & ZDA messages
-  - for ntp or NTPsec, just ZDA
-  - the rest are fun and interesting, but don't improve timekeeping
-- if it's a u-blox that ends with T (🎉), perform a Time Survey In.
+  - with chrony + gpsd, at least `RMC` & `ZDA` messages
+  - for ntp or NTPsec, just `ZDA`
+  - `GSV` is fun and interesting with cgps, but doesn't improve timekeeping
+- for a u-blox that ends with T (🎉), perform a Time Survey In.
 - enable the constellations optimal for your part of the world.
-  - I've enabled GPS and Galileo as they work well for me in the PNW.
+  - newer constellations are better than older (GLONASS) ones
+  - I've enabled GPS, Galileo, and Beidou
 - UTC is nearly always the correct answer.
-  - particularly: timepulse alignment
-- Check the antenna cable delays. My $12 [Bingfu antenna](https://www.amazon.com/dp/B083D59N55)'s uses RG178 cable which is ~5 ns/m. The default antenna delay in my gen 6, 7, and 8 u-blox modules was 50ns, much too high for ~3 meter cables.
+- Check the antenna cable delays. My half dozen antenna all have ~3 meters of RG178 cable which is ~5 ns/m. The default antenna delay in my gen 6, 7, and 8 u-blox modules was 50ns, far too high.
 - save your settings to the device!
-  - if your device won't save your settings, look at [gpsctl](https://github.com/BYO-NTP/recipes/wiki/gpsctl)
-- u-blox 6th gen struggles to maintain a fix
-  - In my basement lab, where the 7th and 8th gen modules never lose their fix with a cheap 30 dB antenna
-  - the 6M struggles with a 28, 30, 38, and 40dB antenna. (see [PPS loss](#PPS-loss)) below.
-  - sees many fewer GPS satellites
+  - if your device won't save your settings, linux users can use [gpsctl](https://github.com/BYO-NTP/recipes/wiki/gpsctl)
+  - gpsd without `--passive` will autoconfigure your GNSS
+- u-blox 6M gen struggles to maintain a fix, see [6M](#6M) below.
 
 #### u-blox settings
 
 - GNSS
   - GPS, BeiDou, Galileo
+- ITFM
+  - Antenna Type: 2
+  - [x] enable jamming/interference monitor
 - Messages (only)
   - chrony: RMC & ZDA
   - ntp/NTPsec: ZDA
@@ -58,11 +59,11 @@ This site defines accuracy as the most inaccurate reading measured during a 12 h
 
 ### PPS loss
 
-This is how NTPsec handles the loss of PPS sync (GPS fix) from a u-blox 6M.
+This is how NTPsec handles the loss of PPS sync (GPS fix) from a u-blox 6M:
 
 <img src="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-sec-pps.png">
 
-Not good! When faced with a weak module or weak radio signals, I've had better luck switching to NTPsec's `gpsd` driver.
+Not good! When faced with a weak module or weak radio signals, I've had better luck switching to NTPsec's `gpsd` driver or Chrony (which also uses gpsd).
 
 ## u-blox GNSS receivers
 
@@ -72,3 +73,15 @@ Not good! When faced with a weak module or weak radio signals, I've had better l
 - M9: GPS, GLONASS, Galileo, Beidou, 96 channels, 4 simultaneous
 - M10: low-power M9
 - F9, F10: dual frequency, 184 channels, active antenna only
+
+### LEA-M8T
+
+When the M8T is first plugged in, the NMEA time is offset by a full second. Within a half hour of starting, that 1 second offset disappears.
+
+### 6M
+
+This GPS chip is rather insenstive and cares more than usual about the external antenna. I have 6 active GPS antennas that all work well with the 7 and 8 series. The 6M regularly loses its fix when paired with every antenna except the $11 [Bingfu](https://www.amazon.com/dp/B083D59N55).
+
+- In my basement lab, where the 7th and 8th gen modules never lose their fix with a cheap 30 dB antenna
+- the 6M struggles with a 28, 30, 38, and 40dB antenna. (see [PPS loss](#PPS-loss)) below.
+- sees many fewer GPS satellites

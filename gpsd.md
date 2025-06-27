@@ -22,6 +22,14 @@ service gpsd start
 ipcs -m # shows the shared memory segments
 ```
 
+Build from source:
+
+```sh
+cd /usr/ports/astro/gpsd
+pkg install -y pkgconf portconfig scons-py311
+make install clean
+```
+
 #### Pi OS
 
 ```sh

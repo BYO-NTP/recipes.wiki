@@ -104,6 +104,17 @@ EO_NTPSEC
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```
 
+or with gpsd:
+
+```sh
+export NTP_REFCLOCKS=$(cat <<EO_NTPSEC_GPSD
+refclock gpsd unit 0 refid NMEA minpoll 3 maxpoll 4 time2 0.068 prefer
+refclock pps         refid PPS  minpoll 1 maxpoll 2 time1 0.0
+EO_NTPSEC_GPSD
+)
+curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
+```
+
 Note: for pi5, `time2 0.06` worked better.
 
 ### [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp)

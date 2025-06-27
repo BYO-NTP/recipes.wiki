@@ -26,7 +26,7 @@ uftdi0 on uhub2
 uftdi0: <FTDI FT232R USB UART, class 0/0, rev 2.00/6.00, addr 6> on usbus1
 ```
 
-FreeBSD has recognized the USB adapter and [ucom](https://man.freebsd.org/cgi/man.cgi?query=ucom&sektion=4&format=html) has connected the serial port to the system.
+FreeBSD has recognized the USB device, the [uftdi](https://man.freebsd.org/cgi/man.cgi?query=uftdi&sektion=4&format=html) driver has configured it, and [ucom](https://man.freebsd.org/cgi/man.cgi?query=ucom&sektion=4&format=html) presents it as a tty.
 
 Get some data from it (Control-C to disconnect):
 
@@ -151,8 +151,7 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 
 ## References
 
-- FreeBSD wiki [USB/Peripheral/Serial](https://wiki.freebsd.org/USB/Peripherals/Serial)
-- FreeBSD man pages: [uftdi](https://man.freebsd.org/cgi/man.cgi?query=uftdi), [ucom](https://man.freebsd.org/cgi/man.cgi?query=ucom&sektion=4&format=html)
+- [usb](https://github.com/BYO-NTP/recipes/wiki/usb)
 - ntpq, [ntp](https://www.ntp.org/documentation/4.2.8-series/ntpq/), [ntpsec](https://docs.ntpsec.org/latest/ntpq.html)
 - Sven Reifschneider, [High Precision Time with GPS on Pi](https://reifschneider.digital/blog/high-precision-time-gps-raspberry-pi-ntp)
 - [GNSS](https://github.com/BYO-NTP/recipes/wiki/gnss)
@@ -168,14 +167,11 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 | F-F Breadboard Jumper wires | [Amzn](https://www.amazon.com/EDGELEC-Breadboard-1pin-1pin-Connector-Multicolored/dp/B07GD312VG) | $7 |
 | **Total** |      | **$36** |
 
-
 ### Assembly
 
-Since modern mini PCs have no serial ports, add one with a USB to TTL serial adapter.
+Since modern mini PCs have no serial ports, add one with a USB to TTL serial adapter. See the [USB](https://github.com/BYO-NTP/recipes/wiki/usb) page for tips and more info.
 
-There's a flood of the USB to TTL serial adapters available for ~ $15. Most will work with FreeBSD if they have a FTDI or Silicon Labs USB chip. See the wiki page in the [references](#References) section above for more. Sadly, they are all USB 2.0. A USB 3.0 chip could decrease the USB latency.
-
-![NEO-6M-assembly](https://byo-ntp.github.io/img/NEO-6M/neo-6m-assembly.jpeg)
+![USB-6M-assembly](https://byo-ntp.github.io/img/NEO-6M/usb-6m-assembly.jpeg)
 
 ## Performance
 

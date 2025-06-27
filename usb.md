@@ -1,5 +1,18 @@
 
+There's a flood of the USB to TTL serial adapters available for < $15. In my experience, the modules with FTDI chips work well everywhere. See the [FreeBSD USB wiki page](https://wiki.freebsd.org/USB/Peripherals/Serial) for more.
+
+Sadly, all the USB adapters are USB 2.0. A USB 3.0 chip could decrease the USB latency.
+
+The Silicon Labs CP2102 I purchased has been more fiddly, likely due to bugs in FreeBSD's uslcom driver. I have yet to get PPS output using it or the SL chips included on the 6M, 7, and M8Q boards.
+
 ## References
 
 - USB 2 latency: ~125 us (0.000125 s), USB 3 ~ 30 us (0.000030 s)
 - [GPS PPS over USB](https://kloppenborg.net/blog/gps-pps-over-usb/)
+- FreeBSD wiki [USB/Peripheral/Serial](https://wiki.freebsd.org/USB/Peripherals/Serial)
+- FreeBSD man pages: [uftdi](https://man.freebsd.org/cgi/man.cgi?query=uftdi), [ucom](https://man.freebsd.org/cgi/man.cgi?query=ucom&sektion=4&format=html), [uslcom](https://man.freebsd.org/cgi/man.cgi?query=uslcom&sektion=4&apropos=0&manpath=FreeBSD+14.3-RELEASE+and+Ports)
+- FreeBSD uslcom issues:
+  - [USB: uslcom/CP2102 UART and serial communications problem](https://forums.freebsd.org/threads/usb-uslcom-cp2102-uart-and-serial-communications-problem.91128/#post-630325)
+  - [Quest for GPS](https://forums.freebsd.org/threads/quest-for-gps.80971/)
+  - [Bug 255143: uslcom: Garbled output](https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=255143)
+  - [Bug 278716 - uslcom(4) serial driver w/FreeBSD > 13.2](https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=278716)

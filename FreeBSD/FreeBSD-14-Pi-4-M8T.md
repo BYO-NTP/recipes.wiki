@@ -184,11 +184,7 @@ Pins: 1 ANT 3V3, 2 3V3/VCC, 3 TXD, 4 NC, 5 RXD, 6 TP1/1PPS, 7 NC TP2, 8 GND
 
 Click photos to embiggen.
 
-Here it's wired to a USB adapter:
-
-<a href="https://byo-ntp.github.io/img/WD22UGRC/Huawei-WD22UGRC-assembled.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/Huawei-WD22UGRC-assembled.jpeg" width="400px"></a>
-
-Here it's wired to the Pi GPIO:
+Wired to the Pi 5 GPIO (identical wiring as Pi 4):
 
 <a href="https://byo-ntp.github.io/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg" width="400px"></a>
 
