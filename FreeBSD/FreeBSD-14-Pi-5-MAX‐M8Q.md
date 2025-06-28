@@ -105,16 +105,16 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 
 Regrettably not pictured, the USB cable running from the GNSS HAT to the Pi.
 
-<a href="https://byo-ntp.github.io/img/MAX-M8Q/pi5-ws-m8q-assembly.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi5-ws-m8q-assembly.jpeg" width="500" alt="Pi 4 with Waveshare MAX-M8Q hat assembled"></a>
+<a href="https://byo-ntp.github.io/img/MAX-M8Q/pi5-ws-m8q-assembly.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi5-ws-m8q-assembly.jpeg" width="600px" alt="Pi 4 with Waveshare MAX-M8Q hat assembled"></a>
 
 ## Performance
 
 NTPsec
 
-<a href="https://byo-ntp.github.io/img/MAX-M8Q/pi5-bsd-m8q-sec-gpsd.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi5-bsd-m8q-sec-gpsd.png" width="700px"></a>
+<a href="https://byo-ntp.github.io/img/MAX-M8Q/pi5-bsd-m8q-sec-gpsd.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi5-bsd-m8q-sec-gpsd.png" width="600px"></a>
 
 Note that the NTPsec performance would be just as bad as the ntp results below were it not for switching to the `gpsd` driver.
 
 ntp
 
-<a href="https://byo-ntp.github.io/img/MAX-M8Q/pi5-bsd-m8q-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi5-bsd-m8q-ntp.png" width="700px"></a>
+<a href="https://byo-ntp.github.io/img/MAX-M8Q/pi5-bsd-m8q-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi5-bsd-m8q-ntp.png" width="600px"></a>

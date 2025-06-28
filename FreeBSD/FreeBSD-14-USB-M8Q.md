@@ -112,7 +112,7 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 
 The built-in Silicon Labs USB adapter registers and enables NMEA communication but it does not expose PPS. Reading through the [M8Q schematic](https://files.waveshare.com/upload/e/e0/MAX-M8Q_GNSS_HAT_Sch.pdf) makes me believe that the PPS signal isn't wired to the USB adapter at all. Here I've wired the HAT to a $2 [FTDI USB to serial TTL adapter](https://www.aliexpress.us/item/3256805963737109.html). Note: the HAT doesn't power up without the 5V connected.
 
-<a href="https://byo-ntp.github.io/img/MAX-M8Q/usb-m8q-assembly.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/usb-m8q-assembly.jpeg" width="500" alt="USB adapter with Waveshare MAX-M8Q hat assembled"></a>
+<a href="https://byo-ntp.github.io/img/MAX-M8Q/usb-m8q-assembly.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/usb-m8q-assembly.jpeg" width="500px" alt="USB adapter with Waveshare MAX-M8Q hat assembled"></a>
 
 ## Performance
 

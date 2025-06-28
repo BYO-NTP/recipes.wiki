@@ -158,12 +158,12 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 
 Chrony
 
-<a href="https://byo-ntp.github.io/img/NEO-6M/pi5-bsd-6m-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/pi5-bsd-6m-chrony.png" width="500px"></a>
+<a href="https://byo-ntp.github.io/img/NEO-6M/pi5-bsd-6m-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/pi5-bsd-6m-chrony.png" width="600px"></a>
 
 NTPsec
 
-<a href="https://byo-ntp.github.io/img/NEO-6M/pi5-bsd-6m-sec-gpsd.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/pi5-bsd-6m-sec-gpsd.png" width="500px"></a>
+<a href="https://byo-ntp.github.io/img/NEO-6M/pi5-bsd-6m-sec-gpsd.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/pi5-bsd-6m-sec-gpsd.png" width="600px"></a>
 
 ntp
 
-<a href="https://byo-ntp.github.io/img/NEO-6M/pi5-pios-6m-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/pi5-pios-6m-ntp.png" width="500px"></a>
+<a href="https://byo-ntp.github.io/img/NEO-6M/pi5-pios-6m-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/pi5-pios-6m-ntp.png" width="600px"></a>

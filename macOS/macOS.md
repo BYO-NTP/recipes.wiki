@@ -2,11 +2,11 @@
 
 1. macOS has no PPS support, so +/- a few ms is as good as we can get with a refclock.
 2. there's no [udev](https://en.wikipedia.org/wiki/Udev) or [devfs](https://man.freebsd.org/cgi/man.cgi?devfs) equivalent on macOS, so ntp drivers such as [NMEA](https://www.ntp.org/documentation/drivers/driver20/) and [GPSD-NG](https://www.ntp.org/documentation/drivers/driver46/) that have hard coded paths to /dev/gps0 don't work.
-3. NTPsec has improved that by adding a `path` option, so it has more refclock options available. I can think of no reason to prefer the legacy ntp over NTPsec.
+3. [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec) has improved that by adding a `path` option, so it has more refclock options available. I can think of no reason to prefer the legacy ntp over NTPsec.
 
 ## 1. Configure the GNSS
 
-If it doesn't already have a USB port, wire the GNSS to a [USB](https://github.com/BYO-NTP/recipes/wiki/usb) to serial TTL adapter. Connect the assembly to a Windows computer with u-blox u-center installed. I do this by running Windows under VMware Fusion. Configure the GNSS per the recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
+If it doesn't already have a USB port, wire the GNSS to a [USB](https://github.com/BYO-NTP/recipes/wiki/usb) to serial TTL adapter. Connect the assembly to a Windows computer with u-blox u-center installed. I run Windows under VMware Fusion and it works well. Configure the GNSS per the recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
 
 ## 2. Install a NTP daemon
 
@@ -20,7 +20,7 @@ EO_NTPSEC_NMEA
 curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sudo -E sh
 ```
 
-NTPsec, using the [NMEA]https://docs.ntpsec.org/latest/driver_nmea.html) driver:
+NTPsec, using the [NMEA](https://docs.ntpsec.org/latest/driver_nmea.html) driver:
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC_NMEA
@@ -30,7 +30,7 @@ EO_NTPSEC_NMEA
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sudo -E sh
 ```
 
-NTPsec, using [gpsd](https://gpsd.io) and the [SHM](https://docs.ntpsec.org/latest/driver_shm.html) driver:
+NTPsec, using [gpsd](https://github.com/BYO-NTP/recipes/wiki/gpsd) and the [SHM](https://docs.ntpsec.org/latest/driver_shm.html) driver:
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC_SHM
@@ -40,7 +40,7 @@ EO_NTPSEC_SHM
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sudo -E sh
 ```
 
-NTPsec, using [gpsd](https://gpsd.io) and the [gpsd JSON](https://docs.ntpsec.org/latest/driver_gpsd.html) driver:
+NTPsec, using [gpsd](https://github.com/BYO-NTP/recipes/wiki/gpsd) and the [gpsd JSON](https://docs.ntpsec.org/latest/driver_gpsd.html) driver:
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC_JSON
@@ -50,7 +50,7 @@ EO_NTPSEC_JSON
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sudo -E sh
 ```
 
-ntp, using [gpsd](https://gpsd.io) via the [SHM](https://www.ntp.org/documentation/drivers/driver28/) driver.
+ntp, using [gpsd](https://github.com/BYO-NTP/recipes/wiki/gpsd) via the [SHM](https://www.ntp.org/documentation/drivers/driver28/) driver.
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP
@@ -74,16 +74,16 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sudo -E sh
 
 Chrony
 
-<a href="https://byo-ntp.github.io/img/NEO-7M/m3-mac-7m-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/m3-mac-7m-chrony.png" width="500px"></a>
+<a href="https://byo-ntp.github.io/img/NEO-7M/m3-mac-7m-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/m3-mac-7m-chrony.png" width="600px"></a>
 
 NTPsec, NMEA
 
-<a href="https://byo-ntp.github.io/img/NEO-7M/m3-mac-7m-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/m3-mac-7m-sec.png" width="500px"></a>
+<a href="https://byo-ntp.github.io/img/NEO-7M/m3-mac-7m-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/m3-mac-7m-sec.png" width="600px"></a>
 
 NTPsec, GPSD
 
-<a href="https://byo-ntp.github.io/img/NEO-7M/m3-mac-7m-sec-gpsd.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/m3-mac-7m-sec-gpsd.png" width="500px"></a>
+<a href="https://byo-ntp.github.io/img/NEO-7M/m3-mac-7m-sec-gpsd.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/m3-mac-7m-sec-gpsd.png" width="600px"></a>
 
 ntp
 
-<a href="https://byo-ntp.github.io/img/NEO-7M/m3-mac-7m-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/m3-mac-7m-ntp.png" width="500px"></a>
+<a href="https://byo-ntp.github.io/img/NEO-7M/m3-mac-7m-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/m3-mac-7m-ntp.png" width="600px"></a>
