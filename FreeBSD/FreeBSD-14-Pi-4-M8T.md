@@ -1,6 +1,6 @@
 | date |  server  |  os  | gnss | daemon | 🎯 | 🗣️ |
-| ---- | :------: | :--: | :--: | :----: | -- | -- |
-| 2025-05 | Raspberry Pi 4 | FreeBSD<br>14 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony<br>NTPsec<br>ntp | 1.41 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/10) |
+| ---- | :------: | :--: | :--: | :----: | -: | -- |
+| 2025-05 | Raspberry Pi 4 | FreeBSD<br>14 | Huawei WD22UGRC<br>u-blox LEA-M8T | chrony<br>NTPsec<br>ntp | 1.4 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/10) |
 
 ## 1. Install OS
 

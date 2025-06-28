@@ -1,10 +1,10 @@
 | date | server |  os | gnss | daemon | 🎯 | 🗣️ |
-| ---- | :----: | :-: | :--: | :----: | -- | -- |
-| 2025-06 | Pi 5<br>Larkbox X | FreeBSD<br>14 | Waveshare MAX-M8Q | chrony<br>NTPsec<br>ntp | 2 ms<br> 0.2 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/1) |
+| ---- | :----: | :-: | :--: | :----: | -: | -- |
+| 2025-06 | Pi 5<br>Larkbox X | FreeBSD<br>14 | Waveshare MAX-M8Q | chrony<br>NTPsec<br>ntp | 1.9 µs<br>64.0 µs<br> ?.0 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/1) |
 
-## 0. Notes
+## Notes
 
-The Waveshare HAT works great on the Pi 4/5 with Pi OS. Here it connects via USB, which works everywhere else.
+The Waveshare HAT works best on the [Pi 4/5 with Pi OS](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-M8Q) and the [Pi 4 with FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4-MAX%E2%80%90M8Q). Here it connects via USB, which works everywhere else.
 
 ## 1. Install OS
 
@@ -33,7 +33,7 @@ echo 'link    cuaU0 gps0' >> /etc/devfs.conf
 service devfs restart
 ```
 
-Verify the USB serial adapter
+Verify the USB serial adapter:
 
 ```sh
 usbconfig | grep -i uart
@@ -118,12 +118,12 @@ The built-in Silicon Labs USB adapter registers and enables NMEA communication b
 
 Chrony
 
-<a href="https://byo-ntp.github.io/img/MAX-M8Q/usb-bsd-m8q-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/usb-bsd-m8q-chrony.png" width="600px"></a>
+<a href="https://byo-ntp.github.io/img/MAX-M8Q/larkbox-bsd-m8q-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/larkbox-bsd-m8q-chrony.png" width="600px"></a>
 
 NTPsec
 
-<a href="https://byo-ntp.github.io/img/MAX-M8Q/usb-bsd-m8q-sec-gpsd.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/usb-bsd-m8q-sec-gpsd.png" width="600px"></a>
+<a href="https://byo-ntp.github.io/img/MAX-M8Q/pi5-bsd-m8q-sec-gpsd.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi5-bsd-m8q-sec-gpsd.png" width="600px"></a>
 
 ntp
 
-<a href="https://byo-ntp.github.io/img/MAX-M8Q/usb-bsd-m8q-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/usb-bsd-m8q-ntp.png" width="600px"></a>
+<a href="https://byo-ntp.github.io/img/MAX-M8Q/pi5-bsd-m8q-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi5-bsd-m8q-ntp.png" width="600px"></a>

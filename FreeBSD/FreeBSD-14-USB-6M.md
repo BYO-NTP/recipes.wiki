@@ -1,6 +1,6 @@
 | date |  server  |  os  | gnss | daemon | 🎯 | 🗣️ |
-| ---- | :------: | :--: | ---- | :----: | -- | -- |
-| 2025-06 | Chuwi Larkbox X<br>Raspberry Pi 4<br>Raspberry Pi 5 | FreeBSD<br>14 | u-blox NEO-6M | chrony<BR>NTPsec<BR>ntp | 19 µs | [link](https://github.com/orgs/BYO-NTP/discussions/14)
+| ---- | :------: | :--: | ---- | :----: | -: | -- |
+| 2025-06 | Chuwi Larkbox X<br>Raspberry Pi 4<br>Raspberry Pi 5 | FreeBSD<br>14 | u-blox NEO-6M | chrony<BR>NTPsec<BR>ntp | 4.5 µs<br>15 µs<br>25 µs | [link](https://github.com/orgs/BYO-NTP/discussions/14)
 
 ## 1. Install OS
 

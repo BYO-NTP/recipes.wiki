@@ -1,6 +1,6 @@
 | date |  server  |  os  | gnss | daemon | 🎯 | 🗣️ |
-| ---- | :------: | :--: | :--: | :----: | -- | -- |
-| 2025-05 | Raspberry Pi 4<br>Raspberry Pi 5<br>Chuwi Larkbox X | FreeBSD<br>14 | Stratux VK-162<br>u-blox 7 | chrony<br>NTPsec<br>ntp | 3 ms<br>3 ms<br>7 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/9)<br>[discuss](https://github.com/orgs/BYO-NTP/discussions/9)<br>[discuss](https://github.com/orgs/BYO-NTP/discussions/7) |
+| ---- | :------: | :--: | :--: | :----: | -: | -- |
+| 2025-05 | Raspberry Pi 4<br>Raspberry Pi 5<br>Chuwi Larkbox X | FreeBSD<br>14 | Stratux VK-162<br>u-blox 7 | chrony<br>NTPsec<br>ntp | 2 ms<br>3 ms<br>5 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/9)<br>[discuss](https://github.com/orgs/BYO-NTP/discussions/9)<br>[discuss](https://github.com/orgs/BYO-NTP/discussions/7) |
 
 ## 1. Install OS
 
