@@ -74,11 +74,15 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sudo -E sh
 
 Chrony
 
-<a href="https://byo-ntp.github.io/img/NEO-7M/m3-mac-m7-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/m3-mac-m7-chrony.png" width="500px"></a>
+<a href="https://byo-ntp.github.io/img/NEO-7M/m3-mac-7m-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/m3-mac-7m-chrony.png" width="500px"></a>
 
-NTPsec
+NTPsec, NMEA
 
-<a href="https://byo-ntp.github.io/img/NEO-7M/m3-mac-m7-sec-gpsd.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/m3-mac-m7-sec-gpsd.png" width="500px"></a>
+<a href="https://byo-ntp.github.io/img/NEO-7M/m3-mac-7m-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/m3-mac-7m-sec.png" width="500px"></a>
+
+NTPsec, GPSD
+
+<a href="https://byo-ntp.github.io/img/NEO-7M/m3-mac-7m-sec-gpsd.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/m3-mac-7m-sec-gpsd.png" width="500px"></a>
 
 ntp
 
