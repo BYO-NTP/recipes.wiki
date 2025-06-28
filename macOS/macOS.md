@@ -1,11 +1,14 @@
 ## Notes
 
-1. macOS has no PPS support, so +/- a few ms is as good as you can get with a refclock.
-2. there's no [udev](https://en.wikipedia.org/wiki/Udev) or [devfs](https://man.freebsd.org/cgi/man.cgi?devfs) equivalent on macOS, so ntp drivers such as [NMEA](https://www.ntp.org/documentation/drivers/driver20/) and [GPSD-NG](https://www.ntp.org/documentation/drivers/driver46/) that have hard coded paths to /dev/gps0 won't work.
-3. NTPsec has improved that by adding a `path` option, so it has more refclock options available. I can find no reason to prefer the legacy ntp over NTPsec.
+1. macOS has no PPS support, so +/- a few ms is as good as we can get with a refclock.
+2. there's no [udev](https://en.wikipedia.org/wiki/Udev) or [devfs](https://man.freebsd.org/cgi/man.cgi?devfs) equivalent on macOS, so ntp drivers such as [NMEA](https://www.ntp.org/documentation/drivers/driver20/) and [GPSD-NG](https://www.ntp.org/documentation/drivers/driver46/) that have hard coded paths to /dev/gps0 don't work.
+3. NTPsec has improved that by adding a `path` option, so it has more refclock options available. I can think of no reason to prefer the legacy ntp over NTPsec.
 
+## 1. Configure the GNSS
 
-## Install a NTP daemon
+If it doesn't already have a USB port, wire the GNSS to a [USB](https://github.com/BYO-NTP/recipes/wiki/usb) to serial TTL adapter. Connect the assembly to a Windows computer with u-blox u-center installed. I do this by running Windows under VMware Fusion. Configure the GNSS per the recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
+
+## 2. Install a NTP daemon
 
 Chrony
 

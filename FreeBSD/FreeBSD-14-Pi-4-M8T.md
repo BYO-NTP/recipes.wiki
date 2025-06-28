@@ -8,7 +8,7 @@
 
 **1.2** Install [a silent u-boot](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-u-boot-silent)
 
-## 2. Configure the WD22UGRC
+## 2. Configure the GNSS
 
 **2.1** Wire the WD22UGRC to a USB to serial TTL adapter. Connect the assembly to a Windows computer with u-blox u-center installed. Configure the LEA-M8T per the recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
 
