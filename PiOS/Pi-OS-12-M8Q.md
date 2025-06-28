@@ -156,4 +156,4 @@ NTPsec
 
 ntp
 
-<a href="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntpsec.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntpsec.png" width="700px"></a>
+<a href="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-sec.png" width="700px"></a>
