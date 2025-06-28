@@ -4,13 +4,13 @@
 
 ## 1. Install OS
 
-Instructions for [Pi 4](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-4) or [Pi 5](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-5)
+Instructions to install Pi OS 12 on [Pi 4](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-4) or [Pi 5](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-5)
 
 ## 2. Configure the GNSS
 
 Configure the jumpers on the HAT to `A` mode and plug a USB cable into the HAT and a Windows computer with u-blox u-center installed. Configure the GNSS per the recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
 
-## 3. Configure UART
+## 3. Configure the UART
 
 Liberate the serial port from the console:
 
@@ -47,7 +47,7 @@ EOWV
 reboot
 ```
 
-Verify the PPS module loaded:
+Verify that the PPS module loaded:
 
 ```sh
 lsmod | grep pps
@@ -74,6 +74,8 @@ source 0 - assert 1747026176.000000660, sequence: 4757 - clear  1747023968.10002
 
 Hooray!
 
+If the GNSS hasn't got a fix yet, you may need to wait up to 20 minutes before you get PPS output.
+
 ## 5. Install a NTP daemon
 
 Each section heading is a link with many more details about installing, configuring, and verifying that particular NTP daemon.
@@ -82,8 +84,8 @@ Each section heading is a link with many more details about installing, configur
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
-refclock SHM 0 refid NMEA offset 0.057 precision .02
-refclock PPS /dev/pps0 refid PPS lock NMEA poll 2 precision 3e-6 trust
+refclock SHM 0         refid NMEA poll 2 offset 0.057 precision 2e-2
+refclock PPS /dev/pps0 refid PPS  poll 2 lock NMEA trust precision 3e-6
 EO_CHRONY
 )
 curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
@@ -122,6 +124,7 @@ server 127.127.22.0 minpoll 3 maxpoll 4
 fudge  127.127.22.0 refid PPS
 EO_NTP
 )
+curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
 
 ## Observe

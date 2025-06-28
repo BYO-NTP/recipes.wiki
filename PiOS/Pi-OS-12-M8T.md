@@ -6,18 +6,19 @@
 
 ## 1. Install OS
 
-Install [Pi OS 12](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-5).
+Instructions to install Pi OS 12 on [Pi 4](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-4) or [Pi 5](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-5)
 
-## 2. Configure the LEA-M8T
+## 2. Configure the GNSS
 
-There's a [Bill of Materials](#Bill-of-Materials) and [assembly](#assembly) instructions below.
+There's a [Bill of Materials](#Bill-of-Materials) and [assembly](#assembly) instructions for the LEA-M8T below.
 
 **2.1** Program the GNSS
 
-There are two ways:
+There are three ways:
 
 - Use [gpsctl](https://github.com/BYO-NTP/recipes/wiki/gpsctl)
 - Connect to a Windows computer with u-blox u-center installed. Configure per the recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
+- Use gpsd
 
 ## 3. Configure the UART
 
@@ -30,7 +31,7 @@ systemctl disable --now serial-getty@ttyAMA0.service
 systemctl mask serial-getty@ttyAMA0.service
 ```
 
-Create a symlink to `/dev/gps0`, and enable `low_latency` on the serial port:
+Create a symlink to `/dev/gps0` and enable `low_latency` on the serial port:
 
 ```sh
 apt install -y setserial
@@ -41,11 +42,9 @@ KERNEL=="ttyAMA0", SYMLINK+="gps0", GROUP="dialout", MODE="0660"
 # configure the serial port for low latency.
 KERNEL=="ttyAMA0", RUN+="/bin/setserial /dev/ttyAMA0 low_latency"
 EOL
-
-udevadm control --reload-rules
 ```
 
-## 4. Enable PPS
+## 4. Configure PPS
 
 ```sh
 apt install -y pps-tools
@@ -53,7 +52,6 @@ grep -q pps-gpio /boot/firmware/config.txt || cat >> /boot/firmware/config.txt <
 
 # Huawei WD22UGRC board w/LEA-M8T
 dtoverlay=pps-gpio,gpiopin=18
-enable_uart=1
 
 EOWD
 reboot
@@ -69,7 +67,7 @@ lsmod | grep pps
 pps_gpio               12288  0
 ```
 
-Test that PPS pulses are present (Control-C to cancel):
+Verify PPS is working (Control-C to cancel)
 
 ```sh
 ppstest /dev/pps0
@@ -84,7 +82,9 @@ source 0 - assert 1747026176.000000660, sequence: 4757 - clear  1747023968.10002
 ^C
 ```
 
-Note that if your GPS hasn't got a fix yet, you may need to wait up to 20 minutes before you get PPS output.
+Hooray!
+
+If the GNSS hasn't got a fix yet, you may need to wait up to 20 minutes before you get PPS output.
 
 ## 5. Install a NTP daemon
 
@@ -94,7 +94,7 @@ Each section heading is a link with many more details about installing, configur
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
-refclock SHM 0         refid NMEA precision 0.03 poll 2 offset 0.120
+refclock SHM 0         refid NMEA precision 3e-2 poll 2 offset 0.120
 refclock PPS /dev/pps0 refid PPS  precision 4e-7 poll 2 lock NMEA trust
 EO_CHRONY
 )
@@ -116,7 +116,7 @@ curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP
-server 127.127.20.0 mode 88 minpoll 3 maxpoll 4 prefer
+server 127.127.20.0 minpoll 3 maxpoll 4 mode 88 prefer
 fudge  127.127.20.0 refid NMEA time2 0.115 minjitter 0.003
 
 server 127.127.22.0 minpoll 3 maxpoll 4

@@ -108,14 +108,17 @@ or with gpsd:
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC_GPSD
-refclock gpsd unit 0 refid NMEA minpoll 3 maxpoll 4 time2 0.068 prefer
-refclock pps         refid PPS  minpoll 1 maxpoll 2 time1 0.0
+refclock shm unit 0 refid NMEA minpoll 3 maxpoll 4 time1 0.065
+refclock shm unit 2 refid PPS  minpoll 1 maxpoll 2 time1 0.0 prefer
+
+#refclock gpsd unit 0   refid NMEA minpoll 3 maxpoll 4 time2 0.068 prefer
+#refclock gpsd unit 128 refid PPS  minpoll 1 maxpoll 2 time1 0.0 flag1 1
+#refclock pps           refid PPS  minpoll 1 maxpoll 2 time1 0.0
+# gpsd unit 128 works on FreeBSD (1.2.3) but not Debian 12 (1.2.4)
 EO_NTPSEC_GPSD
 )
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```
-
-Note: for pi5, `time2 0.06` worked better.
 
 ### [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp)
 

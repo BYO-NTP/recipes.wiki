@@ -32,6 +32,13 @@
   - ntp/NTPsec: ZDA
 - NAV5
   - Dynamic Model: 2 - Stationary
+- PRT
+  - UART1 & USB
+    - Protocol In: UBX+NMEA
+    - Protocol Out: NMEA
+    - Baudrate: 115200, 8, 1, None
+- RATE
+  - Time Source: 0 - UTC time
 - TMODE2
   - Time Mode: 2 - Fixed Mode
 - TP5
