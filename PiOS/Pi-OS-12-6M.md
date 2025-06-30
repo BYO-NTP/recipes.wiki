@@ -1,6 +1,6 @@
 | date |  server  | os  | gnss | daemon | 🎯 | 🗣️ |
-| ---- | :------: | :-: | ---- | :----: | -- | -- |
-| 2025-06 | Raspberry Pi 4<br>Raspberry Pi 5 | Pi OS<br>12 | u-blox NEO-6M | chrony<br>NTPsec<br>ntp |  | [discuss](https://github.com/orgs/BYO-NTP/discussions/17) |
+| ---- | :------: | :-: | ---- | :----: | -: | -- |
+| 2025-06 | Raspberry Pi 4<br>Raspberry Pi 5 | Pi OS<br>12 | u-blox NEO-6M | chrony<br>NTPsec<br>ntp | ?<br>4 µs<br>31 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/17) |
 
 ## 1. Install OS
 

@@ -1,6 +1,6 @@
 | date |  server  | os  | gnss | daemon | 🎯 | 🗣️ |
-| ---- | :------: | --- | ---- | :----: | -- | -- |
-| 2025-05 | Raspberry Pi 4<br>Raspberry Pi 5 | Pi OS<br>12 | Waveshare MAX-M8Q<br>GNSS HAT | chrony<br>NTPsec<br>ntp | 2.8 µs<br>0.7 µs| [discuss](https://github.com/orgs/BYO-NTP/discussions/11) |
+| ---- | :------: | --- | ---- | :----: | -: | -- |
+| 2025-05 | Raspberry Pi 4<br>Raspberry Pi 5 | Pi OS<br>12 | Waveshare MAX-M8Q<br>GNSS HAT | chrony<br>NTPsec<br>ntp | 0.7 µs<br>2.0 µs<br>2.0 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/11) |
 
 ## 1. Install OS
 

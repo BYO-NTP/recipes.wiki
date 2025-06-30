@@ -7,8 +7,11 @@ The FreeBSD PI image reasonably defaults to booting on the console, which is use
 Tell the FreeBSD boot loader to ignore serial input.
 
 ```sh
-sysrc -f /boot/loader.conf autoboot_delay=-1
+sysrc -f /boot/loader.conf autoboot_delay=-1 \
+    console=vidconsole boot_multicons=NO boot_serial=NO
 ```
+
+Tip: I often perform this step by attaching the newly flashed SD card to a VM running FreeBSD.
 
 ## install a silent u-boot
 

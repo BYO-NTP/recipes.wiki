@@ -7,7 +7,8 @@ The Silicon Labs CP2102 I purchased has been more fiddly, likely due to bugs in 
 
 ## References
 
-- USB 2 latency: ~125 us (0.000125 s), USB 3 ~ 30 us (0.000030 s)
+- USB 2 latency: 1ms Frames, ~125 µs (0.000125 s), USB 3 ~ 30 µs (0.000030 s)
+  - [SE EE](https://electronics.stackexchange.com/questions/192920/usb-device-latency), [FTDI](https://ftdichip.com/Support/Documents/AppNotes/AN232B-04_DataLatencyFlow.pdf)
 - [GPS PPS over USB](https://kloppenborg.net/blog/gps-pps-over-usb/)
 - FreeBSD wiki [USB/Peripheral/Serial](https://wiki.freebsd.org/USB/Peripherals/Serial)
 - FreeBSD man pages: [uftdi](https://man.freebsd.org/cgi/man.cgi?query=uftdi), [ucom](https://man.freebsd.org/cgi/man.cgi?query=ucom&sektion=4&format=html), [uslcom](https://man.freebsd.org/cgi/man.cgi?query=uslcom&sektion=4&apropos=0&manpath=FreeBSD+14.3-RELEASE+and+Ports)

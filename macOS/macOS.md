@@ -1,8 +1,13 @@
+| date |  server  | os  | gnss | daemon | 🎯 | 🗣️ |
+| ---- | :------: | :-: | ---- | :----: | -: | -- |
+| 2025-07 | M3 MacBook Air | macOS<br>15 | u-blox NEO-7M | chrony<br>NTPsec<br>ntp | ?<br>8 µs<br>31 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/?) |
+
 ## Notes
 
 1. macOS has no PPS support, so +/- a few ms is as good as we can get with a refclock.
 2. there's no [udev](https://en.wikipedia.org/wiki/Udev) or [devfs](https://man.freebsd.org/cgi/man.cgi?devfs) equivalent on macOS, so ntp drivers such as [NMEA](https://www.ntp.org/documentation/drivers/driver20/) and [GPSD-NG](https://www.ntp.org/documentation/drivers/driver46/) that have hard coded paths to /dev/gps0 don't work.
 3. [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec) has improved that by adding a `path` option, so it has more refclock options available. I can think of no reason to prefer the legacy ntp over NTPsec.
+4. Chrony accuracy is much better than ntp and NTPsec. Chrony has some great knobs to twiddle (poll, minsamples) that can smooth out latency of a USB attached GNSS.
 
 ## 1. Configure the GNSS
 
@@ -10,15 +15,17 @@ If it doesn't already have a USB port, wire the GNSS to a [USB](https://github.c
 
 ## 2. Install a NTP daemon
 
-Chrony
+### [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC_NMEA
-refclock SHM 0 refid NMEA precision 0.02 poll 4 offset 0.074 trust
+refclock SHM 0 refid NMEA precision 0.02 poll 2 offset 0.06 prefer trust
 EO_NTPSEC_NMEA
 )
 curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sudo -E sh
 ```
+
+### [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec)
 
 NTPsec, using the [NMEA](https://docs.ntpsec.org/latest/driver_nmea.html) driver:
 
@@ -34,7 +41,7 @@ NTPsec, using [gpsd](https://github.com/BYO-NTP/recipes/wiki/gpsd) and the [SHM]
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC_SHM
-refclock shm unit 2 refid NMEA minpoll 3 maxpoll 4 time1 0.06
+refclock shm unit 0 refid NMEA minpoll 3 maxpoll 4 time1 0.06
 EO_NTPSEC_SHM
 )
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sudo -E sh
@@ -49,6 +56,8 @@ EO_NTPSEC_JSON
 )
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sudo -E sh
 ```
+
+### [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp)
 
 ntp, using [gpsd](https://github.com/BYO-NTP/recipes/wiki/gpsd) via the [SHM](https://www.ntp.org/documentation/drivers/driver28/) driver.
 

@@ -6,17 +6,9 @@
 
 ## 1. Install OS
 
-Install [FreeBSD on Pi 4](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4)
+**1.1** Install [FreeBSD on Pi 4](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4)
 
-- 1.1 [Install a silent u-boot](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-u-boot-silent)
-- 1.2 Configure the boot loader
-
-Tell the FreeBSD boot loader to ignore console input with `autoboot_delay=-1`. If this isn't done before attaching the GNSS hat, the hat will spew data to the console and interrupt the boot process. I perform this step by attaching the SD card to a VM running FreeBSD.
-
-```sh
-sysrc -f /boot/loader.conf autoboot_delay=-1 \
-    console=vidconsole boot_multicons=NO boot_serial=NO
-```
+**1.2** Install [a silent u-boot](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-u-boot-silent)
 
 ## 2. Configure the GNSS
 
@@ -24,9 +16,9 @@ Configure the jumpers to `A` mode and plug a USB cable into the HAT and a Window
 
 Restore the jumpers to 'B' mode and connect the hat to your Pi.
 
-## 3. Configure the UART
+## 3. Configure UART
 
-`ttyu0` (aka cuau0) is our GPS hat, tell getty to ignore it:
+Tell getty to ignore `ttyu0` (aka cuau0), the GPS serial port:
 
 ```sh
 sed -i '' -e '/^ttyu0/ s/onifconsole/off/' /etc/ttys
@@ -38,7 +30,7 @@ The NTP daemons look to `/dev/gps0` by default, so link `gps0` to the serial por
 ```sh
 test -L /dev/gps0 && rm /dev/gps0
 grep -q gps0 /etc/devfs.conf && sed -i '' -e 's/^link.*gps0$//g' /etc/devfs.conf
-echo 'link    cuau0 gps0' >> /etc/devfs.conf
+echo 'link	cuau0	gps0' >> /etc/devfs.conf
 service devfs restart
 ```
 
@@ -51,7 +43,7 @@ pkg install -y rpi-firmware
 cp -p /usr/local/share/rpi-firmware/overlays/* /boot/efi/overlays/
 ```
 
-Load the `pps-gpio` overlay by adding this block to /boot/efi/config.txt in the `[all]` section:
+Enable the `pps-gpio` overlay by adding this block to the `[all]` section of /boot/efi/config.txt:
 
 ```sh
 grep -q pps-gpio /boot/efi/config.txt || cat >> /boot/efi/config.txt <<EOF
@@ -63,14 +55,14 @@ enable_uart=1
 EOF
 ```
 
-Load the FreeBSD [gpsiopps](https://man.freebsd.org/cgi/man.cgi?query=gpiopps&apropos=0&sektion=0&manpath=NetBSD+10.1&arch=default&format=html) kernel module.
+Load the FreeBSD [gpsiopps](https://man.freebsd.org/cgi/man.cgi?query=gpiopps&apropos=0&sektion=0&manpath=NetBSD+10.1&arch=default&format=html) kernel module and link it to `/dev/pps0`:
 
 ```sh
-sysrc -f /boot/loader.conf gpiopps_load="YES"
 kldload gpiopps
+sysrc -f /boot/loader.conf gpiopps_load="YES"
 ```
 
-Allow the `ntpd` user read access to `gpiopps0`:
+Grant `ntpd` read access to `/dev/gpiopps0`:
 
 ```sh
 grep -q gpiopps0 /etc/devfs.rules || cat >> /etc/devfs.rules <<EONTP
@@ -78,7 +70,6 @@ grep -q gpiopps0 /etc/devfs.rules || cat >> /etc/devfs.rules <<EONTP
 add path 'gpiopps0' mode 0660 group ntpd
 EONTP
 sysrc devfs_system_ruleset+="devfsrules_ntp"
-service devfs restart
 ```
 
 NTP daemons (and gpsd) expect to find PPS output at `/dev/pps0` but the gpiopps module mounts it at `/dev/giopps0`. Alias it to `/dev/pps0`.
@@ -88,8 +79,6 @@ grep -q pps0 /etc/devfs.conf && sed -i '' -e 's/^link.*pps0$//g' /etc/devfs.conf
 echo 'link    gpiopps0 pps0' >> /etc/devfs.conf
 service devfs restart
 ```
-
-Reboot and verify
 
 Power off your Pi (`poweroff`) and install the GPS hat. Power it on and verify that it works:
 
@@ -111,8 +100,8 @@ Each section heading is a link with many more details about installing, configur
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
-refclock SHM 0         refid NMEA precision 0.02 offset 0.052 noselect
-refclock PPS /dev/pps0 refid PPS  precision 4e-6 lock NMEA poll 2 trust
+refclock SHM 0         refid NMEA precision 0.02 poll 4 offset 0.052 noselect
+refclock PPS /dev/pps0 refid PPS  precision 4e-6 poll 2 lock NMEA trust
 EO_CHRONY
 )
 curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
@@ -137,7 +126,7 @@ server 127.127.20.0 minpoll 3 maxpoll 4 mode 88 prefer
 fudge  127.127.20.0 refid NMEA time2 0.047 minjitter 0.3
 
 server 127.127.22.0 minpoll 3 maxpoll 4
-fudge 127.127.22.0 refid PPS time1 0.0
+fudge  127.127.22.0 refid PPS time1 0.0
 EO_NTP
 )
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh

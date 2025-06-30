@@ -14,9 +14,9 @@
 
 **2.2** Wire the WD22UGRC to the Pi 4 GPIO headers as shown in the assembly photos below. There's also a [Bill of Materials](#Bill-of-Materials). USB only (no serial) instructions are [here](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-USB-M8T).
 
-### 3. Configure UART
+## 3. Configure UART
 
-Tell getty to ignore ttyu0 (aka cuau0), the GPS serial port:
+Tell getty to ignore `ttyu0` (aka cuau0), the GPS serial port:
 
 ```sh
 sed -i '' -e '/^ttyu0/ s/onifconsole/off/' /etc/ttys
@@ -34,14 +34,14 @@ service devfs restart
 
 ## 4. Configure PPS
 
-The distributed FreeBSD image is missing most Pi overlays. Install them and copy to the SD card.
+The distributed FreeBSD image doesn't include most Pi overlays. Install the package and copy the overlays to the SD card.
 
 ```sh
 pkg install -y rpi-firmware
 cp -p /usr/local/share/rpi-firmware/overlays/* /boot/efi/overlays/
 ```
 
-Enable the pps-gpio overlay by adding this block to the `[all]` section of /boot/efi/config.txt
+Enable the `pps-gpio` overlay by adding this block to the `[all]` section of /boot/efi/config.txt:
 
 ```sh
 grep -q pps-gpio /boot/efi/config.txt || cat >> /boot/efi/config.txt <<EOF
@@ -52,26 +52,30 @@ enable_uart=1
 EOF
 ```
 
-Load the [gpsiopps](https://man.freebsd.org/cgi/man.cgi?query=gpiopps&apropos=0&sektion=0&manpath=NetBSD+10.1&arch=default&format=html) kernel module and link it to `/dev/pps0`.
+Load the FreeBSD [gpsiopps](https://man.freebsd.org/cgi/man.cgi?query=gpiopps&apropos=0&sektion=0&manpath=NetBSD+10.1&arch=default&format=html) kernel module and link it to `/dev/pps0`:
 
 ```sh
 kldload gpiopps
 sysrc -f /boot/loader.conf gpiopps_load="YES"
-grep -q pps0 /etc/devfs.conf && sed -i '' -e 's/^link.*pps0$//g' /etc/devfs.conf
-echo 'link    gpiopps0 pps0' >> /etc/devfs.conf
 ```
 
-Grant `ntpd` access to `/dev/gpiopps0`:
+Grant `ntpd` read access to `/dev/gpiopps0`:
 
 ```sh
-cat >> /etc/devfs.rules <<EONTP
+grep -q gpiopps0 /etc/devfs.rules || cat >> /etc/devfs.rules <<EONTP
 [devfsrules_ntp=10]
 add path 'gpiopps0' mode 0660 group ntpd
 EONTP
 sysrc devfs_system_ruleset+="devfsrules_ntp"
 ```
 
-### 4.3 Verify
+NTP daemons (and gpsd) expect to find PPS output at `/dev/pps0` but the gpiopps module mounts it at `/dev/giopps0`. Alias it to `/dev/pps0`.
+
+```sh
+grep -q pps0 /etc/devfs.conf && sed -i '' -e 's/^link.*pps0$//g' /etc/devfs.conf
+echo 'link    gpiopps0 pps0' >> /etc/devfs.conf
+service devfs restart
+```
 
 Power off your Pi (`poweroff`), connect the wires, and then verify that it works:
 
@@ -122,7 +126,7 @@ curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
-refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.124 prefer mode 8 baud 115200
+refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.124 mode 8 baud 115200 prefer
 refclock pps  refid PPS  minpoll 1 maxpoll 2 time1 0.0
 EO_NTPSEC
 )

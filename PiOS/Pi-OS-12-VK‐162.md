@@ -1,6 +1,6 @@
 | date |  server  |  os  | gnss | daemon | 🎯 | 🗣️ |
-| ---- | :------: | :--: | ---- | :----: | -- | -- |
-| 2025-05 | Raspberry Pi 4<br>Raspberry Pi 5 | Pi OS<br>12 | Stratux VK-162 | chrony<br>NTPsec<br>ntp | 6 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/16) |
+| ---- | :------: | :--: | ---- | :----: | -: | -- |
+| 2025-05 | Raspberry Pi 4<br>Raspberry Pi 5 | Pi OS<br>12 | Stratux VK-162 | chrony<br>NTPsec<br>ntp | 6 ms<br>6 ms<br>6 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/16) |
 
 ## 1. Install OS
 

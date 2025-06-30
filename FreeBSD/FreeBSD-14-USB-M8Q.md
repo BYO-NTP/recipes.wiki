@@ -1,6 +1,6 @@
 | date | server |  os | gnss | daemon | 🎯 | 🗣️ |
 | ---- | :----: | :-: | :--: | :----: | -: | -- |
-| 2025-06 | Pi 5<br>Larkbox X | FreeBSD<br>14 | Waveshare MAX-M8Q | chrony<br>NTPsec<br>ntp | 1.9 µs<br>64.0 µs<br> ?.0 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/1) |
+| 2025-06 | Pi 5<br>Larkbox X | FreeBSD<br>14 | Waveshare MAX-M8Q | chrony<br>NTPsec<br>ntp | 2 µs<br>64 µs<br> 61 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/1) |
 
 ## Notes
 
@@ -93,6 +93,33 @@ EO_NTP
 )
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
+
+Or via [gpsd] with the JSON driver:
+
+```sh
+export NTP_REFCLOCKS=$(cat <<EO_NTP_JSON
+server 127.127.46.0 minpoll 3 maxpoll 4 mode 0 prefer
+fudge 127.127.46.0 refid NMEA time2 0.15
+
+server 127.127.46.128 minpoll 3 maxpoll 4 prefer
+fudge 127.127.46.128 refid PPS flag1 1 time1 0.0
+EO_NTP_JSON
+)
+curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
+```
+
+Or via [gpsd] with the SHM driver:
+
+```sh
+export NTP_REFCLOCKS=$(cat <<EO_NTP_SHM
+server 127.127.28.0 minpoll 3 maxpoll 4 prefer
+fudge  127.127.28.0 refid NMEA time1 0.06 minjitter 0.03
+
+server 127.127.28.2 minpoll 3 maxpoll 4 prefer
+fudge  127.127.28.2 refid PPS time1 0.06 minjitter 0.03
+EO_NTP_SHM
+)
+curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 
 ## Observe
 
