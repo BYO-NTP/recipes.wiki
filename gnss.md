@@ -5,19 +5,19 @@
 - configure your GNSS receiver to speak at 115200 baud.
   - unless using an ancient server, ignore the warnings about ntp overflow
   - use `gpsd --passive` to prevent [gpsd](https://github.com/BYO-NTP/recipes/wiki/gpsd) from changing your settings, like switching off NMEA output or resetting the baud to 9600.
-- if you can, configure the GNSS to only send necessary messages:
-  - with chrony + gpsd, at least `RMC` & `ZDA` messages
+- configure the GNSS to only send necessary NMEA messages:
+  - with chrony + gpsd, at least `RMC` & `ZDA`
   - for ntp or NTPsec, just `ZDA`
-  - `GSV` is fun and interesting with cgps, but doesn't improve timekeeping
+  - if PPS is available, extra NMEA messages won't harm your timekeeping, so add in `GSV` because it's fun and interesting with `cgps`.
 - for a u-blox that ends with T (🎉), perform a Time Survey In.
 - enable the constellations optimal for your part of the world.
   - newer constellations are better than older (GLONASS) ones
-  - I've enabled GPS, Galileo, and Beidou
+  - I enable GPS, Galileo, and Beidou
 - UTC is nearly always the correct answer.
 - Check the antenna cable delays. My half dozen antenna all have ~3 meters of RG178 cable which is ~5 ns/m. The default antenna delay in my gen 6, 7, and 8 u-blox modules was 50ns, far too high.
 - save your settings to the device!
   - if your device won't save your settings, linux users can use [gpsctl](https://github.com/BYO-NTP/recipes/wiki/gpsctl)
-  - gpsd without `--passive` will autoconfigure your GNSS
+  - gpsd without `--passive` will autoconfigure your GNSS and often breaks compatibility with NMEA drivers.
 - u-blox 6M gen struggles to maintain a fix, see [6M](#6M) below.
 
 #### u-blox settings
@@ -25,7 +25,7 @@
 - GNSS
   - GPS, BeiDou, Galileo
 - ITFM
-  - Antenna Type: 2
+  - Antenna Type: 2 - Active
   - [x] enable jamming/interference monitor
 - Messages (only)
   - chrony: RMC & ZDA

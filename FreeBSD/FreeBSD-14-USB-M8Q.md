@@ -85,10 +85,10 @@ curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP
 server 127.127.20.0 minpoll 3 maxpoll 4 mode 88 prefer
-fudge 127.127.20.0 refid NMEA time2 0.09
+fudge  127.127.20.0 refid NMEA time2 0.09
 
 server 127.127.22.0 minpoll 3 maxpoll 4
-fudge 127.127.22.0 refid PPS time1 0.1
+fudge  127.127.22.0 refid PPS time1 0.1
 EO_NTP
 )
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
@@ -99,27 +99,14 @@ Or via [gpsd] with the JSON driver:
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP_JSON
 server 127.127.46.0 minpoll 3 maxpoll 4 mode 0 prefer
-fudge 127.127.46.0 refid NMEA time2 0.15
+fudge  127.127.46.0 refid NMEA time2 0.15
 
 server 127.127.46.128 minpoll 3 maxpoll 4 prefer
-fudge 127.127.46.128 refid PPS flag1 1 time1 0.0
+fudge  127.127.46.128 refid PPS flag1 1 time1 0.0
 EO_NTP_JSON
 )
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
-
-Or via [gpsd] with the SHM driver:
-
-```sh
-export NTP_REFCLOCKS=$(cat <<EO_NTP_SHM
-server 127.127.28.0 minpoll 3 maxpoll 4 prefer
-fudge  127.127.28.0 refid NMEA time1 0.06 minjitter 0.03
-
-server 127.127.28.2 minpoll 3 maxpoll 4 prefer
-fudge  127.127.28.2 refid PPS time1 0.06 minjitter 0.03
-EO_NTP_SHM
-)
-curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 
 ## Observe
 

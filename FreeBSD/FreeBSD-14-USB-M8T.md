@@ -84,8 +84,8 @@ Each section heading is a link with many more details about installing, configur
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
-refclock SHM 0         refid NMEA poll 2 offset 0.140 precision 0.02
-refclock PPS /dev/pps0 refid PPS  poll 2 offset 0.1   precision 5e-6 lock NMEA trust
+refclock SHM 0         refid NMEA poll 2 offset 0.14 precision 4e-2 prefer
+refclock PPS /dev/pps0 refid PPS  poll 1 offset 0.1  precision 5e-6 minsamples 32 lock NMEA trust
 EO_CHRONY
 )
 curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh

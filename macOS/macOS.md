@@ -1,6 +1,6 @@
 | date |  server  | os  | gnss | daemon | 🎯 | 🗣️ |
 | ---- | :------: | :-: | ---- | :----: | -: | -- |
-| 2025-07 | M3 MacBook Air | macOS<br>15 | u-blox NEO-7M | chrony<br>NTPsec<br>ntp | ?<br>8 µs<br>31 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/?) |
+| 2025-07 | M3 MacBook Air | macOS<br>15 | u-blox NEO-7M | chrony<br>NTPsec | 1.5 ms<br>8.0 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/17) |
 
 ## Notes
 
@@ -92,7 +92,3 @@ NTPsec, NMEA
 NTPsec, GPSD
 
 <a href="https://byo-ntp.github.io/img/NEO-7M/m3-mac-7m-sec-gpsd.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/m3-mac-7m-sec-gpsd.png" width="600px"></a>
-
-ntp
-
-<a href="https://byo-ntp.github.io/img/NEO-7M/m3-mac-7m-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/m3-mac-7m-ntp.png" width="600px"></a>
