@@ -10,7 +10,7 @@ Instructions for [Pi 4](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-4) o
 
 Connect the NEO-6M to a USB to Serial TTL adapter and plug the USB port into a Windows computer with u-blox u-center installed. Configure per the recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
 
-After the GNSS is configured, wire it to the Pi as shown in the [assembly](#Assembly) section below.
+After the GNSS is configured, wire it to the Pi as shown on the [Pi GPIO assembly page](https://github.com/BYO-NTP/recipes/wiki/Pi-GPIO#6M).
 
 ## 3. Configure the UART
 

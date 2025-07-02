@@ -1,6 +1,6 @@
 | date |  server  |  os  | gnss | daemon | 🎯 | 🗣️ |
 | ---- | :------: | :--: | ---- | :----: | -: | -- |
-| 2025-05 | Raspberry Pi 4<br>Raspberry Pi 5 | Pi OS<br>12 | Stratux VK-162 | chrony<br>NTPsec<br>ntp | 6 ms<br>6 ms<br>6 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/16) |
+| 2025-05 | Raspberry Pi 4<br>Raspberry Pi 5 | Pi OS<br>12 | Stratux VK-162 | chrony<br>NTPsec<br>ntp | 1 ms<br>6 ms<br>6 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/16) |
 
 ## 1. Install OS
 
@@ -43,13 +43,18 @@ udevadm trigger
 
 ## 4. Install a NTP daemon
 
+| host | offset |
+| ---- | ------ |
+| pi5  | 0.7 |
+| pi4  |   |
+
 Exports a refclock config and then installs (if needed) and configures the NTP daemon.
 
 ### [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
-refclock SHM 0 refid NMEA offset 0.05
+refclock SHM 0 refid NMEA poll 3 offset 0.06 precision 0.03 prefer
 EO_CHRONY
 )
 curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh

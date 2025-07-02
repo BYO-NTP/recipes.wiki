@@ -1,0 +1,205 @@
+| date  |  server  |  os  | gnss | daemon | 🗣️ |
+| ----- | :------: | :--: | :--: | :----: | -- |
+| 2025-06 |  Pi 4  | FreeBSD<br>14 | LEA-M8T<br>MAX-M8Q<br>7M<br>6M | chrony<br>NTPsec<br>ntp | [discuss](https://github.com/orgs/BYO-NTP/discussions/?) |
+
+## 1. Install OS
+
+**1.1** Install [FreeBSD on Pi 4](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4)
+
+**1.2** Install [a silent u-boot](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-u-boot-silent)
+
+## 2. Configure the GNSS
+
+Follow the instructions for your GNSS on the [Pi-GPIO Assembly](https://github.com/BYO-NTP/recipes/wiki/Pi-GPIO) page.
+
+## 3. Configure UART
+
+Tell getty to ignore `ttyu0` (aka cuau0), the GPS serial port:
+
+```sh
+sed -i '' -e '/^ttyu0/ s/onifconsole/off/' /etc/ttys
+kill -HUP 1
+```
+
+Configure the serial port permanently:
+
+<small>NTP will configure the serial interface when it opens it. This is so that `cat /dev/gps0` works from the command line.</small>
+
+```sh
+test -d /usr/local/etc/devd || mkdir -p /usr/local/etc/devd
+cat > /usr/local/etc/devd/gps_tty_init.conf <<EO_GPS_TTY
+notify 0 {
+  action "stty -f /dev/cuau0.init cs8 clocal -cstopb -parenb raw 115200";
+};
+EO_GPS_TTY
+service devd restart
+```
+
+The NTP daemons look to `/dev/gps0` by default, so link `gps0` to the serial port using [devfs](https://man.freebsd.org/cgi/man.cgi?devfs):
+
+```sh
+test -L /dev/gps0 && rm /dev/gps0
+grep -q gps0 /etc/devfs.conf && sed -i '' -e 's/^link.*gps0$//g' /etc/devfs.conf
+echo 'link	cuau0	gps0' >> /etc/devfs.conf
+service devfs restart
+```
+
+## 4. Configure PPS
+
+Enable the `pps-gpio` overlay by adding this block to the `[all]` section of /boot/efi/config.txt:
+
+```sh
+grep -q pps-gpio /boot/efi/config.txt || cat >> /boot/efi/config.txt <<EOF
+
+# PPS from GPIO connected GNSS
+dtoverlay=pps-gpio,gpiopin=18
+EOF
+```
+
+Load the FreeBSD [gpsiopps](https://man.freebsd.org/cgi/man.cgi?query=gpiopps&apropos=0&sektion=0&manpath=NetBSD+10.1&arch=default&format=html) kernel module and link it to `/dev/pps0`:
+
+```sh
+kldload gpiopps
+sysrc -f /boot/loader.conf gpiopps_load="YES"
+```
+
+Grant `ntpd` read access to `/dev/gpiopps0`:
+
+```sh
+grep -q gpiopps0 /etc/devfs.rules || cat >> /etc/devfs.rules <<EONTP
+[devfsrules_ntp=10]
+add path 'gpiopps0' mode 0660 group ntpd
+EONTP
+sysrc devfs_system_ruleset+="devfsrules_ntp"
+```
+
+NTP daemons (and gpsd) expect to find PPS output at `/dev/pps0` but the gpiopps module mounts it at `/dev/giopps0`. Alias it to `/dev/pps0`.
+
+```sh
+grep -q pps0 /etc/devfs.conf && sed -i '' -e 's/^link.*pps0$//g' /etc/devfs.conf
+echo 'link    gpiopps0 pps0' >> /etc/devfs.conf
+service devfs restart
+```
+
+Power off your Pi (`poweroff`). Connect the wires or install the hat. Power it back on.
+
+## 5. Verify
+
+Verify that serial and PPS are found by the OS:
+
+```sh
+dmesg | egrep '(uart|pps)'
+```
+
+```console
+gpiopps0: <GPIO PPS> on ofwbus0
+gpiopps0: PPS input on gpio0 pin 18
+uart0: <PrimeCell UART (PL011)> mem 0x7e201000-0x7e2011ff irq 16 on simplebus0
+```
+
+Read some data from gps0: (Control-C to disconnect):
+
+```sh
+cat /dev/gps0
+```
+
+```console
+$GNRMC,203047.00,A,4746.15203,N,12219.54384,W,0.000,,120525,,,A,V*06
+$GNZDA,203047.00,12,05,2025,00,00*79
+$GNRMC,203048.00,A,4746.15203,N,12219.54384,W,0.000,,120525,,,A,V*09
+$GNZDA,203048.00,12,05,2025,00,00*76
+$GNRMC,203049.00,A,4746.15203,N,12219.54
+^C
+```
+
+It works!
+
+## 6. Install a NTP daemon
+
+| gnss| offset |
+| ---:| :----- |
+| M8T | 0.135  |
+| M8Q | 0.5    |
+|  7M | 0.1    |
+|  6M | 0.7    |
+
+The latency of each GNSS requires a custom offset (in milliseconds), so export the GNSS specific value from the table above:
+
+```sh
+export GNSS_OFFSET="0.135"
+```
+
+Each following section heading is a link with many more details about installing, configuring, and verifying that particular NTP daemon.
+
+### [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony)
+
+```sh
+export NTP_REFCLOCKS=$(cat <<EO_CHRONY
+refclock SHM 0         refid NMEA precision 0.02 poll 4 offset $GNSS_OFFSET
+refclock PPS /dev/pps0 refid PPS  precision 4e-7 poll 2 lock NMEA trust
+EO_CHRONY
+)
+curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
+```
+
+### [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec)
+
+```sh
+export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
+refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 $GNSS_OFFSET mode 8 baud 115200 prefer
+refclock pps  refid PPS  minpoll 1 maxpoll 2
+EO_NTPSEC
+)
+curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
+```
+
+### [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp)
+
+```sh
+export NTP_REFCLOCKS=$(cat <<EO_NTP
+server 127.127.20.0 minpoll 3 maxpoll 4 mode 88 prefer
+fudge  127.127.20.0 refid NMEA time2 $GNSS_OFFSET minjitter 0.3
+
+server 127.127.22.0 minpoll 3 maxpoll 4 prefer
+fudge  127.127.22.0 refid PPS minjitter 0.01
+EO_NTP
+)
+curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
+```
+
+## Observe
+
+- watch the status in near real time (requires installing gnu-watch):
+  - printf '\e[8;9;80t'; ssh -t pi5 gnu-watch -n2 chronyc sources
+  - printf '\e[8;9;80t'; ssh -t pi5 gnu-watch -n2 ntpq -c peer
+- Measure the [offset](https://github.com/BYO-NTP/recipes/wiki/offset)
+- Gather statistics with [telegraf](https://github.com/BYO-NTP/recipes/wiki/telegraf) + influxdb + grafana or similar.
+
+## References
+
+- FreeBSD wiki [USB/Peripheral/Serial](https://wiki.freebsd.org/USB/Peripherals/Serial)
+- ntpq, [ntp](https://www.ntp.org/documentation/4.2.8-series/ntpq/), [ntpsec](https://docs.ntpsec.org/latest/ntpq.html)
+- ntp, [Configuring NMEA Refclocks NEO-M8T](https://support.ntp.org/Support/ConfiguringNMEARefclocks#A_181BLOX_NEO_45M8T)
+- Austins Nerdy Things - [Revisiting Microsecond Accurate NTP](https://austinsnerdythings.com/2025/02/14/revisiting-microsecond-accurate-ntp-for-raspberry-pi-with-gps-pps-in-2025/)
+- Raspberry Pi [pinout](https://pinout.xyz/pinout/uart)
+- [GNSS](https://github.com/BYO-NTP/recipes/wiki/gnss)
+- [NTP daemons](https://github.com/BYO-NTP/recipes/wiki/ntpd)
+- Waveshare: [product page](https://www.waveshare.com/max-m8q-gnss-hat.htm), [wiki](https://www.waveshare.com/wiki/MAX-M8Q_GNSS_HAT)
+- [usb](https://github.com/BYO-NTP/recipes/wiki/usb)
+
+## Performance
+
+| gnss | daemon | 🎯 µs | 📈  |
+| :---:| :----: | ----: | :-: | 
+| M8T  | chrony | 1.4 | <a href="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-chrony.png" width="300px"></a> |
+| M8Q  | chrony | 1.9 | <a href="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-chrony.png" width="300px"></a> |
+| 7M   | chrony |   | <a href="https://byo-ntp.github.io/img/NEO-7M/pi4-bsd-7m-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/pi4-bsd-7m-chrony.png" width="300px"></a> |
+| 6M   | chrony |    | <a href="https://byo-ntp.github.io/img/NEO-6M/pi4-bsd-6m-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/pi4-bsd-6m-chrony.png" width="300px"></a> |
+| M8T  | NTPsec | 7.0 | <a href="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-sec.png" width="300px"></a> |
+| M8Q  | NTPsec | 11.0 | <a href="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntpsec.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntpsec.png" width="300px"></a> |
+| 7M   | NTPsec |   | <a href="https://byo-ntp.github.io/img/NEO-7M/pi4-bsd-7m-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/pi4-bsd-7m-sec.png" width="300px"></a> |
+| 6M   | NTPsec |   | <a href="https://byo-ntp.github.io/img/NEO-6M/pi4-bsd-6m-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/pi4-bsd-6m-sec.png" width="300px"></a> |
+| M8T  |   ntp  | 4.0 | <a href="https://byo-ntp.github.io/img/WD22UGRC/pi4-pios-m8t-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-pios-m8t-ntp.png" width="300px"></a> |
+| M8Q  |   ntp  | 11.0 | <a href="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntp.png" width="300px"></a> |
+| 7M   |   ntp  |   | <a href="https://byo-ntp.github.io/img/NEO-7M/pi4-bsd-7m-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/pi4-bsd-7m-ntp.png" width="300px"></a> |
+| 6M   |   ntp  |  | <a href="https://byo-ntp.github.io/img/NEO-6M/pi4-bsd-6m-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/pi4-bsd-6m-ntp.png" width="300px"></a> |

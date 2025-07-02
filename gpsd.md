@@ -56,3 +56,4 @@ cgps    # q to quit
 - [gpsd Time Service HowTo](https://gpsd.io/gpsd-time-service-howto.html)
 - [GPS hardware](https://gpsd.gitlab.io/gpsd/hardware.html)
 - [ublox m8 chip tuning](https://github.com/tiagofreire-pt/rpi_uputronics_stratum1_chrony/blob/main/steps/advanced_ublox_m8_tuning.md)
+- script: [GPS debug info](https://gpsd.io/gpsdebuginfo)

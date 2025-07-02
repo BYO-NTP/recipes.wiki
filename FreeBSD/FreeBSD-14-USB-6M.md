@@ -6,7 +6,7 @@
 
 FreeBSD install instructions for [Pi4](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4), [Pi 5](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-5), or [Larkbox](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Larkbox)
 
-There's also a [Bill of Materials](#Bill-of-Materials) and [assembly](#assembly) instructions below.
+If needed, there are [assembly instructions](https://github.com/BYO-NTP/recipes/wiki/USB-TTL#6M) including a Bill of Materials.
 
 ## 2. Program the NEO-6M
 
@@ -17,22 +17,36 @@ Connect the serial pins to a USB adapter (see photo) and connect to a Windows co
 Plug the USB adapter into the FreeBSD server and a few lines of text should emit to the console, dmesg, and /var/log/messages:
 
 ```sh
-dmesg | grep -i ftdi
+usbconfig | egrep -i 'uart|serial'
 ```
 
 ```sh-session
-ugen1.7: <FTDI FT232R USB UART> at usbus1
-uftdi0 on uhub2
-uftdi0: <FTDI FT232R USB UART, class 0/0, rev 2.00/6.00, addr 6> on usbus1
+ugen1.2: <FT232 Serial (UART) IC Future Technology Devices International, Ltd> at usbus1, cfg=0 md=HOST spd=FULL (12Mbps) pwr=ON (90mA)
 ```
 
 FreeBSD has recognized the USB device, the [uftdi](https://man.freebsd.org/cgi/man.cgi?query=uftdi&sektion=4&format=html) driver has configured it, and [ucom](https://man.freebsd.org/cgi/man.cgi?query=ucom&sektion=4&format=html) presents it as a tty.
 
+We can find the TTY with:
+
+```sh
+ls /dev/cuaU?
+```
+
+```console
+/dev/cuaU0
+```
+
+There it is at `cuaU0`. Export it so all the subsequent commands can find it:
+
+```sh
+export GPS_TTY_DEVICE=cuaU0
+```
+
 Get some data from it (Control-C to disconnect):
 
 ```sh
-stty -f /dev/cuaU0 raw 115200 cs8 clocal -cstopb
-cat /dev/cuaU0
+stty -f /dev/$GPS_TTY_DEVICE.init raw cs8 clocal -cstopb -parenb 115200
+cat /dev/$GPS_TTY_DEVICE
 ```
 
 ```console
@@ -45,14 +59,25 @@ $GPZDA,145936.00,05,06,2025,00,00*6C
 ^C
 ```
 
-It works!
+It works! Make the serial port change permanent:
+
+```sh
+test -d /usr/local/etc/devd || mkdir -p /usr/local/etc/devd
+cat > /usr/local/etc/devd/gps_tty_init.conf <<EO_GPS_TTY
+notify 0 {
+        match "cdev" "cuaU[0-1]";
+        action "stty -f /dev/$cdev.init raw cs8 clocal -cstopb -parenb 115200";
+};
+EO_GPS_TTY
+service devd restart
+```
 
 The NTP daemons look to `/dev/gps0` by default, so link `gps0` to the serial port using [devfs](https://man.freebsd.org/cgi/man.cgi?devfs):
 
 ```sh
 test -L /dev/gps0 && rm /dev/gps0
 grep -q gps0 /etc/devfs.conf && sed -i '' -e 's/^link.*gps0$//g' /etc/devfs.conf
-echo 'link	cuaU0	gps0' >> /etc/devfs.conf
+echo "link	$GPS_TTY_DEVICE	gps0" >> /etc/devfs.conf
 service devfs restart
 ```
 
@@ -70,8 +95,8 @@ Create `/dev/pps0` for the NTP daemons using [devfs](https://man.freebsd.org/cgi
 ```sh
 grep -q pps0 /etc/devfs.conf && sed -i '' -e 's/^link.*pps0$//g' /etc/devfs.conf
 cat >> /etc/devfs.conf <<EOL
-link	cuaU0	pps0
-link	cuaU0	gpspps0
+link	$GPS_TTY_DEVICE	pps0
+link	$GPS_TTY_DEVICE	gpspps0
 EOL
 service devfs restart
 ```
@@ -141,6 +166,8 @@ EO_NTP
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
 
+
+
 ## Observe
 
 - watch the status in near real time (requires installing gnu-watch):
@@ -156,22 +183,6 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 - Sven Reifschneider, [High Precision Time with GPS on Pi](https://reifschneider.digital/blog/high-precision-time-gps-raspberry-pi-ntp)
 - [GNSS](https://github.com/BYO-NTP/recipes/wiki/gnss)
 - [NTP daemons](https://github.com/BYO-NTP/recipes/wiki/ntpd)
-
-### Bill of Materials
-
-| Item   | Vendor(s) | Cost  |
-| ------ | ------ | ------: |
-| USB NEO 6M module | [AliExpress](https://www.aliexpress.us/item/3256806531779498.html) | $6 |
-| USB to TTL Serial adapter | [Amzn](https://www.amazon.com/dp/B07BBPX8B8) | $12 |
-| Active GPS Antenna | [Amzn](https://www.amazon.com/dp/B083D59N55) | $11 |
-| F-F Breadboard Jumper wires | [Amzn](https://www.amazon.com/EDGELEC-Breadboard-1pin-1pin-Connector-Multicolored/dp/B07GD312VG) | $7 |
-| **Total** |      | **$36** |
-
-### Assembly
-
-Since modern mini PCs have no serial ports, add one with a USB to TTL serial adapter. See the [USB](https://github.com/BYO-NTP/recipes/wiki/usb) page for tips and more info.
-
-![USB-6M-assembly](https://byo-ntp.github.io/img/NEO-6M/usb-6m-assembly.jpeg)
 
 ## Performance
 

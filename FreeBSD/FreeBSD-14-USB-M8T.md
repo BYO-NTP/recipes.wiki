@@ -8,7 +8,7 @@ Install [FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Larkbox)
 
 ## 2. Configure the GNSS
 
-There's a [Bill of Materials](#Bill-of-Materials) and [assembly](#assembly) instructions below.
+There are [assembly instructions](https://github.com/BYO-NTP/recipes/wiki/USB-TTL#M8T) including a Bill of Materials.
 
 Once assembled, plug the USB adapter into a Windows computer with u-blox u-center installed. Configure your device per recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
 
@@ -17,29 +17,41 @@ Once assembled, plug the USB adapter into a Windows computer with u-blox u-cente
 Plug the USB adapter into the FreeBSD server and a few lines of text should be emitted to the console, dmesg, and /var/log/messages:
 
 ```sh
-dmesg | grep -i ftdi
+usbconfig | egrep -i 'uart|serial|blox'
 ```
 
 ```console
-ugen1.7: <FTDI FT232R USB UART> at usbus1
-uftdi0 on uhub2
-uftdi0: <FTDI FT232R USB UART, class 0/0, rev 2.00/6.00, addr 6> on usbus1
+ugen1.2: <FT232 Serial (UART) IC Future Technology Devices International, Ltd> at usbus1, cfg=0 md=HOST spd=FULL (12Mbps) pwr=ON (90mA)
 ```
 
-This tells us that FreeBSD recognized the USB adapter and [ucom](https://man.freebsd.org/cgi/man.cgi?query=ucom&sektion=4&format=html) has connected the serial port to the system.
+This tells us that FreeBSD recognized the USB adapter, the [uftdi](https://man.freebsd.org/cgi/man.cgi?query=uftdi&sektion=4&format=html) driver has configured it, and [ucom](https://man.freebsd.org/cgi/man.cgi?query=ucom&sektion=4&format=html) will have presented it as a tty. We can find the TTY with:
+
+```sh
+ls /dev/cuaU?
+```
+
+```console
+/dev/cuaU0
+```
+
+There it is at `cuaU0`. Export it so all the subsequent commands can find it:
+
+```sh
+export GPS_TTY_DEVICE=cuaU0
+```
 
 Get some data from it (Control-C to disconnect):
 
 ```sh
-cat /dev/cuaU0
+stty -f /dev/$GPS_TTY_DEVICE.init raw 115200 cs8 clocal -cstopb -parenb
+cat /dev/$GPS_TTY_DEVICE
 ```
 
 ```console
-$GNRMC,203047.00,A,4746.15203,N,12219.54384,W,0.000,,120525,,,A,V*06
-$GNZDA,203047.00,12,05,2025,00,00*79
-$GNRMC,203048.00,A,4746.15203,N,12219.54384,W,0.000,,120525,,,A,V*09
-$GNZDA,203048.00,12,05,2025,00,00*76
-$GNRMC,203049.00,A,4746.15203,N,12219.54
+$GPRMC,195620.00,A,4746.15594,N,12219.56078,W,0.124,,010725,,,A*65
+$GPZDA,195620.00,01,07,2025,00,00*6C
+$GPRMC,195621.00,A,4746.15601,N,12219.56099,W,0.125,,010725,,,A*65
+$GPZDA,195621.00,01,07,2025,00,00*6D
 ^C
 ```
 
@@ -50,7 +62,7 @@ The NTP daemons look to `/dev/gps0` by default, so link `gps0` to the serial por
 ```sh
 test -L /dev/gps0 && rm /dev/gps0
 grep -q gps0 /etc/devfs.conf && sed -i '' -e 's/^link.*gps0$//g' /etc/devfs.conf
-echo 'link	cuaU0	gps0' >> /etc/devfs.conf
+echo "link	$GPS_TTY_DEVICE	gps0" >> /etc/devfs.conf
 service devfs restart
 ```
 
@@ -69,8 +81,8 @@ Create PPS devfs links for the NTP daemons:
 test -L /dev/pps0 && rm /dev/pps0
 grep -q pps0 /etc/devfs.conf && sed -i '' -e 's/^link.*pps0$//g' /etc/devfs.conf
 cat >> /etc/devfs.conf <<EOL
-link	cuaU0	pps0
-link	cuaU0	gpspps0
+link	$GPS_TTY_DEVICE	pps0
+link	$GPS_TTY_DEVICE	gpspps0
 EOL
 
 service devfs restart
@@ -96,7 +108,7 @@ curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
 refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.135 prefer mode 8 baud 115200
-refclock pps  refid PPS  minpoll 1 maxpoll 2 time1 0.1
+refclock pps  refid PPS  minpoll 1 maxpoll 2 time1 0.12
 EO_NTPSEC
 )
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh

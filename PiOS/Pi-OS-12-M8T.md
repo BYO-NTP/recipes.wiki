@@ -10,7 +10,7 @@ Instructions to install Pi OS 12 on [Pi 4](https://github.com/BYO-NTP/recipes/wi
 
 ## 2. Configure the GNSS
 
-There's a [Bill of Materials](#Bill-of-Materials) and [assembly](#assembly) instructions for the LEA-M8T below.
+If needed, there are [assembly instructions](https://github.com/BYO-NTP/recipes/wiki/Pi-GPIO#M8T) for the LEA-M8T, including a Bill of Materials.
 
 **2.1** Program the GNSS
 
@@ -141,32 +141,6 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 - [raspi-config CLI](https://www.raspberrypi.com/documentation/computers/configuration.html#raspi-config-cli)
 - https://pinout.xyz/pinout/uart
 - adafruit [pi-setup instructions](https://learn.adafruit.com/adafruit-ultimate-gps-hat-for-raspberry-pi/pi-setup)
-
-### Bill of Materials
-
-| Item   | Vendor(s) | Cost  |
-| ------ | ------ | ------: |
-| Huawei WD22UGRC GPS module | [eBay](https://www.ebay.com/sch/i.html?_nkw=lea-m8t+huawei) | $25 |
-| SMA-F to SMB-F connector | [Amzn](https://www.amazon.com/dp/B00CVR4NN0) | $5 |
-| Active GPS Antenna, 30dB gain | [Amzn](https://www.amazon.com/dp/B083D59N55) | $11 |
-| 2P-F to 1P-F 2mm to 2.54mm Jumper wires | [Amzn](https://www.amazon.com/dp/B07FM72VBF) | $8 |
-| **Total** |      | **$49** |
-
-### Assembly
-
-The Huawei GNSS module has a LEA-M8T chip which supports GPS, Galileo, Beidou, and GLONASS.
-
-This photo shows the pinouts on the board. Note that you MUST cross the TxD and RxD pins. If the module isn't spewing data, check that the pins are crossed.
-
-Pins: 1 ANT 3V3, 2 3V3/VCC, 3 TXD, 4 NC, 5 RXD, 6 TP1/1PPS, 7 NC TP2, 8 GND
-
-For science, and because my antenna said 3-5v, I also tested connecting 5V to the antenna pin and it works great!
-
-<img src="https://byo-ntp.github.io/img/WD22UGRC/Huawei-WD22UGRC-LEA-M8T.jpg">
-
-Fully assembled:
-
-<img src="https://byo-ntp.github.io/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg">
 
 ## Performance
 

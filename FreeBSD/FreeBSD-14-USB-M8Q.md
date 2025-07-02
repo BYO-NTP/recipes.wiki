@@ -14,7 +14,7 @@ Install FreeBSD for [Pi 5](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi
 
 Configure the jumpers to `A` mode and plug a USB cable into the HAT and a Windows computer with u-blox u-center installed. Configure the GNSS per the recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
 
-Wire up the HAT to a FTDI-chip based [usb](https://github.com/BYO-NTP/recipes/wiki/usb) adapter and plug that into to your NTP server. See the [Assembly](#Assembly) photo below if needed.
+Wire up the HAT to a FTDI-chip based [usb](https://github.com/BYO-NTP/recipes/wiki/usb) adapter and plug that into to your NTP server. There are [assembly instructions](https://github.com/BYO-NTP/recipes/wiki/USB-TTL#6M) including a Bill of Materials.
 
 ## 3. Configure USB
 
@@ -36,7 +36,7 @@ service devfs restart
 Verify the USB serial adapter:
 
 ```sh
-usbconfig | grep -i uart
+usbconfig | egrep -i 'uart|serial'
 ```
 
 ```sh-session
@@ -121,12 +121,6 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 - [GNSS](https://github.com/BYO-NTP/recipes/wiki/gnss)
 - [NTP daemons](https://github.com/BYO-NTP/recipes/wiki/ntpd)
 - [USB](https://github.com/BYO-NTP/recipes/wiki/usb)
-
-### Assembly
-
-The built-in Silicon Labs USB adapter registers and enables NMEA communication but it does not expose PPS. Reading through the [M8Q schematic](https://files.waveshare.com/upload/e/e0/MAX-M8Q_GNSS_HAT_Sch.pdf) makes me believe that the PPS signal isn't wired to the USB adapter at all. Here I've wired the HAT to a $2 [FTDI USB to serial TTL adapter](https://www.aliexpress.us/item/3256805963737109.html). Note: the HAT doesn't power up without the 5V connected.
-
-<a href="https://byo-ntp.github.io/img/MAX-M8Q/usb-m8q-assembly.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/usb-m8q-assembly.jpeg" width="500px" alt="USB adapter with Waveshare MAX-M8Q hat assembled"></a>
 
 ## Performance
 

@@ -2,9 +2,9 @@
 
 ### GNSS Device Settings
 
-- configure your GNSS receiver to speak at 115200 baud.
-  - unless using an ancient server, ignore the warnings about ntp overflow
-  - use `gpsd --passive` to prevent [gpsd](https://github.com/BYO-NTP/recipes/wiki/gpsd) from changing your settings, like switching off NMEA output or resetting the baud to 9600.
+- configure your GNSS receiver port for 115200 baud, 8-bits, no parity. Because [ntp](https://www.ntp.org/documentation/drivers/driver20/) set the precedent and it's the 21st century.
+  - unless using an ancient server or a u-blox 7, ignore the warnings about ntp overflow
+  - use `gpsd --passive` to prevent [gpsd](https://github.com/BYO-NTP/recipes/wiki/gpsd) from changing your settings, like switching off NMEA output or resetting the baud to 9600. Unless using a u-blox 7. 
 - configure the GNSS to only send necessary NMEA messages:
   - with chrony + gpsd, at least `RMC` & `ZDA`
   - for ntp or NTPsec, just `ZDA`
@@ -84,6 +84,12 @@ Not good! When faced with a weak module or weak radio signals, I've had better l
 ### LEA-M8T
 
 When the M8T is first plugged in, the NMEA time is offset by a full second. Within a half hour of starting, that 1 second offset disappears.
+
+### 7M
+
+This GPS module doesn't store settings. It's the exception to using 115,200 baud, because it spits out TXT records instead of the desired messages when using anything but 9600.
+
+Like the 6M, it's somewhat sensitive to the antenna, but barely inserting most antenna and only engaging the first thread works reliably for me.
 
 ### 6M
 

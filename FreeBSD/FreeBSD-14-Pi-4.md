@@ -43,6 +43,25 @@ ssh root@pi4
 rmuser -y freebsd
 ```
 
+### work around 8/16GB RAM bug
+
+For details, see [wiki.freebsd.org/arm/Raspberry%20Pi](https://wiki.freebsd.org/arm/Raspberry%20Pi)
+
+```sh
+if [ "$(sysctl -n hw.physmem)" -gt 4294967296 ] && ! grep -q total_mem /boot/efi/config.txt; then
+    cat 'total_mem=4015' >> /boot/efi/config.txt
+fi
+```
+
+### install overlays
+
+The distributed FreeBSD image doesn't include most Pi overlays. Install the package and copy the overlays (~1.5 MB) to the EFI partition.
+
+```sh
+pkg install -y rpi-firmware
+cp -p /usr/local/share/rpi-firmware/overlays/* /boot/efi/overlays/
+```
+
 ### disable audio, bluetooth, & wifi
 
 This is a NTP server, we don't want wireless radios or sound.

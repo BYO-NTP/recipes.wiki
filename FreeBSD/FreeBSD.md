@@ -47,7 +47,7 @@ pkg upgrade -y
 pkg install -y curl
 ```
 
-This is primarily helpful for the documentation author. Many of the scripts use curl as a platform independent URL fetcher.
+This is primarily so the documentation doesn't need scores of "If Linux ... elif FreeBSD ... elif Darwin" blocks. The build scripts use curl as a platform independent URL fetcher. Once the NTP server is installed, curl can be deleted.
 
 ### ZSH
 

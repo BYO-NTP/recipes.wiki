@@ -73,7 +73,6 @@ To update/upgrade:
 ```sh
 pkg install -y ntp
 sysrc ntpd_program=/usr/local/sbin/ntpd
-sysrc ntpdate_program=/usr/local/sbin/ntpdate
 ```
 
 ### FreeBSD Ports

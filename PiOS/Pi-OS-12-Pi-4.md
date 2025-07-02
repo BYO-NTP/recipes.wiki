@@ -28,7 +28,7 @@ Set your Pi's FQDN:
 ```sh
 systemctl stop systemd-hostnamed
 systemctl disable systemd-hostnamed
-hostname pi4.example.com
+hostnamectl set-hostname pi4.example.com
 ```
 ----
 Shortcut: do everything below here with a lot less copy/paste!
