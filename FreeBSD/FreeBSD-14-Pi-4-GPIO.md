@@ -1,6 +1,6 @@
 | date  |  server  |  os  | gnss | daemon | 🗣️ |
 | ----- | :------: | :--: | :--: | :----: | -- |
-| 2025-06 |  Pi 4  | FreeBSD<br>14 | LEA-M8T<br>MAX-M8Q<br>7M<br>6M | chrony<br>NTPsec<br>ntp | [discuss](https://github.com/orgs/BYO-NTP/discussions/?) |
+| 2025-07 |  Pi 4  | FreeBSD<br>14 | LEA-M8T<br>MAX-M8Q<br>7M<br>6M | chrony<br>NTPsec<br>ntp | [discuss](https://github.com/orgs/BYO-NTP/discussions/?) |
 
 ## 1. Install OS
 
@@ -167,6 +167,36 @@ EO_NTP
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
 
+Alternatively, using [gpsd](https://github.com/BYO-NTP/recipes/wiki/gpsd) via the [SHM](https://www.ntp.org/documentation/drivers/driver28/) driver. Note that the SHM driver doesn't support PPS per-se, but configured this way, ntpd will lock onto the PPS refclock. The other way to get PPS is just use the PPS driver (# 22), but then what's the point of using `gpsd`?
+
+```sh
+export NTP_REFCLOCKS=$(cat <<EO_NTP_SHM
+server 127.127.28.0 minpoll 3 maxpoll 4
+fudge  127.127.28.0 refid NMEA time1 0.067 minjitter 0.03
+
+server 127.127.28.2 minpoll 3 maxpoll 4 prefer
+fudge  127.127.28.2 refid PPS
+EO_NTP_SHM
+)
+curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
+```
+
+On FreeBSD, even after installing gpsd with PPS support, PPS doesn't work (it does on Linux) using ntp's [GPSD-NG driver](https://www.ntp.org/documentation/drivers/driver46/) with gpsd. Here's the config that should work:
+
+```sh
+export NTP_REFCLOCKS=$(cat <<EO_NTP_NG
+server 127.127.46.0 minpoll 3 maxpoll 4 mode 0 prefer
+fudge 127.127.46.0 refid NMEA time2 $GNSS_OFFSET 
+
+server 127.127.46.128 minpoll 3 maxpoll 4 prefer
+fudge 127.127.46.128 refid PPS flag1 1 time1 0.0
+EO_NTP_NG
+)
+curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
+```
+
+The FreeBSD port of `gpsd-nox11` has the PPS option disabled. Therefore, gpsd can't be used for PPS without a. compiling from ports, which I think is a poor requirement on a Pi, or b. installing gpsd with x11 support, which brings in 400MB of bloat. Ick. I've submitted a [patch](https://github.com/freebsd/freebsd-ports/pull/422).
+
 ## Observe
 
 - watch the status in near real time (requires installing gnu-watch):
@@ -191,15 +221,15 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 
 | gnss | daemon | 🎯 µs | 📈  |
 | :---:| :----: | ----: | :-: | 
-| M8T  | chrony | 1.4 | <a href="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-chrony.png" width="300px"></a> |
-| M8Q  | chrony | 1.9 | <a href="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-chrony.png" width="300px"></a> |
-| 7M   | chrony |   | <a href="https://byo-ntp.github.io/img/NEO-7M/pi4-bsd-7m-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/pi4-bsd-7m-chrony.png" width="300px"></a> |
-| 6M   | chrony |    | <a href="https://byo-ntp.github.io/img/NEO-6M/pi4-bsd-6m-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/pi4-bsd-6m-chrony.png" width="300px"></a> |
-| M8T  | NTPsec | 7.0 | <a href="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-sec.png" width="300px"></a> |
-| M8Q  | NTPsec | 11.0 | <a href="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntpsec.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntpsec.png" width="300px"></a> |
-| 7M   | NTPsec |   | <a href="https://byo-ntp.github.io/img/NEO-7M/pi4-bsd-7m-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/pi4-bsd-7m-sec.png" width="300px"></a> |
-| 6M   | NTPsec |   | <a href="https://byo-ntp.github.io/img/NEO-6M/pi4-bsd-6m-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/pi4-bsd-6m-sec.png" width="300px"></a> |
-| M8T  |   ntp  | 4.0 | <a href="https://byo-ntp.github.io/img/WD22UGRC/pi4-pios-m8t-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-pios-m8t-ntp.png" width="300px"></a> |
-| M8Q  |   ntp  | 11.0 | <a href="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntp.png" width="300px"></a> |
-| 7M   |   ntp  |   | <a href="https://byo-ntp.github.io/img/NEO-7M/pi4-bsd-7m-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/pi4-bsd-7m-ntp.png" width="300px"></a> |
-| 6M   |   ntp  |  | <a href="https://byo-ntp.github.io/img/NEO-6M/pi4-bsd-6m-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/pi4-bsd-6m-ntp.png" width="300px"></a> |
+| M8T  | chrony | 1.4 | <a href="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-chrony.png" width="400px"></a> |
+| M8Q  | chrony | 1.9 | <a href="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-chrony.png" width="400px"></a> |
+| 7M   | chrony |   | <a href="https://byo-ntp.github.io/img/NEO-7M/pi4-bsd-7m-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/pi4-bsd-7m-chrony.png" width="400px"></a> |
+| 6M   | chrony |    | <a href="https://byo-ntp.github.io/img/NEO-6M/pi4-bsd-6m-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/pi4-bsd-6m-chrony.png" width="400px"></a> |
+| M8T  | NTPsec | 7.0 | <a href="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-sec.png" width="400px"></a> |
+| M8Q  | NTPsec | 11.0 | <a href="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntpsec.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntpsec.png" width="400px"></a> |
+| 7M   | NTPsec |   | <a href="https://byo-ntp.github.io/img/NEO-7M/pi4-bsd-7m-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/pi4-bsd-7m-sec.png" width="400px"></a> |
+| 6M   | NTPsec |   | <a href="https://byo-ntp.github.io/img/NEO-6M/pi4-bsd-6m-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/pi4-bsd-6m-sec.png" width="400px"></a> |
+| M8T  |   ntp  | 4.0 | <a href="https://byo-ntp.github.io/img/WD22UGRC/pi4-pios-m8t-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-pios-m8t-ntp.png" width="400px"></a> |
+| M8Q  |   ntp  | 11.0 | <a href="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntp.png" width="400px"></a> |
+| 7M   |   ntp  |   | <a href="https://byo-ntp.github.io/img/NEO-7M/pi4-bsd-7m-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/pi4-bsd-7m-ntp.png" width="400px"></a> |
+| 6M   |   ntp  |  | <a href="https://byo-ntp.github.io/img/NEO-6M/pi4-bsd-6m-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/pi4-bsd-6m-ntp.png" width="400px"></a> |

@@ -1,22 +1,24 @@
-| date |  server  | gnss | 🗣️ |
+# Assembly for...
+
+| date |  server  | gnss<br>(u-blox) | 🗣️ |
 | ---- | :------: | ---- | -- |
-| 2025-06 | Pi 4<br>Pi 5 | u-blox NEO-6M<br>u-blox NEO-7M<br>u-blox MAX-M8Q<br>u-blox LEA-M8T | [discuss](https://github.com/orgs/BYO-NTP/discussions/?) |
+| 2025-06 | Pi 4<br>Pi 5 | LEA-[M8T](#M8T)<br>MAX-[M8Q](#M8Q)<br>NEO-[7M](#7M)<br>NEO-[6M](#6M)| [discuss](https://github.com/orgs/BYO-NTP/discussions/?) |
 
-## Assembly
+Tip: click photos to enlarge.
 
-Tip: click photos to embiggen.
+## M8T
 
-### M8T
+The Huawei GNSS module has a LEA-M8T chip which supports GPS, Galileo, Beidou, and GLONASS. It does not have a USB port, so connect it to a [USB to TTL adapter](https://github.com/BYO-NTP/recipes/wiki/usb) for programming with [u-blox u-center](https://www.u-blox.com/en/product/u-center).
 
-The Huawei GNSS module has a LEA-M8T chip which supports GPS, Galileo, Beidou, and GLONASS. It does not have a USB port, so connect it to a USB to TTL adapter for programming with [u-blox u-center](https://www.u-blox.com/en/product/u-center).
-
-Pins: 1 ANT 3V3, 2 3V3/VCC, 3 TXD, 4 NC, 5 RXD, 6 TP1/1PPS, 7 NC TP2, 8 GND
+| pin | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| --- | - | - | - | - | - | - | - | - |
+| desc | ANT 3V3/5V | VCC/3V3 | TXD | NC | RXD | TP1/1PPS | NC TP2 | GND |
 
 This photo shows the pinouts on the board:
 
 <a href="https://byo-ntp.github.io/img/WD22UGRC/Huawei-WD22UGRC-LEA-M8T.jpg" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/Huawei-WD22UGRC-LEA-M8T.jpg" width="400px"></a>
 
-Note that you MUST cross the TxD and RxD pins. If the module isn't spewing data, check that the pins are crossed. If your antenna supports it (all of mine do), connect 5V to `pin 1`.
+Note that the TxD and RxD pins must be crossed. If the module isn't spewing data, check that the pins are crossed. If the antenna supports it (all of mine do), connect 5V to `pin 1`.
 
 Wired to the Pi 5 GPIO (identical wiring as Pi 4):
 
@@ -32,17 +34,38 @@ Bill of Materials
 | 2P-F to 1P-F 2mm to 2.54mm Jumper wires | [Amzn](https://www.amazon.com/dp/B07FM72VBF) | $8 |
 | **Total** |      | **$49** |
 
-### M8Q
+## M8Q
 
-Configure the jumpers to `A` mode and plug a USB cable into the HAT and a Windows computer with u-blox u-center installed. Configure per the recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
+Configure the USB block jumpers to `A` mode and plug a USB cable into the HAT and a Windows computer with u-blox u-center installed. Configure per the recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
 
 Restore the jumpers to 'B' mode (shown) and connect the hat to your Pi.
 
 <a href="https://byo-ntp.github.io/img/MAX-M8Q/waveshare-max-m8q-land.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/waveshare-max-m8q-land.jpeg" width="400" alt="Pi 4 with Waveshare MAX-M8Q hat assembled"></a>
 
-### 6M
+## 7M
 
-<a href="https://byo-ntp.github.io/img/NEO-6M/pi5-6m-assemble.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/pi5-6m-assemble.jpeg" width="500px"></a>
+Getting a GNSS on a breakout board with pins and a SMA connector make it dead simple to get connected to GPIO on a Pi, the pins on a USB to TTL adapter, or a RS-232 serial to TTL adapter.
+
+| pi 4 front | pi 4 back |
+| ---------- | --------- |
+|  | |
+
+## 6M
+
+Getting a GNSS on a breakout board with pins and a SMA connector make it dead simple to get connected to GPIO on a Pi, the pins on a USB to TTL adapter, or a RS-232 serial to TTL adapter.
+
+| pi 5 front | pi 4 front | pi 4 back |
+| ---------- | ---------- | --------- |
+| <a href="https://byo-ntp.github.io/img/NEO-6M/pi5-6m-assemble.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/pi5-6m-assemble.jpeg" width="300px"></a> |  <a href="https://byo-ntp.github.io/img/NEO-6M/pi4-6m-assembly-front.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/pi4-6m-assembly-front.jpeg" width="300px"></a> | <a href="https://byo-ntp.github.io/img/NEO-6M/pi4-6m-assembly.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/pi4-6m-assembly.jpeg" width="300px"></a> |
+
+Bill of Materials
+
+| Item   | Vendor(s) | Cost  |
+| ------ | ------ | ------: |
+| Bear GPS module 6M | [AliExpress](https://www.aliexpress.us/item/3256806531779498.html) | $6 |
+| Active GPS Antenna, 30dB gain | [Amzn](https://www.amazon.com/dp/B083D59N55) | $11 |
+| 5 Jumper wires |  | $3 |
+| **Total** |      | **$20** |
 
 ## References
 
