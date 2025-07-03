@@ -1,32 +1,42 @@
-| date |  server  |  os  | gnss | daemon | 🎯 | 🗣️ |
-| ---- | :------: | :--: | ---- | :----: | -: | -- |
-| 2025-06 | Chuwi Larkbox X<br>Raspberry Pi 4<br>Raspberry Pi 5 | FreeBSD<br>14 | u-blox NEO-6M | chrony<BR>NTPsec<BR>ntp | 4.5 µs<br>15 µs<br>25 µs | [link](https://github.com/orgs/BYO-NTP/discussions/14)
+| date |  server  |  os  | gnss | daemon | 🗣️ |
+| ---- | :------: | :--: | ---- | :----: | -- |
+| 2025-07 | Chuwi Larkbox X<br>Raspberry Pi 4<br>Raspberry Pi 5 | FreeBSD<br>14 | M8T<br>M8Q<br>7M<br>6M | chrony<BR>NTPsec<BR>ntp | [link](https://github.com/orgs/BYO-NTP/discussions/14)
 
 ## 1. Install OS
 
-FreeBSD install instructions for [Pi4](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4), [Pi 5](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-5), or [Larkbox](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Larkbox)
+FreeBSD install instructions for [Pi 4](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4), [Pi 5](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-5), or [Chuwi Larkbox](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Larkbox)
 
 ## 2. Configure the GNSS
 
-If needed, there are [assembly instructions](https://github.com/BYO-NTP/recipes/wiki/USB-TTL) including Bills of Materials.
+**2.1** If needed, there are [assembly instructions](https://github.com/BYO-NTP/recipes/wiki/USB-TTL) including Bills of Materials.
 
-Connect the serial pins of the GNSS to a USB adapter (see assembly page) and connect to a Windows computer that has u-blox u-center installed. Configure your device per recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
+**2.2** Connect the USB plug to a Windows computer that has u-blox u-center installed. Configure your device per recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
 
 ## 3. Configure USB
+
+If you don't use the mouse on your *server*, avoid potential interference from the USB driver detecting the GNSS serial adapter as a mouse:
+
+```sh
+sysrc devmatch_blocklist+="ums"
+```
 
 Plug the USB adapter into the FreeBSD server and a few lines of text should emit to the console, dmesg, and /var/log/messages:
 
 ```sh
-usbconfig | egrep -i 'uart|serial'
+usbconfig | egrep -i 'uart|serial|blox|gps'
 ```
 
 ```sh-session
+# FTDI USB to TTL adapter
 ugen1.2: <FT232 Serial (UART) IC Future Technology Devices International, Ltd> at usbus1, cfg=0 md=HOST spd=FULL (12Mbps) pwr=ON (90mA)
+# VK-162
+ugen1.6: <u-blox AG - www.u-blox.com u-blox 7 - GPS/GNSS Receiver> at usbus1
+umodem0: <u-blox AG - www.u-blox.com u-blox 7 - GPS/GNSS Receiver, class 2/0, rev 1.10/1.00, addr 5> on usbus1
 ```
 
-FreeBSD has recognized the USB device, the [uftdi](https://man.freebsd.org/cgi/man.cgi?query=uftdi&sektion=4&format=html) driver has configured it, and [ucom](https://man.freebsd.org/cgi/man.cgi?query=ucom&sektion=4&format=html) presents it as a tty.
+FreeBSD has recognized the USB device, the [uftdi](https://man.freebsd.org/cgi/man.cgi?query=uftdi&sektion=4&format=html) or [umodem](https://man.freebsd.org/cgi/man.cgi?query=umodem&apropos=0&sektion=4&manpath=FreeBSD+14.3-RELEASE&arch=default&format=html) driver has configured it, and [ucom](https://man.freebsd.org/cgi/man.cgi?query=ucom&sektion=4&format=html) will have presented it as a [tty](https://man.freebsd.org/cgi/man.cgi?query=tty&sektion=4).
 
-We can find the TTY with:
+Find the new TTY:
 
 ```sh
 ls /dev/cuaU?
@@ -72,7 +82,7 @@ EO_GPS_TTY
 service devd restart
 ```
 
-The NTP daemons look to `/dev/gps0` by default, so link `gps0` to the serial port using [devfs](https://man.freebsd.org/cgi/man.cgi?devfs):
+The NTP daemons look to `/dev/gps0` by default, so link `gps0` to the USB serial port using [devfs](https://man.freebsd.org/cgi/man.cgi?devfs):
 
 ```sh
 test -L /dev/gps0 && rm /dev/gps0
@@ -82,6 +92,8 @@ service devfs restart
 ```
 
 ## 4. Configure PPS
+
+Note: VK-162 devices should skip this step.
 
 Enable PPS on the UART CTS pin (to match the wiring, see [ucom](https://man.freebsd.org/cgi/man.cgi?query=ucom&sektion=4&format=html) for details):
 
@@ -93,6 +105,7 @@ grep -q pps_mode /boot/loader.conf || echo 'hw.usb.ucom.pps_mode=1' >> /boot/loa
 Create `/dev/pps0` for the NTP daemons using [devfs](https://man.freebsd.org/cgi/man.cgi?devfs) links:
 
 ```sh
+test -L /dev/pps0 && rm /dev/pps0
 grep -q pps0 /etc/devfs.conf && sed -i '' -e 's/^link.*pps0$//g' /etc/devfs.conf
 cat >> /etc/devfs.conf <<EOL
 link	$GPS_TTY_DEVICE	pps0
@@ -103,51 +116,58 @@ service devfs restart
 
 ## 5. Install a NTP daemon
 
+| gnss| NMEA offset | PPS offset |
+| ---:| :---------- | :--------- |
+| M8T |    0.14    |   0.1   |
+| M8Q |    0.09    |   0.1   |
+|  7M |    0.0     |         |
+| VK-162 | 0.05    |         |
+|  6M |    0.7     |   0.1   |
+
+The latency of each GNSS requires a custom offset (in milliseconds), so export the GNSS specific values from the table above (fill in the quotes):
+
+```sh
+export GNSS_OFFSET_NMEA=""
+export GNSS_OFFSET_PPS=""
+```
+
 Each section heading is a link with many more details about installing, configuring, and verifying that particular NTP daemon.
 
 ### [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
-refclock SHM 0         refid NMEA precision 0.02 poll 4 offset 0.074 trust
-refclock PPS /dev/pps0 refid PPS  precision 4e-7 poll 2 offset 0.1 lock NMEA
+refclock SHM 0         refid NMEA precision 3e-2 poll 4 offset $GNSS_OFFSET_NMEA prefer
+refclock PPS /dev/pps0 refid PPS  precision 5e-6 poll 2 offset $GNSS_OFFSET_PPS minsamples 32 lock NMEA trust
 EO_CHRONY
 )
 curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 ```
 
+Note: `minsamples 32` and a quick poll time (1 or 2) smoothes out much of the USB-induced jitter.
+
 ### [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec)
 
-NTPsec's NMEA+PPS has a pathological case when the GPS fix is lost and PPS drops. The accuracy then is worse than using only the NMEA source. Increasing the poll frequency as shown improves it but the [gpsd driver](https://docs.ntpsec.org/latest/driver_gpsd.html) handles that case much better.
-
-NTPsec gpsd, pi5
-
-```sh
-export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
-refclock gpsd unit 0   refid NMEA minpoll 3 maxpoll 4 time2 0.068
-refclock gpsd unit 128 refid PPS  minpoll 1 maxpoll 2 time1 0.000004 flag1 1 prefer
-EO_NTPSEC
-)
-curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
-```
-
-NTPsec gpsd, Larkbox
-
-```sh
-export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
-refclock gpsd minpoll 1 maxpoll 3 time2 0.061 mode 1 prefer
-EO_NTPSEC
-)
-curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
-```
+Note: NTPsec's NMEA+PPS has a pathological case when the GPS fix is lost and PPS drops. The accuracy then is worse than using only the NMEA source. Increasing the poll frequency to `minpoll 3 maxpoll 5` improves it but the [gpsd driver](https://docs.ntpsec.org/latest/driver_gpsd.html) handles that case much better. In every other case, reducing the polling time improves accuracy.
 
 NTPsec nmea
 
 ```sh
-export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
-refclock nmea refid NMEA minpoll 4 maxpoll 5 time2 0.073 prefer mode 8 baud 115200
-refclock pps  refid PPS  minpoll 3 maxpoll 5 time1 0.1   prefer
-EO_NTPSEC
+export NTP_REFCLOCKS=$(cat <<EO_NTPSEC_NMEA
+refclock nmea refid NMEA minpoll 4 maxpoll 5 time2 $GNSS_OFFSET_NMEA prefer mode 8 baud 115200
+refclock pps  refid PPS  minpoll 1 maxpoll 2 time1 $GNSS_OFFSET_PPS  prefer
+EO_NTPSEC_NMEA
+)
+curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
+```
+
+Alternatively, via  NTPsec's [GPSD JSON driver](https://docs.ntpsec.org/latest/driver_gpsd.html):
+
+```sh
+export NTP_REFCLOCKS=$(cat <<EO_NTPSEC_GPSD
+refclock gpsd unit 0   refid NMEA minpoll 3 maxpoll 5 time2 $GNSS_OFFSET_NMEA prefer
+refclock gpsd unit 128 refid PPS  minpoll 1 maxpoll 2 time1 0.0 flag1 1 prefer
+EO_NTPSEC_GPSD
 )
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```
@@ -157,11 +177,25 @@ curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP
 server 127.127.20.0 minpoll 4 maxpoll 5 mode 88 prefer
-fudge  127.127.20.0 refid NMEA time2 0.073 minjitter 0.03
+fudge  127.127.20.0 refid NMEA time2 $GNSS_OFFSET_NMEA minjitter 0.03 mindist 0.1
 
-server 127.127.22.0 minpoll 3 maxpoll 5
-fudge  127.127.22.0 refid PPS time1 0.1 minjitter 0.005
+server 127.127.22.0 minpoll 3 maxpoll 4
+fudge  127.127.22.0 refid PPS time1 $GNSS_OFFSET_PPS minjitter 0.005
 EO_NTP
+)
+curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
+```
+
+Alternatively, via gpsd using ntp's [GPSD-NG driver](https://www.ntp.org/documentation/drivers/driver46/):
+
+```sh
+export NTP_REFCLOCKS=$(cat <<EO_NTP_NG
+server 127.127.46.0 minpoll 3 maxpoll 4 mode 0 prefer
+fudge 127.127.46.0 refid NMEA time2 $GNSS_OFFSET_NMEA minjitter 0.05
+
+server 127.127.46.128 minpoll 3 maxpoll 4 prefer
+fudge 127.127.46.128 refid PPS flag1 1 time1 0.0
+EO_NTP_NG
 )
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
@@ -176,8 +210,10 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 
 ## References
 
-- [usb](https://github.com/BYO-NTP/recipes/wiki/usb)
+- [USB](https://github.com/BYO-NTP/recipes/wiki/usb)
+- FreeBSD [umodem](https://man.freebsd.org/cgi/man.cgi?query=umodem&apropos=0&sektion=4&manpath=FreeBSD+14.2-RELEASE)
 - ntpq, [ntp](https://www.ntp.org/documentation/4.2.8-series/ntpq/), [ntpsec](https://docs.ntpsec.org/latest/ntpq.html)
+- Austins Nerdy Things - [Revisiting Microsecond Accurate NTP](https://austinsnerdythings.com/2025/02/14/revisiting-microsecond-accurate-ntp-for-raspberry-pi-with-gps-pps-in-2025/)
 - Sven Reifschneider, [High Precision Time with GPS on Pi](https://reifschneider.digital/blog/high-precision-time-gps-raspberry-pi-ntp)
 - [GNSS](https://github.com/BYO-NTP/recipes/wiki/gnss)
 - [NTP daemons](https://github.com/BYO-NTP/recipes/wiki/ntpd)
@@ -189,4 +225,5 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 | M8T  | 3.3 µs<br><a href="https://byo-ntp.github.io/img/WD22UGRC/pi5-bsd-m8t-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi5-bsd-m8t-chrony.png" width="250px"></a> | 88 µs<br><a href="https://byo-ntp.github.io/img/WD22UGRC/pi5-bsd-m8t-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi5-bsd-m8t-sec.png" width="250px"></a> | 70 µs<br><a href="https://byo-ntp.github.io/img/WD22UGRC/pi5-bsd-m8t-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi5-bsd-m8t-ntp.png" width="250px"></a> |
 | M8Q  | 1.9 µs<br><a href="https://byo-ntp.github.io/img/MAX-M8Q/larkbox-bsd-m8q-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/larkbox-bsd-m8q-chrony.png" width="250px"></a> | 62 µs<br><a href="https://byo-ntp.github.io/img/MAX-M8Q/larkbox-bsd-m8q-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/larkbox-bsd-m8q-sec.png" width="250px"></a> | 61 µs<br><a href="https://byo-ntp.github.io/img/MAX-M8Q/larkbox-bsd-m8q-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/larkbox-bsd-m8q-ntp.png" width="250px"></a> |
 | 7M  | ? µs<br><a href="https://byo-ntp.github.io/img/NEO-7M/larkbox-bsd-7m-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/larkbox-bsd-7m-chrony.png" width="250px"></a> | ? µs<br><a href="https://byo-ntp.github.io/img/NEO-7M/larkbox-bsd-7m-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/larkbox-bsd-7m-sec.png" width="250px"></a> | ? µs<br><a href="https://byo-ntp.github.io/img/NEO-7M/larkbox-bsd-7m-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/larkbox-bsd-7m-ntp.png" width="250px"></a> |
+| VK-172 | 2600 µs<br><a href="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-chrony.png" width="250px"></a> | 5800 µs<br><a href="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-sec.png" width="250px"></a> | 6800 µs<br><a href="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-ntp.png" width="250px"></a> |
 | 6M  | 5 µs<br><a href="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-chrony.png" width="250px"></a> | 25 µs<br><a href="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-sec.png" width="250px"></a> | 22 µs<br><a href="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-ntp.png" width="250px"></a> |
