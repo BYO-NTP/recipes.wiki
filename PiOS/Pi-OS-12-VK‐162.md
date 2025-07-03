@@ -45,7 +45,7 @@ udevadm trigger
 
 | host | offset |
 | ---- | ------ |
-| pi5  | 0.7 |
+| pi5  | 0.06 |
 | pi4  |   |
 
 Exports a refclock config and then installs (if needed) and configures the NTP daemon.
@@ -64,7 +64,7 @@ curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
-refclock nmea minpoll 3 maxpoll 4 time2 0.052 mode 8 baud 115200
+refclock nmea minpoll 3 maxpoll 6 time2 0.06 mode 8 baud 115200
 EO_NTPSEC
 )
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
