@@ -1,5 +1,5 @@
 | date |  server  |  os  | gnss | daemon | 🗣️ |
-| ---- | :------: | :--: | ---- | :----: | -- |
+| ---- | :------: | :--: | :--: | :----: | -- |
 | 2025-07 | Chuwi Larkbox X<br>Raspberry Pi 4<br>Raspberry Pi 5 | FreeBSD<br>14 | M8T<br>M8Q<br>7M<br>6M | chrony<BR>NTPsec<BR>ntp | [link](https://github.com/orgs/BYO-NTP/discussions/14)
 
 ## 1. Install OS
@@ -120,7 +120,7 @@ service devfs restart
 | ---:| :---------- | :--------- |
 | M8T |    0.14    |   0.1   |
 | M8Q |    0.09    |   0.1   |
-|  7M |    0.0     |         |
+|  7M |    0.113   |   0.1   |
 | VK-162 | 0.05    |         |
 |  6M |    0.7     |   0.1   |
 
@@ -177,7 +177,7 @@ curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP
 server 127.127.20.0 minpoll 4 maxpoll 5 mode 88 prefer
-fudge  127.127.20.0 refid NMEA time2 $GNSS_OFFSET_NMEA minjitter 0.03 mindist 0.1
+fudge  127.127.20.0 refid NMEA time2 $GNSS_OFFSET_NMEA minjitter 0.03
 
 server 127.127.22.0 minpoll 3 maxpoll 4
 fudge  127.127.22.0 refid PPS time1 $GNSS_OFFSET_PPS minjitter 0.005
@@ -224,6 +224,6 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 | :---:| :----: | :----: | :----: |
 | M8T  | 3.3 µs<br><a href="https://byo-ntp.github.io/img/WD22UGRC/pi5-bsd-m8t-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi5-bsd-m8t-chrony.png" width="250px"></a> | 88 µs<br><a href="https://byo-ntp.github.io/img/WD22UGRC/pi5-bsd-m8t-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi5-bsd-m8t-sec.png" width="250px"></a> | 70 µs<br><a href="https://byo-ntp.github.io/img/WD22UGRC/pi5-bsd-m8t-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi5-bsd-m8t-ntp.png" width="250px"></a> |
 | M8Q  | 1.9 µs<br><a href="https://byo-ntp.github.io/img/MAX-M8Q/larkbox-bsd-m8q-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/larkbox-bsd-m8q-chrony.png" width="250px"></a> | 62 µs<br><a href="https://byo-ntp.github.io/img/MAX-M8Q/larkbox-bsd-m8q-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/larkbox-bsd-m8q-sec.png" width="250px"></a> | 61 µs<br><a href="https://byo-ntp.github.io/img/MAX-M8Q/larkbox-bsd-m8q-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/larkbox-bsd-m8q-ntp.png" width="250px"></a> |
-| 7M  | ? µs<br><a href="https://byo-ntp.github.io/img/NEO-7M/larkbox-bsd-7m-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/larkbox-bsd-7m-chrony.png" width="250px"></a> | ? µs<br><a href="https://byo-ntp.github.io/img/NEO-7M/larkbox-bsd-7m-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/larkbox-bsd-7m-sec.png" width="250px"></a> | ? µs<br><a href="https://byo-ntp.github.io/img/NEO-7M/larkbox-bsd-7m-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/larkbox-bsd-7m-ntp.png" width="250px"></a> |
+| 7M  | ? µs<br><a href="https://byo-ntp.github.io/img/NEO-7M/larkbox-bsd-7m-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/larkbox-bsd-7m-chrony.png" width="250px"></a> | ? µs<br><a href="https://byo-ntp.github.io/img/NEO-7M/larkbox-bsd-7m-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/larkbox-bsd-7m-sec.png" width="250px"></a> | 143 µs<br><a href="https://byo-ntp.github.io/img/NEO-7M/larkbox-bsd-7m-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/larkbox-bsd-7m-ntp.png" width="250px"></a> |
 | VK-172 | 2600 µs<br><a href="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-chrony.png" width="250px"></a> | 5800 µs<br><a href="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-sec.png" width="250px"></a> | 6800 µs<br><a href="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/VK-162/pi5-bsd-u7-ntp.png" width="250px"></a> |
-| 6M  | 5 µs<br><a href="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-chrony.png" width="250px"></a> | 25 µs<br><a href="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-sec.png" width="250px"></a> | 22 µs<br><a href="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-ntp.png" width="250px"></a> |
+| 6M  | 4.5 µs<br><a href="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-chrony.png" width="250px"></a> | 25 µs<br><a href="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-sec.png" width="250px"></a> | 22 µs<br><a href="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-ntp.png" width="250px"></a> |
