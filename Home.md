@@ -15,7 +15,7 @@ This site has only BYO-NTP local recipes, the [All Recipes](https://byo-ntp.gith
 
 Build pages should have a link to a Discussion page about *that* page.
 
-The installiong scripts are in the [tools repo](https://github.com/BYO-NTP/tools).
+The installation scripts are in the [tools repo](https://github.com/BYO-NTP/tools).
 
 ---
 
