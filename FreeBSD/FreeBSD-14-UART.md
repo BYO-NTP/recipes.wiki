@@ -39,7 +39,7 @@ The NTP daemons look to `/dev/gps0` by default, so link `gps0` to the serial por
 
 ```sh
 test -L /dev/gps0 && rm /dev/gps0
-grep -q gps0 /etc/devfs.conf && sed -i '' -e 's/^link.*gps0$//g' /etc/devfs.conf
+grep -q gps0 /etc/devfs.conf && sed -i '' -e '/^link.*gps0$/d' /etc/devfs.conf
 echo 'link	cuau0	gps0' >> /etc/devfs.conf
 service devfs restart
 ```
@@ -67,7 +67,7 @@ sysrc devfs_system_ruleset+="devfsrules_ntp"
 NTP daemons (and gpsd) expect to find PPS output at `/dev/pps0` but it's coming off a pin on /dev/cuau0. Alias it to `/dev/pps0`.
 
 ```sh
-grep -q pps0 /etc/devfs.conf && sed -i '' -e 's/^link.*pps0$//g' /etc/devfs.conf
+grep -q pps0 /etc/devfs.conf && sed -i '' -e '/^link.*pps0$/d' /etc/devfs.conf
 echo 'link    cuau0 pps0' >> /etc/devfs.conf
 service devfs restart
 ```

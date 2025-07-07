@@ -43,7 +43,7 @@ The NTP daemons look to `/dev/gps0` by default, so link `gps0` to the serial por
 
 ```sh
 test -L /dev/gps0 && rm /dev/gps0
-grep -q gps0 /etc/devfs.conf && sed -i '' -e 's/^link.*gps0$//g' /etc/devfs.conf
+grep -q gps0 /etc/devfs.conf && sed -i '' -e '/^link.*gps0$/d' /etc/devfs.conf
 echo 'link	cuau0	gps0' >> /etc/devfs.conf
 service devfs restart
 ```
@@ -80,12 +80,18 @@ sysrc devfs_system_ruleset+="devfsrules_ntp"
 NTP daemons (and gpsd) expect to find PPS output at `/dev/pps0` but the gpiopps module mounts it at `/dev/giopps0`. Alias it to `/dev/pps0`.
 
 ```sh
-grep -q pps0 /etc/devfs.conf && sed -i '' -e 's/^link.*pps0$//g' /etc/devfs.conf
+grep -q pps0 /etc/devfs.conf && sed -i '' -e '/^link.*pps0$/d' /etc/devfs.conf
 echo 'link    gpiopps0 pps0' >> /etc/devfs.conf
 service devfs restart
 ```
 
-Power off your Pi (`poweroff`). Connect the wires or install the hat. Power it back on.
+Power off your Pi:
+
+```sh
+poweroff
+```
+
+Disconnect the power, connect the jumper wires or install the hat, and plug the Pi power back in.
 
 ## 5. Verify
 
@@ -120,17 +126,17 @@ It works!
 
 ## 6. Install a NTP daemon
 
-| gnss| offset |
+| gnss| NMEA offset |
 | ---:| :----- |
 | M8T | 0.135  |
 | M8Q | 0.05   |
 |  7M | 0.1    |
 |  6M | 0.07   |
 
-The latency of each GNSS requires a custom offset (in milliseconds), so export the GNSS specific value from the table above:
+The latency of each GNSS requires a custom offset (in milliseconds). Export the GNSS specific offset from the table above that matches your GNSS:
 
 ```sh
-export GNSS_OFFSET="0.135"
+export GNSS_OFFSET_NMEA="0.1"
 ```
 
 Each following section heading is a link with many more details about installing, configuring, and verifying that particular NTP daemon.
@@ -139,7 +145,7 @@ Each following section heading is a link with many more details about installing
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
-refclock SHM 0         refid NMEA precision 0.02 poll 4 offset $GNSS_OFFSET
+refclock SHM 0         refid NMEA precision 0.02 poll 4 offset $GNSS_OFFSET_NMEA
 refclock PPS /dev/pps0 refid PPS  precision 4e-7 poll 2 lock NMEA trust
 EO_CHRONY
 )
@@ -150,7 +156,7 @@ curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
-refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 $GNSS_OFFSET mode 8 baud 115200 prefer
+refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 $GNSS_OFFSET_NMEA mode 8 baud 115200 prefer
 refclock pps  refid PPS  minpoll 1 maxpoll 2
 EO_NTPSEC
 )
@@ -162,7 +168,7 @@ curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP
 server 127.127.20.0 minpoll 3 maxpoll 4 mode 88 prefer
-fudge  127.127.20.0 refid NMEA time2 $GNSS_OFFSET minjitter 0.3
+fudge  127.127.20.0 refid NMEA time2 $GNSS_OFFSET_NMEA minjitter 0.3
 
 server 127.127.22.0 minpoll 3 maxpoll 4 prefer
 fudge  127.127.22.0 refid PPS minjitter 0.01
@@ -171,7 +177,7 @@ EO_NTP
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
 
-Alternatively, using [gpsd](https://github.com/BYO-NTP/recipes/wiki/gpsd) via the [SHM](https://www.ntp.org/documentation/drivers/driver28/) driver. Note that the SHM driver doesn't support PPS per-se, but configured this way, ntpd will lock onto the PPS refclock. The other way to get PPS is just use the PPS driver (# 22), but then what's the point of using `gpsd`?
+Alternatively, using [gpsd](https://github.com/BYO-NTP/recipes/wiki/gpsd) via the [SHM](https://www.ntp.org/documentation/drivers/driver28/) driver. Note that the SHM driver doesn't support PPS per-se, but configured this way, ntpd will lock onto the PPS refclock. The other way to get PPS is to use the PPS driver (# 22), but then what's the point of using `gpsd`?
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP_SHM
@@ -190,7 +196,7 @@ On FreeBSD, even after installing gpsd with PPS support, PPS doesn't work (it do
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP_NG
 server 127.127.46.0 minpoll 3 maxpoll 4 mode 0 prefer
-fudge 127.127.46.0 refid NMEA time2 $GNSS_OFFSET 
+fudge 127.127.46.0 refid NMEA time2 $GNSS_OFFSET_NMEA
 
 server 127.127.46.128 minpoll 3 maxpoll 4 prefer
 fudge 127.127.46.128 refid PPS flag1 1 time1 0.0
@@ -225,7 +231,7 @@ The FreeBSD port of `gpsd-nox11` has the PPS option disabled. Therefore, gpsd ca
 
 | gnss | chrony | NTPsec |  ntp  |
 | :---:| :----: | :----: | :----: |
-| M8T  | 1.4 µs<br><a href="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-chrony.png" width="250px"></a> | 7.0 µs<br><a href="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-bsd-m8t-sec.png" width="250px"></a> | 4.0 µs<br><a href="https://byo-ntp.github.io/img/WD22UGRC/pi4-pios-m8t-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/pi4-pios-m8t-ntp.png" width="250px"></a> |
-| M8Q  | 1.9 µs<br><a href="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-chrony.png" width="250px"></a> | 11 µs<br><a href="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-sec.png" width="250px"></a> | 11 µs<br><a href="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/pi4-pios-m8q-ntp.png" width="250px"></a> |
-| 7M  | ? µs<br><a href="https://byo-ntp.github.io/img/NEO-7M/pi4-bsd-7m-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/pi4-bsd-7m-chrony.png" width="250px"></a> | ? µs<br><a href="https://byo-ntp.github.io/img/NEO-7M/pi4-bsd-7m-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/pi4-bsd-7m-sec.png" width="250px"></a> | ? µs<br><a href="https://byo-ntp.github.io/img/NEO-7M/pi4-bsd-7m-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/pi4-bsd-7m-ntp.png" width="250px"></a> |
-| 6M  | 0.5 µs<br><a href="https://byo-ntp.github.io/img/NEO-6M/pi4-bsd-6m-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/pi4-bsd-6m-chrony.png" width="250px"></a> | 11 µs<br><a href="https://byo-ntp.github.io/img/NEO-6M/pi4-bsd-6m-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/pi4-bsd-6m-sec.png" width="250px"></a> | 12 µs<br><a href="https://byo-ntp.github.io/img/NEO-6M/pi4-bsd-6m-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/pi4-bsd-6m-ntp.png" width="250px"></a> |
+| M8T  | 1.4 µs<br><a href="https://byo-ntp.github.io/img/ublox/M8T/pi4-bsd-m8t-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8T/pi4-bsd-m8t-chrony.png" width="250px"></a> | 7.0 µs<br><a href="https://byo-ntp.github.io/img/ublox/M8T/pi4-bsd-m8t-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8T/pi4-bsd-m8t-sec.png" width="250px"></a> | 4.0 µs<br><a href="https://byo-ntp.github.io/img/ublox/M8T/pi4-pios-m8t-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8T/pi4-pios-m8t-ntp.png" width="250px"></a> |
+| M8Q  | 1.9 µs<br><a href="https://byo-ntp.github.io/img/ublox/M8Q/pi4-pios-m8q-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8Q/pi4-pios-m8q-chrony.png" width="250px"></a> | 11 µs<br><a href="https://byo-ntp.github.io/img/ublox/M8Q/pi4-pios-m8q-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8Q/pi4-pios-m8q-sec.png" width="250px"></a> | 11 µs<br><a href="https://byo-ntp.github.io/img/ublox/M8Q/pi4-pios-m8q-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8Q/pi4-pios-m8q-ntp.png" width="250px"></a> |
+| 7M  | ? µs<br><a href="https://byo-ntp.github.io/img/ublox/7M/pi4-bsd-7m-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/7M/pi4-bsd-7m-chrony.png" width="250px"></a> | ? µs<br><a href="https://byo-ntp.github.io/img/ublox/7M/pi4-bsd-7m-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/7M/pi4-bsd-7m-sec.png" width="250px"></a> | ? µs<br><a href="https://byo-ntp.github.io/img/ublox/7M/pi4-bsd-7m-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/7M/pi4-bsd-7m-ntp.png" width="250px"></a> |
+| 6M  | 0.5 µs<br><a href="https://byo-ntp.github.io/img/ublox/6M/pi4-bsd-6m-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/6M/pi4-bsd-6m-chrony.png" width="250px"></a> | 11 µs<br><a href="https://byo-ntp.github.io/img/ublox/6M/pi4-bsd-6m-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/6M/pi4-bsd-6m-sec.png" width="250px"></a> | 12 µs<br><a href="https://byo-ntp.github.io/img/ublox/6M/pi4-bsd-6m-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/6M/pi4-bsd-6m-ntp.png" width="250px"></a> |

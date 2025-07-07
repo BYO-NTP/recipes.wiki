@@ -88,7 +88,7 @@ The NTP daemons look to `/dev/gps0` by default, so link `gps0` to the USB serial
 
 ```sh
 test -L /dev/gps0 && rm /dev/gps0
-grep -q gps0 /etc/devfs.conf && sed -i '' -e 's/^link.*gps0$//g' /etc/devfs.conf
+grep -q gps0 /etc/devfs.conf && sed -i '' -e '/^link.*gps0$/d' /etc/devfs.conf
 echo "link	$GPS_TTY_DEVICE	gps0" >> /etc/devfs.conf
 service devfs restart
 ```
@@ -108,7 +108,7 @@ Create `/dev/pps0` for the NTP daemons using [devfs](https://man.freebsd.org/cgi
 
 ```sh
 test -L /dev/pps0 && rm /dev/pps0
-grep -q pps0 /etc/devfs.conf && sed -i '' -e 's/^link.*pps0$//g' /etc/devfs.conf
+grep -q pps0 /etc/devfs.conf && sed -i '' -e '/^link.*pps0$/d' /etc/devfs.conf
 cat >> /etc/devfs.conf <<EOL
 link	$GPS_TTY_DEVICE	pps0
 link	$GPS_TTY_DEVICE	gpspps0

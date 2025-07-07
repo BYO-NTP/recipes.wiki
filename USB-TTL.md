@@ -49,7 +49,7 @@ Note: The built-in Silicon Labs USB adapter registers and enables NMEA communica
 
 ## 7M
 
-<a href="https://byo-ntp.github.io/img/ublox/7M/7m-uart.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/7M/7m-uart.jpeg" width="600px"></a>
+<a href="https://byo-ntp.github.io/img/ublox/7M/7m-uart.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/7M/7m-uart.jpeg" width="300px"></a>
 
 ## VK-162
 
@@ -59,7 +59,7 @@ The VK-162 is an all-in-one including the antenna & USB port, so no assembly is 
 
 Assembly
 
-![6M USB Assembly](https://byo-ntp.github.io/img/ublox/6M/6m-USB.jpeg)
+<a href="https://byo-ntp.github.io/img/ublox/6M/6m-USB.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/6M/6m-USB.jpeg" width="300px">
 
 Bill of Materials
 
