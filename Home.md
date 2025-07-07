@@ -1,4 +1,14 @@
-Welcome to the BYO-NTP wiki!
+Welcome to the Build Your Own NTP wiki!
+
+Main BYO NTP pages:
+
+| All Recipes | BYO NTP Recipes | DNS SRV tool |
+| ----- | ------ | ------- |
+| <a href="https://byo-ntp.github.io"><img src="https://byo-ntp.github.io/img/wiki/all-recipes.png" width="200px"></a> | <a href="https://byo-ntp.github.io/byo-ntp-recipes.html"><img src="https://byo-ntp.github.io/img/wiki/byo-ntp-recipes.png" width="200px"> | <a href="https://byo-ntp.github.io/srv-lookup.html"><img src="" width="200px"></a> |
+| A filterable list of every NTP build recipe on the internet | A filterable list of BYO NTP build recipes | DNS SRV lookup tool |
+
+
+
 
 BYO-NTP is a resource for builders and aspiring builders of Network Time Protocol servers.
 
