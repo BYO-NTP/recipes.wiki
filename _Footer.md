@@ -1,0 +1,1 @@
+[All NTP Recipes](https://byo-ntp.github.io) • [BYO NTP Recipes](https://byo-ntp.github.io/byontp-recipes.html) • [DNS SRV lookup tool](https://byo-ntp.github.io/srv-lookup.html)
