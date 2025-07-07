@@ -13,7 +13,13 @@ ubxtool -e BINARY
 ubxtool -d NMEA
 ```
 
-perform a Time Survey In
+Configure a u-blox 7M for ntpd NMEA compatibility:
+
+```sh
+service gpsd onestart
+ubxtool -P 14.00 -e NMEA -d BINARY -s 9600 -S 115200 localhost:2947:/dev/gps0
+service gpsd stop
+```
 
 ```sh
 ubxtool -P 22 -p TIM-SVIN
@@ -38,25 +44,31 @@ ubxtool -w1 -p CFG-TP5,1
 ubxtool -w1 -p CFG-TP5,0,,,1000000,250000,100000,25000,,0x77
 ubxtool -w1 -p CFG-TP5,0
 ubxtool -w1 -p SAVE
-
 ubxtool -e NMEA
 ubxtool -p CFG-TP5
 ubxtool -g CFG-TP5
 ```
 
+```sh
 ubxtool -P 18.00 -p MON-VER
+```
 
-	UBX-MON-VER:
-	  swVersion ROM CORE 3.01 (107888)
-	  hwVersion 00080000
-	  extension FWVER=SPG 3.01
-	  extension PROTVER=18.00
-	  extension GPS;GLO;GAL;BDS
-	  extension SBAS;IMES;QZSS
+```console
+UBX-MON-VER:
+	swVersion ROM CORE 3.01 (107888)
+	hwVersion 00080000
+	extension FWVER=SPG 3.01
+	extension PROTVER=18.00
+	extension GPS;GLO;GAL;BDS
+	extension SBAS;IMES;QZSS
+```
 
+```sh
 ubxtool -P 18.00 -S 115200 -s 115200
+ubxtool -P 22 -p MON-VER
+```
 
- ubxtool -P 22 -p MON-VER
+```console
 UBX-MON-VER:
   swVersion EXT CORE 3.01 (111141)
   hwVersion 00080000
@@ -67,7 +79,7 @@ UBX-MON-VER:
   extension FIS=0xEF4015 (100111)
   extension GPS;GLO;GAL;BDS
   extension SBAS;IMES;QZSS
-
+```
 
 ubxtool -p CFG-GNSS -v 2
 	(shows enabled GNSS)

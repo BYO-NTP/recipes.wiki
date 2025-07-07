@@ -15,14 +15,18 @@ chmod 755 ntp-offset.sh
 ./ntp-offset.sh NMEA
 ```
 
-        Calculating offset for NMEA in /var/log/ntpsec/peerstats
-        74.5247 ms
+```console
+Calculating offset for NMEA in /var/log/ntpsec/peerstats
+74.5247 ms
+```
 
 ```sh
 ./ntp-offset.sh PPS
 ```
 
-        No matching records
+```console
+No matching records
+```
 
 ### After at least an hour
 

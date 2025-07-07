@@ -16,13 +16,13 @@ The Huawei GNSS module has a LEA-M8T chip which supports GPS, Galileo, Beidou, a
 
 This photo shows the pinouts on the board:
 
-<a href="https://byo-ntp.github.io/img/WD22UGRC/Huawei-WD22UGRC-LEA-M8T.jpg" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/Huawei-WD22UGRC-LEA-M8T.jpg" width="400px"></a>
+<a href="https://byo-ntp.github.io/img/ublox/M8T/Huawei-WD22UGRC-LEA-M8T.jpg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8T/Huawei-WD22UGRC-LEA-M8T.jpg" width="400px"></a>
 
 Note that the TxD and RxD pins must be crossed. If the module isn't spewing data, check that the pins are crossed. If the antenna supports it (all of mine do), connect 5V to `pin 1`.
 
 Wired to the Pi 5 GPIO (identical wiring as Pi 4):
 
-<a href="https://byo-ntp.github.io/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/H-WD22UGRC-Pi5.jpeg" width="400px"></a>
+<a href="https://byo-ntp.github.io/img/ublox/M8T/H-WD22UGRC-Pi5.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8T/H-WD22UGRC-Pi5.jpeg" width="400px"></a>
 
 Bill of Materials
 
@@ -40,15 +40,15 @@ Configure the USB block jumpers to `A` mode and plug a USB cable into the HAT an
 
 Restore the jumpers to 'B' mode (shown) and connect the hat to your Pi.
 
-<a href="https://byo-ntp.github.io/img/MAX-M8Q/waveshare-max-m8q-land.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/waveshare-max-m8q-land.jpeg" width="400" alt="Pi 4 with Waveshare MAX-M8Q hat assembled"></a>
+<a href="https://byo-ntp.github.io/img/ublox/M8Q/m8q-GPIO-pi4.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8Q/m8q-GPIO-pi4.jpeg" width="400" alt="Pi 4 with Waveshare MAX-M8Q hat assembled"></a>
 
 ## 7M
 
 Getting a GNSS on a breakout board with pins and a SMA connector make it dead simple to get connected to GPIO on a Pi, the pins on a USB to TTL adapter, or a RS-232 serial to TTL adapter.
 
-| pi 4 front | pi 4 back |
-| ---------- | --------- |
-|  | |
+| pi 5 front | pi 4 front | pi 4 back |
+| ---------- | ---------- | --------- |
+| <a href="https://byo-ntp.github.io/img/ublox/7M/7m-GPIO-pi5.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/7M/7m-GPIO-pi5.jpeg" width="300px"></a> |  <a href="https://byo-ntp.github.io/img/ublox/7M/7m-GPIO-pi4" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/7M/7m-GPIO-pi4" width="300px"></a> | <a href="https://byo-ntp.github.io/img/ublox/7M/7m-GPIO-pi4-rear.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/7M/7m-GPIO-pi4-rear.jpeg" width="300px"></a> |
 
 ## 6M
 
@@ -56,7 +56,7 @@ Getting a GNSS on a breakout board with pins and a SMA connector make it dead si
 
 | pi 5 front | pi 4 front | pi 4 back |
 | ---------- | ---------- | --------- |
-| <a href="https://byo-ntp.github.io/img/NEO-6M/pi5-6m-assemble.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/pi5-6m-assemble.jpeg" width="300px"></a> |  <a href="https://byo-ntp.github.io/img/NEO-6M/pi4-6m-assembly-front.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/pi4-6m-assembly-front.jpeg" width="300px"></a> | <a href="https://byo-ntp.github.io/img/NEO-6M/pi4-6m-assembly.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/pi4-6m-assembly.jpeg" width="300px"></a> |
+| <a href="https://byo-ntp.github.io/img/ublox/6M/6m-GPIO-pi5.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/6M/6m-GPIO-pi5.jpeg" width="300px"></a> |  <a href="https://byo-ntp.github.io/img/ublox/6M/6m-GPIO-pi4" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/6M/6m-GPIO-pi4" width="300px"></a> | <a href="https://byo-ntp.github.io/img/ublox/6M/6m-GPIO-pi4-rear.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/6M/6m-GPIO-pi4-rear.jpeg" width="300px"></a> |
 
 Bill of Materials
 

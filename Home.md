@@ -1,6 +1,4 @@
-Welcome to the Build Your Own NTP wiki!
-
-Main BYO NTP pages:
+Welcome to the Build Your Own NTP wiki! The main BYO NTP pages are:
 
 | All Recipes | BYO NTP Recipes | DNS SRV tool |
 | ----- | ------ | ------- |
@@ -26,4 +24,3 @@ In April of 2025, I was chatting with a fellow network EngiNerd about NTP server
 Stratum 1 NTP server operators are chuckling right now–they **know** how deep the rabbit hole goes. Many have forgotten more about NTP than I know. This site is written from the fresh-eyed perspective of someone deep diving into the deep end of NTP time.
 
 I had an abundance of curiosity and time. Add to that a Pi 4, a Pi 5, 2 micro servers, and 2 server-grade servers (older SAS era). I dipped a toe in the water and bought a VK-162 USB GPS mouse. And then a M8Q and M8T. And a 6M and a 7M, and a collection of jumper wires, USB to TTL adapters. serial to TTL adapters, and more!
-

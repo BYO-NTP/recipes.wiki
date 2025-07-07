@@ -57,7 +57,7 @@ export GPS_TTY_DEVICE=cuaU0
 Get some data from it (Control-C to disconnect):
 
 ```sh
-stty -f /dev/$GPS_TTY_DEVICE.init raw cs8 clocal -cstopb -parenb 115200
+stty -f /dev/$GPS_TTY_DEVICE.init cs8 clocal -cstopb -parenb -echo raw 115200
 cat /dev/$GPS_TTY_DEVICE
 ```
 
@@ -78,7 +78,7 @@ test -d /usr/local/etc/devd || mkdir -p /usr/local/etc/devd
 cat > /usr/local/etc/devd/gps_tty_init.conf <<EO_GPS_TTY
 notify 0 {
         match "cdev" "cuaU[0-1]";
-        action "stty -f /dev/$cdev.init raw cs8 clocal -cstopb -parenb 115200";
+        action "stty -f /dev/$cdev.init cs8 clocal -cstopb -parenb -echo raw 115200";
 };
 EO_GPS_TTY
 service devd restart

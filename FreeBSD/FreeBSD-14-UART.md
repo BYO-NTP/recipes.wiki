@@ -29,7 +29,7 @@ Configure the serial port permanently:
 test -d /usr/local/etc/devd || mkdir -p /usr/local/etc/devd
 cat > /usr/local/etc/devd/gps_tty_init.conf <<EO_GPS_TTY
 notify 0 {
-  action "stty -f /dev/cuau0.init cs8 clocal -cstopb -parenb raw 115200";
+  action "stty -f /dev/cuau0.init cs8 clocal -cstopb -parenb -echo raw 115200";
 };
 EO_GPS_TTY
 service devd restart

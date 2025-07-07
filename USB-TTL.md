@@ -15,11 +15,12 @@ Pinout:
 
 This photo shows the pinouts on the board. Note that you MUST cross the TxD and RxD pins. If the module isn't spewing data, check that the pins are reversed. If the antenna supports it (all of mine do), connect 5V to `pin 1`.
 
-<a href="https://byo-ntp.github.io/img/WD22UGRC/Huawei-WD22UGRC-LEA-M8T.jpg" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/Huawei-WD22UGRC-LEA-M8T.jpg" width="400px"></a>
+<a href="https://byo-ntp.github.io/img/ublox/M8T/Huawei-WD22UGRC-LEA-M8T.jpg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8T/Huawei-WD22UGRC-LEA-M8T.jpg" width="400px"></a>
 
-This photo shows it wired up:
+These photos show it wired up:
 
-<a href="https://byo-ntp.github.io/img/WD22UGRC/Huawei-WD22UGRC-assembled.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/WD22UGRC/Huawei-WD22UGRC-assembled.jpeg" width="400px"></a>
+<a href="https://byo-ntp.github.io/img/ublox/M8T/m8t-USB.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8T/m8t-USB.jpeg" width="300px"></a> <a href="https://byo-ntp.github.io/img/ublox/M8T/m8t-pi5-USB.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8T/m8t-pi5-USB.jpeg" width="300px"></a>
+
 
 Bill of Materials
 
@@ -42,13 +43,13 @@ The Waveshare HAT works best on the [Pi 4/5 with Pi OS](https://github.com/BYO-N
 
 **2** Configure the jumpers back to `B` mode and wire up the HAT to a FTDI-chip based [usb](https://github.com/BYO-NTP/recipes/wiki/usb) adapter and plug that into to your NTP server. Here I've wired the HAT to a $2 [FTDI USB to serial TTL adapter](https://www.aliexpress.us/item/3256805963737109.html). Note: the HAT needs 5V connected.
 
-<a href="https://byo-ntp.github.io/img/MAX-M8Q/usb-m8q-assembly.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/MAX-M8Q/usb-m8q-assembly.jpeg" width="500px" alt="USB adapter with Waveshare MAX-M8Q hat assembled"></a>
+<a href="https://byo-ntp.github.io/img/ublox/M8Q/m8q-USB.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8Q/m8q-USB.jpeg" width="300px" alt="USB adapter with Waveshare MAX-M8Q hat assembled"></a>
 
 Note: The built-in Silicon Labs USB adapter registers and enables NMEA communication but it does not expose PPS. The Silicon Labs drivers on Linux and FreeBSD don't have specific PPS support (bad omen) and reading through the [M8Q schematic](https://files.waveshare.com/upload/e/e0/MAX-M8Q_GNSS_HAT_Sch.pdf) makes me believe that the PPS signal on this hat isn't wired to the USB adapter at all.
 
 ## 7M
 
-<a href="https://byo-ntp.github.io/img/NEO-7M/uart-7m-assemble.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-7M/uart-7m-assemble.jpeg" width="600px"></a>
+<a href="https://byo-ntp.github.io/img/ublox/7M/7m-uart.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/7M/7m-uart.jpeg" width="600px"></a>
 
 ## VK-162
 
@@ -58,9 +59,7 @@ The VK-162 is an all-in-one including the antenna & USB port, so no assembly is 
 
 Assembly
 
-![USB-6M-assembly](https://byo-ntp.github.io/img/NEO-6M/usb-6m-assembly.jpeg)
-
-<a href="https://byo-ntp.github.io/img/NEO-6M/pi5-6m-assemble.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/NEO-6M/pi5-6m-assemble.jpeg" width="600px"></a>
+![6M USB Assembly](https://byo-ntp.github.io/img/ublox/6M/6m-USB.jpeg)
 
 Bill of Materials
 
