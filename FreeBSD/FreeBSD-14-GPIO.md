@@ -1,4 +1,6 @@
-This page is a build recipe for a Stratum 1 NTP server on a Raspberry Pi 4 with FreeBSD 14, using one of the 4 GNSS listed in the table and any of the NTP daemons listed. For the best precision, this recipe connects the GNSS to the Pi via jumpers to the Pi GPIO header. This build is comparable to the [UART](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-UART) build (for PCs with serial ports) and superior to the [USB build](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-USB) for servers without either.
+This page is a build recipe for a Stratum 1 NTP server on a Raspberry Pi 4 with FreeBSD 14, using one of the 4 GNSS listed in the table and any of the NTP daemons listed. For the best precision, this recipe connects the GNSS to the Pi via jumpers to the Pi GPIO header. This build is comparable to the [UART](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-UART) build (for PCs with serial ports) and superior to the [USB build](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-USB) for servers with neither.
+
+Pi 5 Note: FreeBSD doesn't support the Pi 5 yet. A workaround uses the [FreeBSD 14 USB](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-USB) recipe.
 
 | date  |  server  |  os  | gnss | daemon | 🗣️ |
 | ----- | :------: | :--: | :--: | :----: | -- |
