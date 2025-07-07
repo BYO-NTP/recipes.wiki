@@ -1,6 +1,8 @@
 
 Since modern mini PCs have no serial ports, add one with a USB to TTL serial adapter. See the [USB](https://github.com/BYO-NTP/recipes/wiki/usb) page for recommendations, tips, and more info.
 
+On this page are assembly instructions for the LEA-[M8T](#M8T), MAX-[M8Q](#M8Q), NEO-[7M](#7M), NEO-[6M](#6M), and [VK-162/U7](#U7).
+
 ## M8T
 
 Assembly
@@ -37,7 +39,7 @@ Bill of Materials
 
 ## M8Q
 
-The Waveshare HAT works best on the [Pi 4/5 with Pi OS](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-M8Q) and the [Pi 4 with FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4-GPIO). Here it connects via USB, which works everywhere else.
+The Waveshare MAX-M8Q HAT works best on the [Pi 4/5 with Pi OS](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-M8Q) and the [Pi 4 with FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4-GPIO). Here it connects via USB, which works everywhere else.
 
 **1.** Configure the jumpers to `A` mode and plug a USB cable into the HAT and a Windows computer with u-blox u-center installed. Configure the GNSS per the recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
 
@@ -47,13 +49,15 @@ The Waveshare HAT works best on the [Pi 4/5 with Pi OS](https://github.com/BYO-N
 
 Note: The built-in Silicon Labs USB adapter registers and enables NMEA communication but it does not expose PPS. The Silicon Labs drivers on Linux and FreeBSD don't have specific PPS support (bad omen) and reading through the [M8Q schematic](https://files.waveshare.com/upload/e/e0/MAX-M8Q_GNSS_HAT_Sch.pdf) makes me believe that the PPS signal on this hat isn't wired to the USB adapter at all.
 
+- Waveshare: [MAX-M8Q product page](https://www.waveshare.com/max-m8q-gnss-hat.htm), [MAX-M8Q wiki page](https://www.waveshare.com/wiki/MAX-M8Q_GNSS_HAT)
+
 ## 7M
 
 <a href="https://byo-ntp.github.io/img/ublox/7M/7m-uart.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/7M/7m-uart.jpeg" width="300px"></a>
 
-## VK-162
+## U7
 
-The VK-162 is an all-in-one including the antenna & USB port, so no assembly is required. The major downside is that it doesn't export PPS.
+The ublox U7 / VK-162 is an all-in-one including the antenna & USB port, so no assembly is required. The major downside is that it doesn't export PPS. This limits accuracy to the milliseconds range.
 
 ## 6M
 

@@ -2,7 +2,7 @@
 
 | date |  server  | gnss<br>(u-blox) | 🗣️ |
 | ---- | :------: | ---- | -- |
-| 2025-06 | Pi 4<br>Pi 5 | LEA-[M8T](#M8T)<br>MAX-[M8Q](#M8Q)<br>NEO-[7M](#7M)<br>NEO-[6M](#6M)| [discuss](https://github.com/orgs/BYO-NTP/discussions/?) |
+| 2025-06 | Pi 4<br>Pi 5 | LEA-[M8T](#M8T)<br>MAX-[M8Q](#M8Q)<br>NEO-[7M](#7M)<br>NEO-[6M](#6M) | [discuss](https://github.com/orgs/BYO-NTP/discussions/?) |
 
 Tip: click photos to enlarge.
 
