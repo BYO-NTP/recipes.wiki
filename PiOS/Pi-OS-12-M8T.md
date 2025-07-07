@@ -25,8 +25,8 @@ There are three ways:
 Liberate the serial port from the console:
 
 ```sh
-raspi-config nonint do_serial_cons 0
-raspi-config nonint do_serial_hw 1
+raspi-config nonint do_serial_hw 0
+raspi-config nonint do_serial_cons 1
 systemctl disable --now serial-getty@ttyAMA0.service
 systemctl mask serial-getty@ttyAMA0.service
 ```
@@ -139,6 +139,8 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 - [GNSS](https://github.com/BYO-NTP/recipes/wiki/gnss)
 - [NTP daemons](https://github.com/BYO-NTP/recipes/wiki/ntpd)
 - [raspi-config CLI](https://www.raspberrypi.com/documentation/computers/configuration.html#raspi-config-cli)
+  - [do_serial_hw](https://www.raspberrypi.com/documentation/computers/configuration.html#serial-nonint)
+  - [do_serial_console](https://www.raspberrypi.com/documentation/computers/configuration.html#serial-console-nonint)
 - https://pinout.xyz/pinout/uart
 - adafruit [pi-setup instructions](https://learn.adafruit.com/adafruit-ultimate-gps-hat-for-raspberry-pi/pi-setup)
 

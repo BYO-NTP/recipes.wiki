@@ -15,10 +15,10 @@ Configure the jumpers on the HAT to `A` mode and plug a USB cable into the HAT a
 Liberate the serial port from the console:
 
 ```sh
+raspi-config nonint do_serial_hw 0
+raspi-config nonint do_serial_cons 1
 systemctl disable --now serial-getty@ttyAMA0.service
 systemctl mask serial-getty@ttyAMA0.service
-raspi-config nonint do_serial_cons 0
-raspi-config nonint do_serial_hw 0
 ```
 
 Create a symlink to `/dev/gps0` and enable `low_latency` on the serial port:
@@ -143,6 +143,9 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 - tiagofreire - [Raspberry Pi 5B NTP Server - Stratum 1 (with Uputronics GPS HAT)](https://github.com/tiagofreire-pt/rpi_uputronics_stratum1_chrony/tree/main)
 - [Austin - Pi 5 + PPS + chrony](https://austinsnerdythings.com/2025/02/14/revisiting-microsecond-accurate-ntp-for-raspberry-pi-with-gps-pps-in-2025/)
 - [Austin - Pi + USB](https://austinsnerdythings.com/2021/09/29/millisecond-accurate-chrony-ntp-with-a-usb-gps-for-12-usd/)
+- [raspi-config CLI](https://www.raspberrypi.com/documentation/computers/configuration.html#raspi-config-cli)
+  - [do_serial_hw](https://www.raspberrypi.com/documentation/computers/configuration.html#serial-nonint)
+  - [do_serial_console](https://www.raspberrypi.com/documentation/computers/configuration.html#serial-console-nonint)
 
 ## Performance
 

@@ -1,3 +1,5 @@
+This page is a build recipe for Stratum 1 NTP servers on any server with FreeBSD 14, using one of the 4 GNSS listed in the table and any of the NTP daemons listed. For modern computers that cannot build using the [UART](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-UART) or [GPIO](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4-GPIO) recipes which can attain increased precision, this is a very good solution.
+
 | date |  server  |  os  | gnss | daemon | 🗣️ |
 | ---- | :------: | :--: | :--: | :----: | -- |
 | 2025-07 | Chuwi Larkbox X<br>Raspberry Pi 4<br>Raspberry Pi 5 | FreeBSD<br>14 | M8T<br>M8Q<br>7M<br>6M | chrony<BR>NTPsec<BR>ntp | [link](https://github.com/orgs/BYO-NTP/discussions/14)

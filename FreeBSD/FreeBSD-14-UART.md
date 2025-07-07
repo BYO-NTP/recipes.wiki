@@ -1,3 +1,5 @@
+This page is a build recipe for a Stratum 1 NTP server on a server with serial (UART) ports, with FreeBSD 14, one of the 4 GNSS listed in the table, and any of the NTP daemons listed. For the best precision, this recipe connects the GNSS to the server via a RS232 Serial to TTL adapter. This build is comparable to the Pi-only [GPIO build](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4-GPIO) build and superior to the [USB build](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-USB) for servers without either.
+
 | date  |  server  |  os  | gnss | daemon | 🗣️ |
 | ----- | :------: | :--: | :--: | :----: | -- |
 | 2025-07 | Generic | FreeBSD<br>14 | LEA-M8T<br>MAX-M8Q<br>7M<br>6M | chrony<br>NTPsec<br>ntp | [discuss](https://github.com/orgs/BYO-NTP/discussions/?) |

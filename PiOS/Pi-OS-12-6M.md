@@ -17,8 +17,8 @@ After the GNSS is configured, wire it to the Pi as shown on the [Pi GPIO assembl
 Liberate the serial port from the console:
 
 ```sh
-raspi-config nonint do_serial_cons 0
-raspi-config nonint do_serial_hw 1
+raspi-config nonint do_serial_hw 0
+raspi-config nonint do_serial_cons 1
 systemctl disable --now serial-getty@ttyAMA0.service
 systemctl mask serial-getty@ttyAMA0.service
 ```
@@ -148,6 +148,8 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 - [Linux PPS](http://linuxpps.org/doku.php)
 - [PPS - Pulse Per Second](https://www.kernel.org/doc/html/latest/driver-api/pps.html)
 - [raspi-config CLI](https://www.raspberrypi.com/documentation/computers/configuration.html#raspi-config-cli)
+  - [do_serial_hw](https://www.raspberrypi.com/documentation/computers/configuration.html#serial-nonint)
+  - [do_serial_console](https://www.raspberrypi.com/documentation/computers/configuration.html#serial-console-nonint)
 - https://pinout.xyz/pinout/uart
 
 ## Assembly
