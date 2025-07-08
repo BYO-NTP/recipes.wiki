@@ -133,7 +133,7 @@ export GNSS_OFFSET_NMEA=""
 export GNSS_OFFSET_PPS=""
 ```
 
-Each section heading is a link with many more details about installing, configuring, and verifying that particular NTP daemon.
+If needed, each section heading is a link with many more details about installing, configuring, and verifying that particular NTP daemon. Otherwise, choose the commands for the NTP daemon you want and the installer will do the rest.
 
 ### [chrony](https://github.com/BYO-NTP/recipes/wiki/chrony)
 
@@ -212,13 +212,11 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 
 ## References
 
-- [USB](https://github.com/BYO-NTP/recipes/wiki/usb)
+- BYO-NTP, [GNSS](https://github.com/BYO-NTP/recipes/wiki/gnss), [NTP daemons](https://github.com/BYO-NTP/recipes/wiki/ntpd), [USB](https://github.com/BYO-NTP/recipes/wiki/usb)
 - FreeBSD [umodem](https://man.freebsd.org/cgi/man.cgi?query=umodem&apropos=0&sektion=4&manpath=FreeBSD+14.2-RELEASE)
 - ntpq, [ntp](https://www.ntp.org/documentation/4.2.8-series/ntpq/), [ntpsec](https://docs.ntpsec.org/latest/ntpq.html)
 - Austins Nerdy Things - [Revisiting Microsecond Accurate NTP](https://austinsnerdythings.com/2025/02/14/revisiting-microsecond-accurate-ntp-for-raspberry-pi-with-gps-pps-in-2025/)
 - Sven Reifschneider, [High Precision Time with GPS on Pi](https://reifschneider.digital/blog/high-precision-time-gps-raspberry-pi-ntp)
-- [GNSS](https://github.com/BYO-NTP/recipes/wiki/gnss)
-- [NTP daemons](https://github.com/BYO-NTP/recipes/wiki/ntpd)
 
 ## Performance
 

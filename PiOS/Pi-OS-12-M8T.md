@@ -94,7 +94,7 @@ Each section heading is a link with many more details about installing, configur
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
-refclock SHM 0         refid NMEA precision 3e-2 poll 2 offset 0.120
+refclock SHM 0         refid NMEA precision 3e-2 poll 2 offset 0.115
 refclock PPS /dev/pps0 refid PPS  precision 4e-7 poll 2 lock NMEA trust
 EO_CHRONY
 )
@@ -105,7 +105,7 @@ curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
-refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.125 prefer mode 8 baud 115200
+refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 0.115 prefer mode 8 baud 115200
 refclock pps  refid PPS  minpoll 1 maxpoll 2
 EO_NTPSEC
 )

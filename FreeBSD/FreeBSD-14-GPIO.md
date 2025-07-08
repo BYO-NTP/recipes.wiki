@@ -16,7 +16,7 @@ Pi 5 Note: FreeBSD doesn't support the Pi 5 yet. A workaround uses the [FreeBSD 
 
 Follow the instructions for your GNSS on the [Pi-GPIO Assembly](https://github.com/BYO-NTP/recipes/wiki/Pi-GPIO) page.
 
-## 3. Configure UART
+## 3. Configure the UART
 
 Tell getty to ignore `ttyu0` (aka cuau0), the GPS serial port:
 
@@ -145,7 +145,7 @@ Each following section heading is a link with many more details about installing
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
-refclock SHM 0         refid NMEA precision 0.02 poll 4 offset $GNSS_OFFSET_NMEA
+refclock SHM 0         refid NMEA precision 3e-2 poll 4 offset $GNSS_OFFSET_NMEA
 refclock PPS /dev/pps0 refid PPS  precision 4e-7 poll 2 lock NMEA trust
 EO_CHRONY
 )

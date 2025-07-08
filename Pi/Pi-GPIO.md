@@ -8,7 +8,7 @@ Tip: click photos to enlarge.
 
 ## M8T
 
-The Huawei GNSS module has a LEA-M8T chip which supports GPS, Galileo, Beidou, and GLONASS. It does not have a USB port, so connect it to a [USB to TTL adapter](https://github.com/BYO-NTP/recipes/wiki/usb) for programming with [u-blox u-center](https://www.u-blox.com/en/product/u-center).
+The Huawei GNSS module has a LEA-M8T chip which supports GPS, Galileo, Beidou, and GLONASS. It does not have a USB port, so connect it to a [USB to TTL adapter](https://github.com/BYO-NTP/recipes/wiki/usb) for programming with [u-blox u-center](https://www.u-blox.com/en/product/u-center). Configure per the recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
 
 | pin | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 | --- | - | - | - | - | - | - | - | - |
@@ -22,7 +22,7 @@ Note that the TxD and RxD pins must be crossed. If the module isn't spewing data
 
 Wired to the Pi 5 GPIO (identical wiring as Pi 4):
 
-<a href="https://byo-ntp.github.io/img/ublox/M8T/H-WD22UGRC-Pi5.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8T/H-WD22UGRC-Pi5.jpeg" width="400px"></a>
+<a href="https://byo-ntp.github.io/img/ublox/M8T/m8t-GPIO.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8T/m8t-GPIO.jpeg" width="400px"></a>
 
 Bill of Materials
 
@@ -52,7 +52,9 @@ Getting a GNSS on a breakout board with pins and a SMA connector make it dead si
 
 ## 6M
 
-Getting a GNSS on a breakout board with pins and a SMA connector make it dead simple to get connected to GPIO on a Pi, the pins on a USB to TTL adapter, or a RS-232 serial to TTL adapter.
+Connect the NEO-6M to a USB to Serial TTL adapter and plug the USB port into a Windows computer with u-blox u-center installed. Configure per the recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
+
+Getting a 6M on a breakout board with pins and a SMA connector make it dead simple to get connected to the GPIO on a Pi, the pins on a USB to TTL adapter, or a RS-232 serial to TTL adapter.
 
 | pi 5 front | pi 4 front | pi 4 back |
 | ---------- | ---------- | --------- |
