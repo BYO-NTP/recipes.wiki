@@ -74,6 +74,7 @@ In the output we see two serial ports. This is a Pi 5 so `ttyAMA10` is the dedic
 Read some data from gps0: (Control-C to disconnect):
 
 ```sh
+stty -F /dev/gps0 cs8 clocal -cstopb -parenb -echo raw 115200
 cat /dev/gps0
 ```
 
