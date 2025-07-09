@@ -110,8 +110,9 @@ ppstest /dev/pps0
 trying PPS source "/dev/pps0"
 found PPS source "/dev/pps0"
 ok, found 1 source(s), now start fetching data...
-source 0 - assert 1747026175.000003161, sequence: 4756 - clear  1747023968.100025259, sequence: 2549
-source 0 - assert 1747026176.000000660, sequence: 4757 - clear  1747023968.100025259, sequence: 2549
+source 0 - assert 1752101802.415352718, sequence: 224 - clear  0.000000000, sequence: 0
+source 0 - assert 1752101803.415361180, sequence: 225 - clear  0.000000000, sequence: 0
+source 0 - assert 1752101804.415369716, sequence: 226 - clear  0.000000000, sequence: 0
 ^C
 ```
 
