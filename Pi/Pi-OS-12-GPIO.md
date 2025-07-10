@@ -1,6 +1,6 @@
-| date |  server  | os  | gnss | daemon | 🎯 | 🗣️ |
-| ---- | :------: | :-: | ---- | :----: | -: | -- |
-| 2025-06 | Raspberry Pi 4<br>Raspberry Pi 5 | Pi OS<br>12 | 6M<br>U7<br>M8Q<br>M8T | chrony<br>NTPsec<br>ntp | ? µs<br>4 µs<br>31 µs | [discuss](https://github.com/orgs/BYO-NTP/discussions/17) |
+| date |  server  | os  | gnss | daemon | 🗣️ |
+| ---- | :------: | :-: | ---- | :----: | -- |
+| 2025-06 | Raspberry Pi 4<br>Raspberry Pi 5 | Pi OS<br>12 | 6M<br>U7<br>M8Q<br>M8T | chrony<br>NTPsec<br>ntp | [discuss](https://github.com/orgs/BYO-NTP/discussions/12) |
 
 ## 1. Install OS
 
@@ -21,17 +21,17 @@ systemctl disable --now serial-getty@ttyAMA0.service
 systemctl mask serial-getty@ttyAMA0.service
 ```
 
-Symlink the actual TTY at `/dev/ttyAMA0` to `/dev/gps0` where the NTP daemons expect them. Enable `low_latency` on the serial port:
+Symlink the TTY at `/dev/ttyAMA0` to `/dev/gps0` where the NTP daemons expect it. Enable `low_latency` on the serial port:
 
 ```sh
 apt install -y setserial
-cat > /etc/udev/rules.d/10-gps.rules <<EOL
+cat > /etc/udev/rules.d/10-gps.rules <<EO_UDEV
 # symlink /dev/ttyAMA0 to /dev/gps0
 KERNEL=="ttyAMA0", SYMLINK+="gps0", GROUP="dialout", MODE="0660"
 
 # configure the serial port for low latency.
 KERNEL=="ttyAMA0", RUN+="/bin/setserial /dev/ttyAMA0 low_latency"
-EOL
+EO_UDEV
 udevadm control --reload-rules
 ```
 
@@ -68,10 +68,9 @@ dmesg | grep -i uart
 [    3.165578] 1f00030000.serial: ttyAMA0 at MMIO 0x1f00030000 (irq = 126, base_baud = 0) is a PL011 AXI
 ```
 
-In the output we see two serial ports. This is a Pi 5 so `ttyAMA10` is the dedicated console port and `ttyAMA0` is the GPIO serial port 0 that the GNSS is wired to. Read some data from gps0: (Control-C to disconnect):
-:
+In the output we see two serial ports. This is a Pi 5 so `ttyAMA10` is the dedicated console port and `ttyAMA0` is the GPIO serial port 0 that the GNSS is wired to.
 
-Read some data from gps0: (Control-C to disconnect):
+Configure the serial port and read some data from `/dev/gps0`: (Control-C to disconnect):
 
 ```sh
 stty -F /dev/gps0 cs8 clocal -cstopb -parenb -echo raw 115200
@@ -118,21 +117,23 @@ source 0 - assert 1752101804.415369716, sequence: 226 - clear  0.000000000, sequ
 
 Yay, that works too.
 
-Note: if your GNSS hasn't got a fix yet, you may need to wait up to 20 minutes before you get PPS output. If the board has a PPS LED, check that it's blinking. If not, wait until it is. If necessary, move the GPS unit outdoors where it has a clear view of the entire sky.
+Note: it can take up to 20 minutes for the GNSS to get a fix and start outputting PPS signals. If the board has a PPS LED, it will blink every second when it has a fix. If necessary, move the GPS unit to where it has a clear view of the entire sky.
 
 ## 6. Install a NTP daemon
 
-| gnss| NMEA offset |
-| ---:| :----- |
-| M8T | 0.115 |
-| M8Q | 0.055 |
-|  7M | 0.113 |
-|  6M | 0.07  |
+### Offsets
 
-The latency of each GNSS requires a custom offset (in milliseconds). Export the GNSS specific offset from the table above that matches your GNSS:
+The latency of each GNSS requires a custom offset (in milliseconds). Export the GNSS specific offset from the table that matches your GNSS:
+
+| gnss| NMEA  | gpsd  |
+| ---:| :---- | :---- |
+| M8T | 0.115 | 0.115 |
+| M8Q | 0.05  | 0.06  |
+|  7M | 0.11  |   |
+|  6M | 0.07  | .120 |
 
 ```sh
-export GNSS_OFFSET_NMEA="0.1"
+export GNSS_OFFSET_NMEA=""
 ```
 
 Each section heading is a link with many more details about installing, configuring, and verifying that particular NTP daemon.
@@ -141,8 +142,8 @@ Each section heading is a link with many more details about installing, configur
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
-refclock SHM 0         refid NMEA precision 0.03 poll 2 offset $GNSS_OFFSET_NMEA
-refclock PPS /dev/pps0 refid PPS  precision 4e-7 poll 2 lock NMEA trust
+refclock SHM 0         refid NMEA precision 4e-2 poll 2 offset $GNSS_OFFSET_NMEA
+refclock PPS /dev/pps0 refid PPS  precision 4e-6 poll 2 lock NMEA trust
 EO_CHRONY
 )
 curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
@@ -152,8 +153,8 @@ curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC
-refclock nmea refid NMEA minpoll 3 maxpoll 5 time2 $GNSS_OFFSET_NMEA prefer mode 8 baud 115200
-refclock pps  refid PPS  minpoll 3 maxpoll 4
+refclock nmea refid NMEA minpoll 3 maxpoll 4 time2 $GNSS_OFFSET_NMEA prefer mode 8 baud 115200
+refclock pps  refid PPS  minpoll 1 maxpoll 2
 EO_NTPSEC
 )
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
@@ -164,15 +165,17 @@ or with gpsd:
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC_GPSD
 refclock shm unit 0 refid NMEA minpoll 3 maxpoll 4 time1 $GNSS_OFFSET_NMEA
-refclock shm unit 2 refid PPS  minpoll 1 maxpoll 2 time1 0.0 prefer
+refclock shm unit 2 refid PPS  minpoll 1 maxpoll 2 prefer
 
 #refclock gpsd unit 0   refid NMEA minpoll 3 maxpoll 4 time2 0.068 prefer
-#refclock gpsd unit 128 refid PPS  minpoll 1 maxpoll 2 time1 0.0 flag1 1
+#refclock gpsd unit 128 refid PPS  minpoll 1 maxpoll 2 flag1 1
 # gpsd unit 128 works on FreeBSD (1.2.3) but not Debian 12 (1.2.4)
 EO_NTPSEC_GPSD
 )
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```
+
+Note, if the GNSS doesn't maintain a solid 3D fix, increase the minpoll to 4 and maxpoll to 5 to reduce the inaccuracies when the fix is lost.
 
 ### [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp)
 
@@ -198,15 +201,14 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 
 ## Reference
 
-- [GNSS](https://github.com/BYO-NTP/recipes/wiki/gnss)
-- [NTP daemons](https://github.com/BYO-NTP/recipes/wiki/ntpd)
-- [Linux PPS](http://linuxpps.org/doku.php)
-- [PPS - Pulse Per Second](https://www.kernel.org/doc/html/latest/driver-api/pps.html)
-- [raspi-config CLI](https://www.raspberrypi.com/documentation/computers/configuration.html#raspi-config-cli)
-  - [do_serial_hw](https://www.raspberrypi.com/documentation/computers/configuration.html#serial-nonint)
-  - [do_serial_console](https://www.raspberrypi.com/documentation/computers/configuration.html#serial-console-nonint)
+- BYO-NTP: [GNSS](https://github.com/BYO-NTP/recipes/wiki/gnss), [NTP daemons](https://github.com/BYO-NTP/recipes/wiki/ntpd)
+- Linux: [PPS](http://linuxpps.org/doku.php), [PPS - Pulse Per Second](https://www.kernel.org/doc/html/latest/driver-api/pps.html)
+- raspi-config: [CLI](https://www.raspberrypi.com/documentation/computers/configuration.html#raspi-config-cli)
+  - [do_serial_hw](https://www.raspberrypi.com/documentation/computers/configuration.html#serial-nonint), [do_serial_console](https://www.raspberrypi.com/documentation/computers/configuration.html#serial-console-nonint)
 - https://pinout.xyz/pinout/uart
-
+- tiagofreire - [Raspberry Pi 5B NTP Server - Stratum 1 (with Uputronics GPS HAT)](https://github.com/tiagofreire-pt/rpi_uputronics_stratum1_chrony/tree/main)
+- [Austin - Pi 5 + PPS + chrony](https://austinsnerdythings.com/2025/02/14/revisiting-microsecond-accurate-ntp-for-raspberry-pi-with-gps-pps-in-2025/)
+- [Austin - Pi + USB](https://austinsnerdythings.com/2021/09/29/millisecond-accurate-chrony-ntp-with-a-usb-gps-for-12-usd/)
 
 ## Performance
 

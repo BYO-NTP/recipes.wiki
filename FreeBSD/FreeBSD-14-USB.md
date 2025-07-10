@@ -8,7 +8,7 @@ This page is a build recipe for Stratum 1 NTP servers on any USB-equipped server
 
 FreeBSD install instructions for [Pi 4](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4), [Pi 5](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-5), or [Chuwi Larkbox](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Larkbox). For everything else, just follow the [FreeBSD handbook](https://docs.freebsd.org/en/books/handbook/bsdinstall/).
 
-## 2. Configure the GNSS
+## 2. Configure GNSS
 
 **2.1** If needed, there are [assembly instructions](https://github.com/BYO-NTP/recipes/wiki/USB-TTL) including Bills of Materials.
 

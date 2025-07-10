@@ -42,6 +42,9 @@ Restore the jumpers to 'B' mode (shown) and connect the hat to your Pi.
 
 <a href="https://byo-ntp.github.io/img/ublox/M8Q/m8q-GPIO-pi4.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8Q/m8q-GPIO-pi4.jpeg" width="400" alt="Pi 4 with Waveshare MAX-M8Q hat assembled"></a>
 
+- Waveshare: [product page](https://www.waveshare.com/max-m8q-gnss-hat.htm), [wiki](https://www.waveshare.com/wiki/MAX-M8Q_GNSS_HAT)
+
+
 ## 7M
 
 Getting a GNSS on a breakout board with pins and a SMA connector make it dead simple to get connected to GPIO on a Pi, the pins on a USB to TTL adapter, or a RS-232 serial to TTL adapter.
@@ -58,7 +61,7 @@ Getting a 6M on a breakout board with pins and a SMA connector make it dead simp
 
 | pi 5 front | pi 4 front | pi 4 back |
 | ---------- | ---------- | --------- |
-| <a href="https://byo-ntp.github.io/img/ublox/6M/6m-GPIO-pi5.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/6M/6m-GPIO-pi5.jpeg" width="300px"></a> |  <a href="https://byo-ntp.github.io/img/ublox/6M/6m-GPIO-pi4" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/6M/6m-GPIO-pi4" width="300px"></a> | <a href="https://byo-ntp.github.io/img/ublox/6M/6m-GPIO-pi4-rear.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/6M/6m-GPIO-pi4-rear.jpeg" width="300px"></a> |
+| <a href="https://byo-ntp.github.io/img/ublox/6M/6m-GPIO-pi5.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/6M/6m-GPIO-pi5.jpeg" width="300px"></a> |  <a href="https://byo-ntp.github.io/img/ublox/6M/6m-GPIO-pi4.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/6M/6m-GPIO-pi4.jpeg" width="300px"></a> | <a href="https://byo-ntp.github.io/img/ublox/6M/6m-GPIO-pi4-rear.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/6M/6m-GPIO-pi4-rear.jpeg" width="300px"></a> |
 
 Bill of Materials
 
@@ -75,3 +78,4 @@ Bill of Materials
 - u-blox [u-center](https://www.u-blox.com/en/product/u-center)
 - Waveshare: [product page](https://www.waveshare.com/max-m8q-gnss-hat.htm), [wiki](https://www.waveshare.com/wiki/MAX-M8Q_GNSS_HAT)
 - ntp, [Configuring NMEA Refclocks NEO-M8T](https://support.ntp.org/Support/ConfiguringNMEARefclocks#A_181BLOX_NEO_45M8T)
+- adafruit [pi-setup instructions](https://learn.adafruit.com/adafruit-ultimate-gps-hat-for-raspberry-pi/pi-setup)

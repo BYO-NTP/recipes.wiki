@@ -3,7 +3,7 @@ There's a flood of the USB to TTL serial adapters available for < $15. In my exp
 
 Sadly, all the USB adapters currently available are USB 2.0. A USB 3.0 chip could decrease the USB latency.
 
-The Silicon Labs CP2102 is just fine for NMEA but is not well suited to PPS. When using PPS via with a CP2102, the latency is 3x higher than with the FTDI adapters and the jitter is tens of milliseconds higher. I suspect this is due to differences in FreeBSD's uslcom driver and the [Linux CP 210x driver](https://github.com/torvalds/linux/blob/master/drivers/usb/serial/cp210x.c) is known to be dysfunctional for PPS as well.
+The Silicon Labs CP2102 is just fine for NMEA but is not well suited to PPS. When using PPS via with a CP2102, the latency is 3x higher than with the FTDI adapters and the jitter is tens of milliseconds higher. I suspect this is due to differences in FreeBSD's uslcom driver. The [Linux CP 210x driver](https://github.com/torvalds/linux/blob/master/drivers/usb/serial/cp210x.c) is known to be dysfunctional for PPS as well.
 
 
 
@@ -20,4 +20,3 @@ The Silicon Labs CP2102 is just fine for NMEA but is not well suited to PPS. Whe
   - [Bug 255143: uslcom: Garbled output](https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=255143)
   - [Bug 278716 - uslcom(4) serial driver w/FreeBSD > 13.2](https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=278716)
 - [Linux CP210x driver](https://github.com/torvalds/linux/blob/master/drivers/usb/serial/cp210x.c)
-  

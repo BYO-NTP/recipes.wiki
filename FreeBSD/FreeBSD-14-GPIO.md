@@ -12,11 +12,11 @@ Pi 5 Note: FreeBSD doesn't support the Pi 5 yet. A workaround uses the [FreeBSD 
 
 **1.2** Install [a silent u-boot](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-u-boot-silent)
 
-## 2. Configure the GNSS
+## 2. Configure GNSS
 
 Follow the instructions for your GNSS on the [Pi-GPIO Assembly](https://github.com/BYO-NTP/recipes/wiki/Pi-GPIO) page.
 
-## 3. Configure the UART
+## 3. Configure UART
 
 Tell getty to ignore `ttyu0` (aka cuau0), the GPS serial port:
 

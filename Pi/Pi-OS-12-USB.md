@@ -8,7 +8,7 @@ Instructions for [Pi 4](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-4) o
 
 ## 2. Configure the GNSS
 
-Connect the VK-162 to a USB port of a Windows computer with u-blox u-center installed. Configure per the recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
+Connect the GNSS to a USB port of a Windows computer with u-blox u-center installed. Configure per the recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
 
 Then plug the USB plug into your NTP server.
 
