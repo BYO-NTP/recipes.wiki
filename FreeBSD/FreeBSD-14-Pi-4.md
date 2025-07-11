@@ -49,7 +49,7 @@ For details, see [wiki.freebsd.org/arm/Raspberry%20Pi](https://wiki.freebsd.org/
 
 ```sh
 if [ "$(sysctl -n hw.physmem)" -gt 4294967296 ] && ! grep -q total_mem /boot/efi/config.txt; then
-    cat 'total_mem=4015' >> /boot/efi/config.txt
+    echo 'total_mem=4015' >> /boot/efi/config.txt
 fi
 ```
 
