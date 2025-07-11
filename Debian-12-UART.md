@@ -2,7 +2,7 @@ This page is a build recipe for a Stratum 1 NTP server on a server with serial (
 
 | date  |  server  |  os  | gnss | daemon | 🗣️ |
 | ----- | :------: | :--: | :--: | :----: | -- |
-| 2025-07 | Generic | Debian<br>12 | LEA-M8T<br>MAX-M8Q<br>7M<br>6M | chrony<br>NTPsec<br>ntp | [discuss](https://github.com/orgs/BYO-NTP/discussions/?) |
+| 2025-07 | Generic | Debian<br>12 | LEA-M8T<br>MAX-M8Q<br>7M<br>6M | chrony<br>NTPsec<br>ntp | [discuss](https://github.com/orgs/BYO-NTP/discussions/9) |
 
 ## 1. Install OS
 
