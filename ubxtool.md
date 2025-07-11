@@ -21,6 +21,12 @@ ubxtool -P 14.00 -e NMEA -d BINARY -s 9600 -S 115200 localhost:2947:/dev/gps0
 service gpsd stop
 ```
 
+Configure a u-blox 8
+
+```sh
+uboxtool -P 18.00 -e NMEA -d BINARY 
+```
+
 ```sh
 ubxtool -P 22 -p TIM-SVIN
 ubxtool -P 22 -p CFG-TMODE2

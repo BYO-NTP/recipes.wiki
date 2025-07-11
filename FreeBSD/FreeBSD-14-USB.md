@@ -10,7 +10,7 @@ FreeBSD install instructions for [Pi 4](https://github.com/BYO-NTP/recipes/wiki/
 
 ## 2. Configure GNSS
 
-**2.1** If needed, there are [assembly instructions](https://github.com/BYO-NTP/recipes/wiki/USB-TTL) including Bills of Materials.
+**2.1** If needed, there are [assembly instructions](https://github.com/BYO-NTP/recipes/wiki/Assemble-USB-TTL) including Bills of Materials.
 
 **2.2** Connect the USB plug to a Windows computer that has u-blox [u-center](https://www.u-blox.com/en/product/u-center) installed. Configure your device per recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
 

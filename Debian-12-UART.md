@@ -36,7 +36,7 @@ systemctl stop brltty; systemctl disable brltty
 
 ## 2. Configure GNSS
 
-Follow the assembly instructions for your GNSS on the [USB-TTL Assembly](https://github.com/BYO-NTP/recipes/wiki/USB-TTL) page.
+Follow the assembly instructions for your GNSS on the [Assemble UART TTL](https://github.com/BYO-NTP/recipes/wiki/Assemble-UART-TTL) page.
 
 Connect the RS-232 adapter to the computer and plug in the USB to TTL adapter to power it.
 

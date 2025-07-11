@@ -14,7 +14,7 @@ Pi 5 Note: FreeBSD doesn't support the Pi 5 yet. A workaround uses the [FreeBSD 
 
 ## 2. Configure GNSS
 
-Follow the instructions for your GNSS on the [Pi-GPIO Assembly](https://github.com/BYO-NTP/recipes/wiki/Pi-GPIO) page.
+Follow the instructions for your GNSS on the [Assemble Pi GPIO](https://github.com/BYO-NTP/recipes/wiki/Assemble-Pi-GPIO) page.
 
 ## 3. Configure UART
 

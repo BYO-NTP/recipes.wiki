@@ -4,11 +4,11 @@
 
 ## 1. Install OS
 
-Install Pi OS per the instructions for [Pi 4](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-4) or [Pi 5](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-5).
+Install Pi OS 12 (Bookworm) per the instructions for [Pi 4](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-4) or [Pi 5](https://github.com/BYO-NTP/recipes/wiki/Pi-OS-12-Pi-5).
 
 ## 2. Configure the GNSS
 
-Follow the instructions for your GNSS on the [Pi-GPIO Assembly](https://github.com/BYO-NTP/recipes/wiki/Pi-GPIO) page.
+Follow the instructions for your GNSS on the [Assemble Pi GPIO](https://github.com/BYO-NTP/recipes/wiki/Assemble-Pi-GPIO) page.
 
 ## 3. Configure the UART
 
