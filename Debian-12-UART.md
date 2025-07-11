@@ -78,10 +78,7 @@ ldattach PPS /dev/ttyS0
 
 | gnss| NMEA offset |
 | ---:| :----- |
-| M8T |     |
 | M8Q |  0.5 |
-|  7M |     |
-|  6M |     |
 
 The latency of each GNSS requires a custom offset (in milliseconds), so export the GNSS specific value from the table above:
 

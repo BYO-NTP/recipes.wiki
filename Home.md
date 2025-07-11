@@ -1,6 +1,12 @@
-BYO-NTP is a resource for builders and aspiring builders of Network Time Protocol servers.
+<img src="https://byo-ntp.github.io/img/log/BYO-NTP-logo.jpeg" alt="BYO-NTP logo" width="200"/>
 
-The main BYO NTP pages are:
+BYO-NTP is a resource for builders and aspiring builders of Network Time Protocol servers The project's main goal is to encourage new Stratum 1 NTP server builds. We do this by providing:
+
+1. easy to follow instructions
+2. timely information
+3. links to additional resources
+
+## BYO-NTP main pages
 
 | All Recipes | BYO NTP Recipes | DNS SRV tool |
 | ----- | ------ | ------- |
@@ -11,12 +17,15 @@ The main BYO NTP pages are:
 
 ## BYO-NTP Resources
 
-- [All Recipes](https://byo-ntp.github.io/) aims to be a complete list of NTP build recipes.
-- [BYO-NTP Recipes](https://byo-ntp.github.io/byontp-recipes.html) is a filterable list.
-- The [wiki](https://github.com/BYO-NTP/recipes/wiki) has BYO-NTP published NTP build recipes.
-- The [tools repo](https://github.com/BYO-NTP/tools) has scripts for deploying and tuning NTP servers as well as measuring and graphing their performance.
-- [ntp-offset.sh](https://github.com/BYO-NTP/recipes/wiki/offset)
-- [NTP servers via DNS](https://byo-ntp.github.io/srv-lookup.html) tool.
+- Web Tools
+  - [All Recipes](https://byo-ntp.github.io/) aims to be a complete list of NTP build recipes. The source code is [here](https://github.com/BYO-NTP/BYO-NTP.github.io).
+  - [BYO-NTP Recipes](https://byo-ntp.github.io/byontp-recipes.html) is a filterable list. The source is in the [recipes](https://github.com/BYO-NTP/recipes) repo.
+  - [NTP servers via DNS SRV](https://byo-ntp.github.io/srv-lookup.html).
+- The [recipes wiki](https://github.com/BYO-NTP/recipes/wiki) has BYO-NTP published NTP build recipes.
+- The [tools git repo](https://github.com/BYO-NTP/tools) has scripts for deploying and tuning NTP servers as well as measuring and graphing their performance.
+  - [ntp-offset.sh](https://github.com/BYO-NTP/recipes/wiki/offset) is for tuning the NMEA & PPS offsets in a NTP config.
+
+To contribute to this project, please see the [DEVELOP](https://github.com/BYO-NTP/recipes/blob/main/DEVELOP.md) page.
 
 ---
 
@@ -26,4 +35,4 @@ In April of 2025, I was chatting with a fellow network EngiNerd about NTP server
 
 Stratum 1 NTP server operators are chuckling right now–they **know** how deep the rabbit hole goes. Many have forgotten more about NTP than I know. This site is written from the fresh-eyed perspective of someone deep diving into the deep end of NTP time.
 
-I had an abundance of curiosity and time. Add to that a Pi 4, a Pi 5, 2 micro servers, and 2 server-grade servers (older SAS era). I dipped a toe in the water and bought a VK-162 USB GPS mouse. And then a M8Q and M8T. And a 6M and a 7M, and a collection of jumper wires, USB to TTL adapters. serial to TTL adapters, and more!
+I had an abundance of curiosity and time. Add to that a Pi 4, a Pi 5, 2 micro servers, and 2 server-grade servers (older SAS era). I dipped a toe in the water and bought a VK-162 USB GPS mouse. And then a M8Q and M8T. And then a 6M and a 7M, and a collection of jumper wires, USB to TTL adapters. serial to TTL adapters, and more!
