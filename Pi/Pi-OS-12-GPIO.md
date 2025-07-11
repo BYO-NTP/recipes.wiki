@@ -33,6 +33,7 @@ KERNEL=="ttyAMA0", SYMLINK+="gps0", GROUP="dialout", MODE="0660"
 KERNEL=="ttyAMA0", RUN+="/bin/setserial /dev/ttyAMA0 low_latency"
 EO_UDEV
 udevadm control --reload-rules
+udevadm trigger
 ```
 
 ## 4. Configure PPS
@@ -127,10 +128,10 @@ The latency of each GNSS requires a custom offset (in milliseconds). Export the 
 
 | gnss| NMEA  | gpsd  |
 | ---:| :---- | :---- |
-| M8T | 0.115 | 0.115 |
-| M8Q | 0.05  | 0.06  |
-|  7M | 0.11  |   |
-|  6M | 0.07  | .120 |
+| M8T | 0.1   | 0.12  |
+| M8Q | 0.1   | 0.06  |
+|  7M | 0.11  |       |
+|  6M | 0.07  |  .12  |
 
 ```sh
 export GNSS_OFFSET_NMEA=""
@@ -175,13 +176,13 @@ EO_NTPSEC_GPSD
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```
 
-Note, if the GNSS doesn't maintain a solid 3D fix, increase the minpoll to 4 and maxpoll to 5 to reduce the inaccuracies when the fix is lost.
+Note, if the GNSS doesn't maintain a solid 3D fix, setting `minpoll 4 maxpoll 6` can greatly reduce the inaccuracies when the fix is lost.
 
 ### [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp)
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP
-server 127.127.20.0 minpoll 3 maxpoll 6 mode 88 prefer
+server 127.127.20.0 minpoll 3 maxpoll 6 mode 80 prefer
 fudge  127.127.20.0 refid NMEA time2 $GNSS_OFFSET_NMEA minjitter 0.02
 
 server 127.127.22.0 minpoll 3 maxpoll 4 prefer

@@ -20,9 +20,9 @@ This photo shows the pinouts on the board (click to enlarge):
 
 Note that the TxD and RxD pins must be crossed. If the module isn't spewing data, verify that the pins are crossed. If the antenna supports it (all of mine do), connect 5V to `pin 1`.
 
-In this photo it's wired to the Pi 5 GPIO (identical wiring as Pi 4):
-
-<a href="https://byo-ntp.github.io/img/ublox/M8T/m8t-GPIO.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8T/m8t-GPIO.jpeg" width="400px"></a>
+|   pi 4     |   pi 5   |
+| :--------: | :-------: |
+| <a href="https://byo-ntp.github.io/img/ublox/M8T/m8t-GPIO.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8T/m8t-GPIO.jpeg" width="300px"></a> | <a href="https://byo-ntp.github.io/img/ublox/M8T/m8t-GPIO-pi5.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8T/m8t-GPIO-pi5.jpeg" width="300px"></a> |
 
 Bill of Materials
 
