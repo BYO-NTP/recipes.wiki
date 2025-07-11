@@ -1,3 +1,5 @@
+`ntp-offset.sh` is a tool to calculate the NTP offset logged by ntp, NTPsec, or chrony. It checks the usual places to find the NTP statistics files. It has friendly shortcuts, such as matching `127.127.127.20` when searching for `NMEA` or `nmea`.
+
 ## INSTALL
 
 ```sh

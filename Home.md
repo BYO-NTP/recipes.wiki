@@ -1,4 +1,6 @@
-Welcome to the Build Your Own NTP wiki! The main BYO NTP pages are:
+BYO-NTP is a resource for builders and aspiring builders of Network Time Protocol servers.
+
+The main BYO NTP pages are:
 
 | All Recipes | BYO NTP Recipes | DNS SRV tool |
 | ----- | ------ | ------- |
@@ -7,13 +9,14 @@ Welcome to the Build Your Own NTP wiki! The main BYO NTP pages are:
 
 ---
 
-BYO-NTP is a resource for builders and aspiring builders of Network Time Protocol servers.
+## BYO-NTP Resources
 
-This site has only BYO-NTP local recipes, the [All Recipes](https://byo-ntp.github.io/) page has a more complete listing.
-
-Build pages should have a link to a Discussion page about *that* page.
-
-The installation scripts are in the [tools repo](https://github.com/BYO-NTP/tools).
+- [All Recipes](https://byo-ntp.github.io/) aims to be a complete list of NTP build recipes.
+- [BYO-NTP Recipes](https://byo-ntp.github.io/byontp-recipes.html) is a filterable list.
+- The [wiki](https://github.com/BYO-NTP/recipes/wiki) has BYO-NTP published NTP build recipes.
+- The [tools repo](https://github.com/BYO-NTP/tools) has scripts for deploying and tuning NTP servers as well as measuring and graphing their performance.
+- [ntp-offset.sh](https://github.com/BYO-NTP/recipes/wiki/offset)
+- [NTP servers via DNS](https://byo-ntp.github.io/srv-lookup.html) tool.
 
 ---
 

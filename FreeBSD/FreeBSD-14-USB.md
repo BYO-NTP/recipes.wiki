@@ -1,4 +1,4 @@
-This page is a build recipe for Stratum 1 NTP servers on any USB-equipped server with FreeBSD 14, using one of the 4 GNSS listed in the table and any of the NTP daemons listed. Using USB costs a little precision but for modern computers without [UART](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-UART)s or [GPIO](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4-GPIO), USB is a very good option.
+This page is a build recipe for Stratum 1 NTP servers on any USB-equipped server with FreeBSD 14, using one of the 4 GNSS listed in the table and any of the NTP daemons listed. For modern computers without a [UART](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-UART) (serial port) or [GPIO](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-Pi-4-GPIO), USB + PPS is capable of precision within single digit microseconds (~/- .000009 seconds). For a Stratum 0 NTP clock, that is excessively adequate.
 
 | date |  server  |  os  | gnss | daemon | 🗣️ |
 | ---- | :------: | :--: | :--: | :----: | -- |

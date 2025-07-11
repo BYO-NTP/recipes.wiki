@@ -4,7 +4,7 @@
 
 ## M8T
 
-The Huawei GNSS module has a LEA-M8T chip which supports GPS, Galileo, Beidou, and GLONASS. Due to having a Survey-In mode, this unit can attain a time fix with a single sattelite. In practice, it means this GNSS module works great indoors and *never* loses its fix. It is highly recommended.
+The Huawei GNSS module has a LEA-M8T chip which supports GPS, Galileo, Beidou, and GLONASS. Due to having a Survey-In mode, this unit can attain a time fix with a single satellite. In practice, it means this GNSS module works great indoors and *never* loses its fix. It is highly recommended.
 
 This module has no USB port, so connect it to a [USB to TTL adapter](https://github.com/BYO-NTP/recipes/wiki/usb) for programming with [u-blox u-center](https://www.u-blox.com/en/product/u-center). Configure per the recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
 
@@ -29,10 +29,10 @@ Bill of Materials
 | Item   | Vendor(s) | Cost  |
 | ------ | ------ | ------: |
 | Huawei WD22UGRC GPS module | [eBay](https://www.ebay.com/sch/i.html?_nkw=lea-m8t+huawei) | $25 |
-| SMA-F to SMB-F connector | [Amzn](https://www.amazon.com/dp/B00CVR4NN0) | $5 |
+| SMA-F to SMB-F connector | [Amzn](https://www.amazon.com/dp/B00CVR4NN0), [AE](https://www.aliexpress.us/item/3256807631845914.html) | $2 |
 | Active GPS Antenna, 30dB gain | [Amzn](https://www.amazon.com/dp/B083D59N55) | $11 |
 | 2P-F to 1P-F 2mm to 2.54mm Jumper wires | [Amzn](https://www.amazon.com/dp/B07FM72VBF) | $8 |
-| **Total** |      | **$49** |
+| **Total** |      | **$46** |
 
 ## M8Q
 
