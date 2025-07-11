@@ -40,7 +40,7 @@ The Waveshare HAT works best on the [Pi 4/5 with Pi OS](https://github.com/BYO-N
 
 **2** Configure the jumpers back to `B` mode and wire up the HAT to the RS232 to TTL adapter and plug that into to your NTP server.
 
-<a href="https://byo-ntp.github.io/img/M8Q/m8q-UART.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/M8Q/m8q-UART.jpeg" width="300px" alt="RS232 to TTL adapter with Waveshare MAX-M8Q hat assembled"></a>
+<a href="https://byo-ntp.github.io/img/ublox/M8Q/m8q-UART.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8Q/m8q-UART.jpeg" width="300px" alt="RS232 to TTL adapter with Waveshare MAX-M8Q hat assembled"></a>
 
 - Waveshare: [product page](https://www.waveshare.com/max-m8q-gnss-hat.htm), [wiki](https://www.waveshare.com/wiki/MAX-M8Q_GNSS_HAT)
 
