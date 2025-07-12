@@ -22,7 +22,7 @@ Note that the TxD and RxD pins must be crossed. If the module isn't spewing data
 
 |   pi 4     |   pi 5   |
 | :--------: | :-------: |
-| <a href="https://byo-ntp.github.io/img/ublox/M8T/m8t-GPIO.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8T/m8t-GPIO.jpeg" width="300px"></a> | <a href="https://byo-ntp.github.io/img/ublox/M8T/m8t-GPIO-pi5.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8T/m8t-GPIO-pi5.jpeg" width="300px"></a> |
+| <a href="https://byo-ntp.github.io/img/ublox/M8T/m8t-GPIO.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8T/m8t-GPIO.jpeg" width="350px"></a> | <a href="https://byo-ntp.github.io/img/ublox/M8T/m8t-GPIO-pi5.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8T/m8t-GPIO-pi5.jpeg" width="350px"></a> |
 
 Bill of Materials
 
@@ -52,7 +52,7 @@ As shown, getting the GNSS chip on a breakout board with pins and a SMA connecto
 
 | pi 4 front | pi 4 back |
 | ---------- | --------- |
-| <a href="https://byo-ntp.github.io/img/ublox/7M/7m-GPIO-pi4.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/7M/7m-GPIO-pi4.jpeg" width="300px"></a> | <a href="https://byo-ntp.github.io/img/ublox/7M/7m-GPIO-pi4-rear.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/7M/7m-GPIO-pi4-rear.jpeg" width="300px"></a> |
+| <a href="https://byo-ntp.github.io/img/ublox/7M/7m-GPIO.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/7M/7m-GPIO.jpeg" width="300px"></a> | <a href="https://byo-ntp.github.io/img/ublox/7M/7m-GPIO-rear.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/7M/7m-GPIO-rear.jpeg" width="300px"></a> |
 
 Bill of Materials
 
