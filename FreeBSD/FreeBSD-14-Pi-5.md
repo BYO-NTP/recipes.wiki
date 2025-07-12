@@ -91,12 +91,3 @@ rmuser -y freebsd
 ### localize
 
 Pick and choose from the [FreeBSD](https://github.com/BYO-NTP/recipes/wiki/FreeBSD) settings page. Some settings are fairly important (like updating).
-
-Add this to config.txt so my HD KVM switch works better:
-
-```sh
-cat >> /boot/efi/config <<EOUSB
-# avoid USB resets
-usb_max_current_enable=1
-EOUSB
-```

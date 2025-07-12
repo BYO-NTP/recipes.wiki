@@ -60,14 +60,14 @@ dtoverlay=pps-gpio,gpiopin=18
 EOF
 ```
 
-Load the FreeBSD [gpsiopps](https://man.freebsd.org/cgi/man.cgi?query=gpiopps&apropos=0&sektion=0&manpath=NetBSD+10.1&arch=default&format=html) kernel module and link it to `/dev/pps0`:
+Load the FreeBSD [gpsiopps](https://man.freebsd.org/cgi/man.cgi?query=gpiopps&apropos=0&sektion=0&manpath=NetBSD+10.1&arch=default&format=html) kernel module:
 
 ```sh
 kldload gpiopps
 sysrc -f /boot/loader.conf gpiopps_load="YES"
 ```
 
-Grant `ntpd` read access to `/dev/gpiopps0`:
+ Grant `ntpd` read access to `/dev/gpiopps0`:
 
 ```sh
 grep -q gpiopps0 /etc/devfs.rules || cat >> /etc/devfs.rules <<EONTP
@@ -77,7 +77,7 @@ EONTP
 sysrc devfs_system_ruleset+="devfsrules_ntp"
 ```
 
-NTP daemons (and gpsd) expect to find PPS output at `/dev/pps0` but the gpiopps module mounts it at `/dev/giopps0`. Alias it to `/dev/pps0`.
+NTP daemons (and gpsd) expect to find PPS output at `/dev/pps0`. Symlink `/dev/giopps0` to `/dev/pps0`.
 
 ```sh
 grep -q pps0 /etc/devfs.conf && sed -i '' -e '/^link.*pps0$/d' /etc/devfs.conf
@@ -126,6 +126,8 @@ It works!
 
 ## 6. Install a NTP daemon
 
+The latency of each GNSS requires a custom offset (in milliseconds). Export the GNSS specific offset from the table that matches your GNSS:
+
 | gnss| NMEA offset |
 | ---:| :----- |
 | M8T | 0.135  |
@@ -133,10 +135,8 @@ It works!
 |  7M | 0.1    |
 |  6M | 0.07   |
 
-The latency of each GNSS requires a custom offset (in milliseconds). Export the GNSS specific offset from the table above that matches your GNSS:
-
 ```sh
-export GNSS_OFFSET_NMEA="0.1"
+export GNSS_OFFSET_NMEA="0.?"
 ```
 
 Each following section heading is a link with many more details about installing, configuring, and verifying that particular NTP daemon.

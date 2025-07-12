@@ -23,7 +23,6 @@ These photos show it wired up:
 
 <a href="https://byo-ntp.github.io/img/ublox/M8T/m8t-USB.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8T/m8t-USB.jpeg" width="300px"></a> <a href="https://byo-ntp.github.io/img/ublox/M8T/m8t-pi5-USB.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8T/m8t-pi5-USB.jpeg" width="300px"></a>
 
-
 Bill of Materials
 
 | Item   | Vendor(s) | Cost  |
@@ -47,13 +46,34 @@ The Waveshare MAX-M8Q HAT works best on the [Pi 4/5 with Pi OS](https://github.c
 
 <a href="https://byo-ntp.github.io/img/ublox/M8Q/m8q-USB.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8Q/m8q-USB.jpeg" width="300px" alt="USB adapter with Waveshare MAX-M8Q hat assembled"></a>
 
-Note: The built-in Silicon Labs USB adapter registers and enables NMEA communication but it does not expose PPS. The Silicon Labs drivers on Linux and FreeBSD don't have specific PPS support (bad omen) and reading through the [M8Q schematic](https://files.waveshare.com/upload/e/e0/MAX-M8Q_GNSS_HAT_Sch.pdf) makes me believe that the PPS signal on this hat isn't wired to the USB adapter at all.
+Note: The built-in Silicon Labs CP2102 USB adapter registers and enables NMEA communication but it does not expose PPS. The Silicon Labs drivers on Linux and FreeBSD don't have specific PPS support (bad omen) and reading through the [M8Q schematic](https://files.waveshare.com/upload/e/e0/MAX-M8Q_GNSS_HAT_Sch.pdf) makes me believe that the PPS signal on this hat isn't wired to the USB adapter at all.
 
 - Waveshare: [MAX-M8Q product page](https://www.waveshare.com/max-m8q-gnss-hat.htm), [MAX-M8Q wiki page](https://www.waveshare.com/wiki/MAX-M8Q_GNSS_HAT)
 
+Bill of Materials
+
+| Item   | Vendor(s) | Cost  |
+| ------ | ------ | ------: |
+| Waveshare MAX-M8Q GNSS hat | [AliExpress](https://www.aliexpress.us/item/3256807319702589.html) | $30 |
+| USB to TTL adapter | [AliExpress](https://www.aliexpress.com/item/3256805963737109.html) | $2 |
+| 6 Jumper wires | [AliExpress](https://www.aliexpress.us/item/3256806939512527.html) | $2 |
+| **Total** |      | **$34** |
+
+The hat is a kit that includes an antenna and the IPEX to SMA pigtail.
+
 ## 7M
 
-<a href="https://byo-ntp.github.io/img/ublox/7M/7m-uart.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/7M/7m-uart.jpeg" width="300px"></a>
+<a href="https://byo-ntp.github.io/img/ublox/7M/7m-USB.jpeg" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/7M/7m-USB.jpeg" width="300px"></a>
+
+Bill of Materials
+
+| Item   | Vendor(s) | Cost  |
+| ------ | ------ | ------: |
+| Bear GPS module 7M | [AliExpress](https://www.aliexpress.us/item/3256806531779498.html) | $7 |
+| USB to TTL adapter | [AliExpress](https://www.aliexpress.com/item/3256805963737109.html) | $2 |
+| 6 Jumper wires | [AliExpress](https://www.aliexpress.us/item/3256806939512527.html) | $2 |
+| Active GPS Antenna, 30dB gain | [Amzn](https://www.amazon.com/dp/B083D59N55) | $11 |
+| **Total** |      | **$22** |
 
 ## U7
 
@@ -70,10 +90,10 @@ Bill of Materials
 | Item   | Vendor(s) | Cost  |
 | ------ | ------ | ------: |
 | USB NEO 6M module | [AliExpress](https://www.aliexpress.us/item/3256806531779498.html) | $6 |
-| USB to TTL Serial adapter | [Amzn](https://www.amazon.com/dp/B07BBPX8B8) | $12 |
+| USB to TTL adapter | [AliExpress](https://www.aliexpress.com/item/3256805963737109.html) | $2 |
 | Active GPS Antenna | [Amzn](https://www.amazon.com/dp/B083D59N55) | $11 |
-| F-F Breadboard Jumper wires | [Amzn](https://www.amazon.com/EDGELEC-Breadboard-1pin-1pin-Connector-Multicolored/dp/B07GD312VG) | $7 |
-| **Total** |      | **$36** |
+| 6 Jumper wires | [AliExpress](https://www.aliexpress.us/item/3256806939512527.html) | $2 |
+| **Total** |      | **$21** |
 
 ## References
 

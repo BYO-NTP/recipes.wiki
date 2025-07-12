@@ -10,9 +10,7 @@ FreeBSD install instructions for [Pi 4](https://github.com/BYO-NTP/recipes/wiki/
 
 ## 2. Configure GNSS
 
-**2.1** If needed, there are [assembly instructions](https://github.com/BYO-NTP/recipes/wiki/Assemble-USB-TTL) including Bills of Materials.
-
-**2.2** Connect the USB plug to a Windows computer that has u-blox [u-center](https://www.u-blox.com/en/product/u-center) installed. Configure your device per recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
+Follow the assembly instructions for your GNSS on the [Assemble USB TTL](https://github.com/BYO-NTP/recipes/wiki/Assemble-USB-TTL) page.
 
 ## 3. Configure USB
 
@@ -22,7 +20,7 @@ If you don't use the mouse on your *server*, avoid potential interference from t
 sysrc devmatch_blocklist+="ums"
 ```
 
-Plug the USB adapter into the FreeBSD server and verify it's present:
+Plug the USB adapter into the FreeBSD server and verify it is present:
 
 ```sh
 usbconfig | egrep -i 'uart|serial|blox|gps'
@@ -97,7 +95,7 @@ service devfs restart
 
 Note: VK-162 devices get to skip this step.
 
-Enable PPS on the UART CTS pin to match the wiring. See [ucom](https://man.freebsd.org/cgi/man.cgi?query=ucom&sektion=4&format=html for details.
+Enable PPS on the UART CTS pin to match the wiring. See [ucom](https://man.freebsd.org/cgi/man.cgi?query=ucom&sektion=4&format=html) for details.
 
 ```sh
 sysctl hw.usb.ucom.pps_mode=1
@@ -118,19 +116,21 @@ service devfs restart
 
 ## 5. Install a NTP daemon
 
-| gnss| NMEA offset | PPS offset |
-| ---:| :---------- | :--------- |
-| M8T |    0.14    |   0.1   |
-| M8Q |    0.09    |   0.1   |
-|  7M |    0.113   |   0.1   |
-| U7 / VK-162 | 0.05 |       |
-|  6M |    0.7     |   0.1   |
+### Offsets
 
-The latency of each GNSS requires a custom offset (in milliseconds), so export the GNSS specific values from the table above (fill in the quotes):
+The latency of each GNSS requires a custom offset (in milliseconds), so export the GNSS specific values from the table (replace the `?`s):
+
+| gnss|  NMEA  |  PPS  |
+| ---:| :----- | :---- |
+| M8T |  0.14  |  0.1  |
+| M8Q |  0.09  |  0.1  |
+|  7M |  0.11  |  0.1  |
+|  U7 |  0.05  |       |
+|  6M |  0.7   |  0.1  |
 
 ```sh
-export GNSS_OFFSET_NMEA=""
-export GNSS_OFFSET_PPS=""
+export GNSS_OFFSET_NMEA="0.??"
+export GNSS_OFFSET_PPS="0.??"
 ```
 
 If needed, each section heading is a link with many more details about installing, configuring, and verifying that particular NTP daemon. Otherwise, choose the commands for the NTP daemon you want and the installer will do the rest.

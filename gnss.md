@@ -51,9 +51,9 @@
 
 ## Accuracy
 
-This site defines accuracy as the most inaccurate reading measured during a 12 hour period. In the following graph, the most innacruate reading was 402 ns, so the accuracy I've assigned to the that build is .000000402.
+This site defines accuracy as the most inaccurate reading measured during a 12 hour period. In the following graph, the least accurate reading was 402 ns, so the accuracy I've assigned to the that build is .000000402.
 
-<img src="https://byo-ntp.github.io/img/WD22UGRC/pi5-pios-m8t-chrony.png">
+<img src="https://byo-ntp.github.io/img/ublox/M8T/pi5-pios-m8t-chrony.png">
 
 ## References
 
@@ -68,7 +68,7 @@ This site defines accuracy as the most inaccurate reading measured during a 12 h
 
 This is how NTPsec handles the loss of PPS sync (GPS fix) from a u-blox 6M:
 
-<img src="https://byo-ntp.github.io/img/NEO-6M/larkbox-bsd-6m-sec-pps.png">
+<img src="https://byo-ntp.github.io/img/ublox/6M/larkbox-bsd-6m-sec-pps.png">
 
 Not good! When faced with a weak module or weak radio signals, I've had better luck switching to NTPsec's `gpsd` driver or Chrony (which also uses gpsd).
 
@@ -87,7 +87,9 @@ When the M8T is first plugged in, the NMEA time is offset by a full second. With
 
 ### 7M
 
-This GPS module doesn't store settings. After every power cycle, it needs its config fixed. On FreeBSD (with gpsd installed and correctly configured), this will do the needful:
+NOTE: It is highly recommended to choose a 8 series or higher chip. The 8 series are Multi-GNSS and can see and utilize a lot more satellites. They also have increased sensitivity and can maintain a fix much more reliably.
+
+The 7M module doesn't store settings. After every power cycle, it needs its config fixed. On FreeBSD (with gpsd installed and correctly configured), this will do the needful:
 
 ```sh
 service gpsd onestart
@@ -99,8 +101,8 @@ Like the 6M, the 7M is somewhat sensitive to the antenna. Barely inserting most 
 
 ### 6M
 
-This GPS chip is rather insenstive and cares more than usual about the external antenna. I have 6 active GPS antennas that all work well with the 7 and 8 series. The 6M regularly loses its fix when paired with every antenna except the $11 [Bingfu](https://www.amazon.com/dp/B083D59N55).
+This GPS chip is rather insenstive and cares more than usual about the external antenna. I have 6 active GPS antennas that all work well with the 8 series. The 6M regularly loses its fix when paired with every antenna except the $11 [Bingfu](https://www.amazon.com/dp/B083D59N55).
 
-- In my basement lab, where the 7th and 8th gen modules never lose their fix with a cheap 30 dB antenna
-- the 6M struggles with a 28, 30, 38, and 40dB antenna. (see [PPS loss](#PPS-loss)) below.
+- In my basement lab, where the 8th gen modules never lose their fix with a cheap 30 dB antenna
+- the 6M struggles with a 28, 30, 38, and 40dB antenna. (see [PPS loss](#PPS-loss)) above.
 - sees many fewer GPS satellites

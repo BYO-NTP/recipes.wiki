@@ -46,9 +46,18 @@ Restore the jumpers to `B` mode (shown) and connect the hat to your Pi.
 
 More docs are on the Waveshare [wiki](https://www.waveshare.com/wiki/MAX-M8Q_GNSS_HAT) page.
 
+Bill of Materials
+
+| Item   | Vendor(s) | Cost  |
+| ------ | ------ | ------: |
+| Waveshare MAX-M8Q GNSS hat | [AliExpress](https://www.aliexpress.us/item/3256807319702589.html) | $30 |
+| **Total** |      | **$30** |
+
+The link is for a kit which includes an antenna and the IPEX to SMA pigtail.
+
 ## 7M
 
-As shown, getting the GNSS chip on a breakout board with pins and a SMA connector make it very easy to connect with a GPS antenna and the GPIO on a Pi, the pins on a [USB to TTL](https://github.com/BYO-NTP/recipes/wiki/Assemble-USB-TTL) adapter, or a [RS-232 serial to TTL](https://github.com/BYO-NTP/recipes/wiki/Assemble-UART-TTL) adapter.
+As shown, getting the GNSS chip on a breakout board with a SMA connector makes it very easy to connect with an antenna. The breakout boards with pins connect easily to the GPIO on a Pi, the pins on a [USB to TTL](https://github.com/BYO-NTP/recipes/wiki/Assemble-USB-TTL) adapter, or a [RS-232 serial to TTL](https://github.com/BYO-NTP/recipes/wiki/Assemble-UART-TTL) adapter.
 
 | pi 4 front | pi 4 back |
 | ---------- | --------- |
@@ -63,12 +72,11 @@ Bill of Materials
 | 5 Jumper wires | [AliExpress](https://www.aliexpress.us/item/3256806939512527.html) | $2 |
 | **Total** |      | **$20** |
 
-
 ## 6M
 
 **1**: Connect the NEO-6M to a USB to Serial TTL adapter and plug the USB port into a Windows computer with u-blox u-center installed. Configure per the recommendations on the [gnss page](https://github.com/BYO-NTP/recipes/wiki/gnss).
 
-As shown, getting the GNSS chip on a breakout board with pins and a SMA connector make it very easy to connect with a GPS antenna and the GPIO on a Pi, the pins on a [USB to TTL](https://github.com/BYO-NTP/recipes/wiki/Assemble-USB-TTL) adapter, or a [RS-232 serial to TTL](https://github.com/BYO-NTP/recipes/wiki/Assemble-UART-TTL) adapter.
+As shown, getting the GNSS chip on a breakout board with a SMA connector makes it very easy to connect with an antenna. The breakout boards with pins connect easily to the GPIO on a Pi, the pins on a [USB to TTL](https://github.com/BYO-NTP/recipes/wiki/Assemble-USB-TTL) adapter, or a [RS-232 serial to TTL](https://github.com/BYO-NTP/recipes/wiki/Assemble-UART-TTL) adapter.
 
 **2**: Connect the wires as shown.
 

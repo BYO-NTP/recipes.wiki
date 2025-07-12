@@ -2,7 +2,7 @@ This page is a build recipe for a Stratum 1 NTP server on a server with serial (
 
 | date  |  server  |  os  | gnss | daemon | 🗣️ |
 | ----- | :------: | :--: | :--: | :----: | -- |
-| 2025-07 | Generic | Debian<br>12 | LEA-M8T<br>MAX-M8Q<br>7M<br>6M | chrony<br>NTPsec<br>ntp | [discuss](https://github.com/orgs/BYO-NTP/discussions/9) |
+| 2025-07 | Generic | Debian<br>12 | LEA-M8T<br>MAX-M8Q | chrony<br>NTPsec<br>ntp | [discuss](https://github.com/orgs/BYO-NTP/discussions/9) |
 
 ## 1. Install OS
 
@@ -22,6 +22,8 @@ exit; exit  # disconnect
 ssh root@xeonE5
 ```
 
+### install prereqs, fixups, and niceties
+
 ```sh
 apt install -y sudo curl gpg
 apt update && apt -y upgrade
@@ -33,7 +35,6 @@ curl -sS https://byo-ntp.github.io/tools/zsh/install.sh | sh
 systemctl stop brltty; systemctl disable brltty
 ```
 
-
 ## 2. Configure GNSS
 
 Follow the assembly instructions for your GNSS on the [Assemble UART TTL](https://github.com/BYO-NTP/recipes/wiki/Assemble-UART-TTL) page.
@@ -42,16 +43,27 @@ Connect the RS-232 adapter to the computer and plug in the USB to TTL adapter to
 
 ## 3. Configure UART
 
-Create a symlink to `/dev/gps0`, and enable `low_latency` on the serial port:
+Liberate ttyS0 from getty:
 
 ```sh
 systemctl disable --now serial-getty@ttyS0.service
 systemctl mask serial-getty@ttyS0.service
+```
 
+Configure the serial port and verify we get serial output:
+
+```sh
 /bin/stty -F /dev/ttyS0 cs8 clocal -cstopb -parenb -echo raw 115200
 cat /dev/ttyS0
+```
 
+```console
+# TODO: add real data
+```
 
+Create a symlink to `/dev/gps0`, and enable `low_latency` on the serial port:
+
+```sh
 apt install -y setserial
 cat > /etc/udev/rules.d/10-gps.rules <<EOL
 # symlink /dev/ttyS0 to /dev/gps0
@@ -76,11 +88,13 @@ ldattach PPS /dev/ttyS0
 
 ## 5. Install a NTP daemon
 
-| gnss| NMEA offset |
-| ---:| :----- |
-| M8Q |  0.5 |
+### Offsets
 
-The latency of each GNSS requires a custom offset (in milliseconds), so export the GNSS specific value from the table above:
+The latency of each GNSS requires a custom offset (in milliseconds), so export the GNSS specific value from the table:
+
+| gnss| NMEA |
+| ---:| :--- |
+| M8Q |  0.5 |
 
 ```sh
 export GNSS_OFFSET_NMEA="0.5"
@@ -143,4 +157,4 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 
 | gnss | chrony | NTPsec |  ntp  |
 | :---:| :----: | :----: | :----: |
-| M8Q  | 8.81 µs<br><a href="https://byo-ntp.github.io/img/ublox/M8Q/xeonE5-deb-m8q-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8Q/xeonE5-deb-m8q-chrony.png" width="250px"></a> | ? µs<br><a href="https://byo-ntp.github.io/img/ublox/M8Q/xeonE5-deb-m8q-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8Q/xeonE5-deb-m8q-sec.png" width="250px"></a> | ? µs<br><a href="https://byo-ntp.github.io/img/ublox/M8Q/xeonE5-deb-m8q-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8Q/xeonE5-deb-m8q-ntp.png" width="250px"></a> |
+| M8Q  | 8.8 µs<br><a href="https://byo-ntp.github.io/img/ublox/M8Q/xeonE5-deb-m8q-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8Q/xeonE5-deb-m8q-chrony.png" width="250px"></a> | ? µs<br><a href="https://byo-ntp.github.io/img/ublox/M8Q/xeonE5-deb-m8q-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8Q/xeonE5-deb-m8q-sec.png" width="250px"></a> | ? µs<br><a href="https://byo-ntp.github.io/img/ublox/M8Q/xeonE5-deb-m8q-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8Q/xeonE5-deb-m8q-ntp.png" width="250px"></a> |
