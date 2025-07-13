@@ -1,10 +1,10 @@
 | date |  server  | os  | gnss | daemon | 🎯 | 🗣️ |
 | ---- | :------: | :-: | ---- | :----: | -: | -- |
-| 2025-07 | M3<br>MacBook Air | macOS<br>15 | u-blox<br>NEO-7M | chrony<br>NTPsec | 1.5 ms<br>8.0 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/17) |
+| 2025-07 | M3<br>MacBook Air | macOS<br>15 | NEO-7M<br>LEA-M8T | chrony<br>NTPsec | 1.5 ms<br>8.0 ms | [discuss](https://github.com/orgs/BYO-NTP/discussions/17) |
 
 ## Notes
 
-1. macOS has no PPS support, so +/- a few ms is as good as we can get with a refclock.
+1. macOS has no official PPS support, so 3e-3 is as good as we can get with a refclock. I tested [mac-pps](https://github.com/jclark/mac-pps) and it improves accuracy to within 3e-4.
 2. there's no [udev](https://en.wikipedia.org/wiki/Udev) or [devfs](https://man.freebsd.org/cgi/man.cgi?devfs) equivalent on macOS, so ntp drivers such as [NMEA](https://www.ntp.org/documentation/drivers/driver20/) and [GPSD-NG](https://www.ntp.org/documentation/drivers/driver46/) that have hard coded paths to /dev/gps0 don't work.
 3. [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec) has improved that by adding a `path` option, so it has more refclock options available. I can think of no reason to prefer the legacy ntp over NTPsec.
 4. Chrony accuracy is much better than ntp and NTPsec. Chrony has some great knobs to twiddle (poll, minsamples) that can smooth out the USB-induced latency.

@@ -1,13 +1,13 @@
 
-There's a flood of the USB to TTL serial adapters available for < $15. In my experience, the modules with FTDI `FT232R` chips work well everywhere, just make sure they expose the CTS or DCD pins. Two I have tested and recommend are:
+There's a flood of the USB to TTL serial adapters available for < $15. In my experience, the modules with FTDI `FT232R` chips work well everywhere, just make sure they expose the CTS or DCD pins. Tested and recommended products are:
 
 - [DSD Tech SH-U09C](https://www.amazon.com/dp/B07BBPX8B8) for $12
 - [FT232RL] in red for $2
+- [Waveshare USB-to-TTL](https://www.waveshare.com/usb-to-ttl.htm) for $8
 
-Sadly, all the USB adapters currently available are USB 2.0. A USB 3.0 chip could decrease the USB latency.
+Sadly, all the USB to TTL adapters currently available are USB 2.0. A USB 3.0 chip could decrease the USB latency.
 
-The Silicon Labs CP2102 is just fine for NMEA but is not well suited to PPS. When using PPS via a CP2102, the latency is 3x higher than with the FTDI adapters and the jitter is tens of milliseconds higher. I suspect this is due to differences in FreeBSD's uslcom driver. The [Linux CP 210x driver](https://github.com/torvalds/linux/blob/master/drivers/usb/serial/cp210x.c) is known to be dysfunctional for PPS as well.
-
+The Silicon Labs CP2102/CP2104 are fine for NMEA but is not well suited to PPS. When using PPS via a CP2102, the latency is 3x higher than with the FTDI adapters and the jitter is tens of milliseconds higher. I suspect this is due to differences in FreeBSD's uslcom driver. The [Linux CP 210x driver](https://github.com/torvalds/linux/blob/master/drivers/usb/serial/cp210x.c) is known to be dysfunctional for PPS as well.
 
 ## References
 
@@ -22,3 +22,4 @@ The Silicon Labs CP2102 is just fine for NMEA but is not well suited to PPS. Whe
   - [Bug 255143: uslcom: Garbled output](https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=255143)
   - [Bug 278716 - uslcom(4) serial driver w/FreeBSD > 13.2](https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=278716)
 - [Linux CP210x driver](https://github.com/torvalds/linux/blob/master/drivers/usb/serial/cp210x.c)
+  - CP2104, [Ultimate USB GPS PPS driver](https://forums.adafruit.com/viewtopic.php?t=159502)

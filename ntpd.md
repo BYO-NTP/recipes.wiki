@@ -49,7 +49,7 @@ minjitter is the minimum allowed jitter (in seconds) for a reference clock.
 If a time source reports jitter lower than this, NTP will treat it as if it were equal to minjitter.
 
 | Use Case        | minjitter  |
-| ------------    | ---------- |
+| --------------- | ---------- |
 | GNSS + PPS      | 0.0005 to 0.001 sec |
 | GNSS            |  0.001 to 0.01 sec |
 | USB GNSS        |   0.01 to 0.05 sec |

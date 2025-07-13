@@ -2,14 +2,14 @@
 
 ### GNSS Device Settings
 
-- configure your GNSS receiver port for 115200 baud, 8-bits, no parity. Because [ntp](https://www.ntp.org/documentation/drivers/driver20/) set the precedent and it's the 21st century.
+- configure your GNSS receiver port for 115200 baud, 8-bits, no parity. Because [ntp](https://www.ntp.org/documentation/drivers/driver20/) set the 8N1 precedent and it's the 21st century.
   - unless using an ancient server, ignore the warnings about ntp overflow
   - use `gpsd --passive` to prevent [gpsd](https://github.com/BYO-NTP/recipes/wiki/gpsd) from changing your settings, like switching off NMEA output or resetting the baud to 9600.
 - configure the GNSS to only send necessary NMEA messages:
   - with chrony + gpsd, at least `RMC` & `ZDA`
   - for ntp or NTPsec, just `ZDA`
   - if PPS is available, extra NMEA messages won't harm your timekeeping, so add in `GSV` because it's fun and interesting with `cgps`.
-- for a u-blox that ends with T (🎉), perform a Time Survey In.
+- for a u-blox that ends with T (🎉), perform a Time Survey In. Then you can get a time fix with only a single satellite.
 - enable the constellations optimal for your part of the world.
   - newer constellations are better than older (GLONASS) ones
   - I enable GPS, Galileo, and Beidou
@@ -18,7 +18,6 @@
 - save your settings to the device!
   - if your device won't save your settings, linux users can use [gpsctl](https://github.com/BYO-NTP/recipes/wiki/gpsctl)
   - gpsd without `--passive` will autoconfigure your GNSS and often breaks compatibility with NMEA drivers.
-- u-blox 6M gen struggles to maintain a fix, see [6M](#6M) below.
 
 #### u-blox settings
 
