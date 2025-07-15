@@ -4,12 +4,12 @@
 
 ## INSTALL
 
-Download the FreeBSD 14.3 for Pi 4 ISO image:
+Download the FreeBSD 14.2 for Pi 4 ISO image:
 
 ```sh
-export PI_IMG="FreeBSD-14.3-RELEASE-arm64-aarch64-RPI.img.xz"
+export PI_IMG="FreeBSD-14.2-RELEASE-arm64-aarch64-RPI.img.xz"
 export PI_ISO="https://download.freebsd.org/releases/arm64/aarch64/ISO-IMAGES"
-curl -o $PI_IMG -z $PI_IMG $PI_ISO/14.3/$PI_IMG
+curl -o $PI_IMG -z $PI_IMG $PI_ISO/14.2/$PI_IMG
 ```
 
 Write the image to a SD card.
@@ -58,6 +58,7 @@ fi
 The distributed FreeBSD image doesn't include most Pi overlays. Install the package and copy the overlays (~1.5 MB) to the EFI partition.
 
 ```sh
+ntpdate time.apple.com
 pkg install -y rpi-firmware
 cp -p /usr/local/share/rpi-firmware/overlays/* /boot/efi/overlays/
 ```
