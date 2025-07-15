@@ -70,7 +70,7 @@ sysrc -f /boot/loader.conf gpiopps_load="YES"
  Grant `ntpd` read access to `/dev/gpiopps0`:
 
 ```sh
-grep -q gpiopps0 /etc/devfs.rules || cat >> /etc/devfs.rules <<EONTP
+grep -qs gpiopps0 /etc/devfs.rules || cat >> /etc/devfs.rules <<EONTP
 [devfsrules_ntp=10]
 add path 'gpiopps0' mode 0660 group ntpd
 EONTP
