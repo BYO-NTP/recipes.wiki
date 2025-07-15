@@ -17,6 +17,7 @@ sysrc gpsd_enable=YES
 sysrc gpsd_devices="/dev/gps0 /dev/pps0"
 sysrc gpsd_flags="--passive --speed 115200 --badtime --nowait"
 pkg install -y gpsd-nox11
+pw groupmod dialer -m nobody
 service gpsd start
 
 ipcs -m # shows the shared memory segments
