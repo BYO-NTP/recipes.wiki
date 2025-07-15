@@ -70,7 +70,7 @@ This is a NTP server, we don't want wireless radios or sound.
 ```sh
 grep -q '^dtoverlay=disable-bt' /boot/efi/config.txt || echo 'dtoverlay=disable-bt' >> /boot/efi/config.txt
 grep -q '^dtoverlay=disable-wifi' /boot/efi/config.txt || echo 'dtoverlay=disable-wifi' >> /boot/efi/config.txt
-grep -q pps-gpio /boot/efi/config.txt || echo "dtparam=audio=off" >> /boot/efi/config.txt
+sed -i '' -e 's/audio=on/audio=off/' /boot/efi/config.txt
 ```
 
 ### localize
