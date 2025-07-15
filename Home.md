@@ -1,6 +1,6 @@
 <img src="https://byo-ntp.github.io/img/logo/BYO-NTP-logo.jpeg" alt="BYO-NTP logo" width="200"/>
 
-BYO-NTP is a resource for builders and aspiring builders of Network Time Protocol servers The project's main goal is to encourage new Stratum 1 NTP server builds. We do this by providing:
+BYO-NTP is a resource for builders and aspiring builders of Network Time Protocol servers. The project's main goal is to encourage new Stratum 1 NTP server builds. We do this by providing:
 
 1. easy to follow instructions
 2. timely information
@@ -33,8 +33,8 @@ To contribute to this project, please see the [DEVELOP](https://github.com/BYO-N
 
 ## Why?
 
-In April of 2025, I was chatting with a fellow network EngiNerd about NTP servers at his data center. I've run NTP servers for decades, in various environments (home labs, data centers, snowflake servers, etc) and I've always just picked a few good stratum 2 or 3 hosts and carried on. I wondered, how hard is it to hook up a couple GPS devices to existing servers and let them be **better** time servers?
+In April of 2025, I was chatting with a fellow EngiNerd about NTP servers at his data center. I've run NTP servers for decades, in various environments (home labs, data centers, snowflake servers, etc) and I've always just picked a few good stratum 2 or 3 hosts and carried on. I wondered, how hard is it to hook up a couple GPS devices to existing servers and let them be **better** time servers?
 
-Stratum 1 NTP server operators are chuckling right now–they **know** how deep the rabbit hole goes. Many have forgotten more about NTP than I know. This site is written from the fresh-eyed perspective of someone deep diving into the deep end of NTP time.
+NTP server operators are chuckling right now, because they **know** how deep the rabbit hole goes. Many have forgotten more about NTP than I know. This site is written from the fresh-eyed perspective of someone deep diving into NTP time.
 
-I had an abundance of curiosity and time. Add to that a Pi 4, a Pi 5, 2 micro servers, and 2 server-grade servers (older SAS era). I dipped a toe in the water and bought a VK-162 USB GPS mouse. And then a M8Q and M8T. And then a 6M and a 7M, and a collection of jumper wires, USB to TTL adapters. serial to TTL adapters, and more!
+I had curiosity, free time, and a Pi 4, Pi 5, 2 micro servers, and 2 server-grade servers (older SAS era). I dipped a toe in the water and bought a VK-162 USB GPS mouse. Then a M8Q and M8T. And then a 6M and a 7M, and jumper wires, and USB to TTL adapters, serial to TTL adapters, and Intel i210-T1 NIC with pins for PPS, and more!

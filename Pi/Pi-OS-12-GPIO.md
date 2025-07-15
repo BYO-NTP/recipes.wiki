@@ -167,10 +167,6 @@ or with gpsd:
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC_GPSD
 refclock shm unit 0 refid NMEA minpoll 3 maxpoll 4 time1 $GNSS_OFFSET_NMEA
 refclock shm unit 2 refid PPS  minpoll 1 maxpoll 2 prefer
-
-#refclock gpsd unit 0   refid NMEA minpoll 3 maxpoll 4 time2 0.068 prefer
-#refclock gpsd unit 128 refid PPS  minpoll 1 maxpoll 2 flag1 1
-# gpsd unit 128 works on FreeBSD (1.2.3) but not Debian 12 (1.2.4)
 EO_NTPSEC_GPSD
 )
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh

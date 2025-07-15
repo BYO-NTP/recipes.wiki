@@ -66,7 +66,7 @@ udevadm trigger
 
 | host | gnss |  nmea  | pps | gpsd |
 | ---- | ---- | ------ | --- | ---- |
-| pi5  | u7   |  0.1   |     |      |
+| pi5  | u7   |  0.1   |     | 0.05 |
 | pi4  | 7M   |  0.05  | 0.1 | 0.05 |
 
 ```sh
@@ -97,7 +97,16 @@ EO_NTPSEC
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 ```
 
-The [gpsd driver](https://docs.ntpsec.org/latest/driver_gpsd.html) would improve accuracy here, but it's not built into the apt package.
+or via gpsd with the [shm driver](https://docs.ntpsec.org/latest/driver_shm.html):
+
+```sh
+export NTP_REFCLOCKS=$(cat <<EO_NTPSEC_GPSD
+refclock shm unit 0 refid NMEA minpoll 3 maxpoll 4 time1 $GNSS_OFFSET_NMEA
+refclock shm unit 2 refid PPS  minpoll 1 maxpoll 2 prefer
+EO_NTPSEC_GPSD
+)
+curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
+```
 
 ### [ntp](https://github.com/BYO-NTP/recipes/wiki/ntp)
 

@@ -17,13 +17,7 @@ Configure a u-blox 7M for ntpd NMEA compatibility:
 
 ```sh
 apt install -y python3-gps gpsd
-sed -i -e 's/115200/9600/' /etc/default/gpsd
-service gpsd restart
-cgps  # verify it's working
-ubxtool -P 14.00 -s 9600 -S 115200 localhost:2947:/dev/gps0
-# ubxtool -P 14.00 -e NMEA -d BINARY -s 9600 -S 115200 localhost:2947:/dev/gps0
-service gpsd stop
-sed -i -e 's/9600/115200/' /etc/default/gpsd
+ubxtool -P 14.00 -s 9600 -S 115200 -e NMEA -d BINARY -f /dev/gps0
 stty -F /dev/gps0 cs8 clocal -cstopb -parenb -echo raw 115200
 cat /dev/gps0
 ```

@@ -128,12 +128,12 @@ It works!
 
 The latency of each GNSS requires a custom offset (in milliseconds). Export the GNSS specific offset from the table that matches your GNSS:
 
-| gnss| NMEA offset |
-| ---:| :----- |
-| M8T | 0.135  |
-| M8Q | 0.05   |
-|  7M | 0.1    |
-|  6M | 0.07   |
+| gnss| NMEA   | gpsd |
+| ---:| :----- | :--- |
+| M8T | 0.135  |      |
+| M8Q | 0.05   |      |
+|  7M | 0.07   | 0.07 |
+|  6M | 0.07   |      |
 
 ```sh
 export GNSS_OFFSET_NMEA="0.?"
@@ -177,12 +177,12 @@ EO_NTP
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
 
-Alternatively, using [gpsd](https://github.com/BYO-NTP/recipes/wiki/gpsd) via the [SHM](https://www.ntp.org/documentation/drivers/driver28/) driver. Note that the SHM driver doesn't support PPS per-se, but configured this way, ntpd will lock onto the PPS refclock. The other way to get PPS is to use the PPS driver (# 22), but then what's the point of using `gpsd`?
+Alternatively, using the [SHM](https://www.ntp.org/documentation/drivers/driver28/) driver with [gpsd](https://github.com/BYO-NTP/recipes/wiki/gpsd). Note that the SHM driver doesn't support PPS per-se, but configured this way, ntpd will lock onto the PPS refclock. The other way to get PPS is to use the PPS driver (# 22), but then what's the point of using `gpsd`?
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP_SHM
 server 127.127.28.0 minpoll 3 maxpoll 4
-fudge  127.127.28.0 refid NMEA time1 0.067 minjitter 0.03
+fudge  127.127.28.0 refid NMEA time1 $GNSS_OFFSET_NMEA minjitter 0.03
 
 server 127.127.28.2 minpoll 3 maxpoll 4 prefer
 fudge  127.127.28.2 refid PPS
@@ -191,21 +191,7 @@ EO_NTP_SHM
 curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 ```
 
-On FreeBSD, even after installing gpsd with PPS support, PPS doesn't work (it does on Linux) using ntp's [GPSD-NG driver](https://www.ntp.org/documentation/drivers/driver46/) with gpsd. Here's the config that should work:
-
-```sh
-export NTP_REFCLOCKS=$(cat <<EO_NTP_NG
-server 127.127.46.0 minpoll 3 maxpoll 4 mode 0 prefer
-fudge 127.127.46.0 refid NMEA time2 $GNSS_OFFSET_NMEA
-
-server 127.127.46.128 minpoll 3 maxpoll 4 prefer
-fudge 127.127.46.128 refid PPS flag1 1 time1 0.0
-EO_NTP_NG
-)
-curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
-```
-
-The FreeBSD port of `gpsd-nox11` has the PPS option disabled. Therefore, gpsd can't be used for PPS without a. compiling from ports, which I think is a poor requirement on a Pi, or b. installing gpsd with x11 support, which brings in 400MB of bloat. Ick. I've submitted a [patch](https://github.com/freebsd/freebsd-ports/pull/422).
+On the Pi 4 using ntp's [GPSD-NG driver](https://www.ntp.org/documentation/drivers/driver46/), I could not get PPS (.128) to work. It works on the [Pi 5 with a USB](https://github.com/BYO-NTP/recipes/wiki/FreeBSD-14-USB) connected GNSS.
 
 ## Observe
 
