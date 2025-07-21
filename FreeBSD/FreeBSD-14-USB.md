@@ -122,7 +122,7 @@ The latency of each GNSS requires a custom offset (in milliseconds), so export t
 
 | gnss|  NMEA  |  PPS  |
 | ---:| :----- | :---- |
-| M8T |  0.14  |  0.1  |
+| M8T |  0.12  |  0.1  |
 | M8Q |  0.09  |  0.1  |
 |  7M |  0.11  |  0.1  |
 |  U7 |  0.05  |       |
@@ -150,7 +150,7 @@ Note: `minsamples 32` and a quick poll time (1 or 2) smoothes out much of the US
 
 ### [NTPsec](https://github.com/BYO-NTP/recipes/wiki/NTPsec)
 
-Note: NTPsec's NMEA+PPS has a pathological case when the GPS fix is lost and PPS drops. The accuracy then is worse than using only the NMEA source. Increasing the poll frequency to `minpoll 3 maxpoll 5` improves it but the [gpsd driver](https://docs.ntpsec.org/latest/driver_gpsd.html) handles that case much better. In every other case, reducing the polling time improves accuracy.
+Note: NTPsec's NMEA+PPS has a pathological case when the GPS fix is lost and PPS drops. The accuracy then is worse than using only the NMEA source. Increasing the poll frequency to `minpoll 3 maxpoll 5` improves it but the [gpsd driver](https://docs.ntpsec.org/latest/driver_gpsd.html) handles that case much better. In every other case I've tried, reducing the polling time improves accuracy.
 
 NTPsec nmea
 
@@ -178,7 +178,7 @@ curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTP
-server 127.127.20.0 minpoll 4 maxpoll 5 mode 88 prefer
+server 127.127.20.0 minpoll 4 maxpoll 5 mode 80 prefer
 fudge  127.127.20.0 refid NMEA time2 $GNSS_OFFSET_NMEA minjitter 0.03
 
 server 127.127.22.0 minpoll 3 maxpoll 4
@@ -212,18 +212,8 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 
 ## References
 
-- BYO-NTP, [GNSS](https://github.com/BYO-NTP/recipes/wiki/gnss), [NTP daemons](https://github.com/BYO-NTP/recipes/wiki/ntpd), [USB](https://github.com/BYO-NTP/recipes/wiki/usb)
-- FreeBSD [umodem](https://man.freebsd.org/cgi/man.cgi?query=umodem&apropos=0&sektion=4&manpath=FreeBSD+14.2-RELEASE)
+- BYO-NTP, [GNSS Timing Performance](https://byo-ntp.github.io/accuracy.html), [GNSS](https://github.com/BYO-NTP/recipes/wiki/gnss), [NTP daemons](https://github.com/BYO-NTP/recipes/wiki/ntpd), [USB](https://github.com/BYO-NTP/recipes/wiki/usb)
+- FreeBSD [umodem](https://man.freebsd.org/cgi/man.cgi?query=umodem&apropos=0&sektion=4&manpath=FreeBSD+14.2-RELEASE), wiki [USB/Peripheral/Serial](https://wiki.freebsd.org/USB/Peripherals/Serial)
 - ntpq, [ntp](https://www.ntp.org/documentation/4.2.8-series/ntpq/), [ntpsec](https://docs.ntpsec.org/latest/ntpq.html)
 - Austins Nerdy Things - [Revisiting Microsecond Accurate NTP](https://austinsnerdythings.com/2025/02/14/revisiting-microsecond-accurate-ntp-for-raspberry-pi-with-gps-pps-in-2025/)
 - Sven Reifschneider, [High Precision Time with GPS on Pi](https://reifschneider.digital/blog/high-precision-time-gps-raspberry-pi-ntp)
-
-## Performance
-
-| gnss | chrony | NTPsec |  ntp  |
-| :---:| :----: | :----: | :----: |
-| M8T  | 3.3 µs<br><a href="https://byo-ntp.github.io/img/ublox/M8T/pi5-bsd-m8t-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8T/pi5-bsd-m8t-chrony.png" width="250px"></a> | 88 µs<br><a href="https://byo-ntp.github.io/img/ublox/M8T/pi5-bsd-m8t-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8T/pi5-bsd-m8t-sec.png" width="250px"></a> | 70 µs<br><a href="https://byo-ntp.github.io/img/ublox/M8T/pi5-bsd-m8t-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8T/pi5-bsd-m8t-ntp.png" width="250px"></a> |
-| M8Q  | 1.9 µs<br><a href="https://byo-ntp.github.io/img/ublox/M8Q/larkbox-bsd-m8q-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8Q/larkbox-bsd-m8q-chrony.png" width="250px"></a> | 62 µs<br><a href="https://byo-ntp.github.io/img/ublox/M8Q/larkbox-bsd-m8q-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8Q/larkbox-bsd-m8q-sec.png" width="250px"></a> | 61 µs<br><a href="https://byo-ntp.github.io/img/ublox/M8Q/larkbox-bsd-m8q-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8Q/larkbox-bsd-m8q-ntp.png" width="250px"></a> |
-| 7M  | ? µs<br><a href="https://byo-ntp.github.io/img/u-blox/7M/larkbox-bsd-7m-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/u-blox/7M/larkbox-bsd-7m-chrony.png" width="250px"></a> | ? µs<br><a href="https://byo-ntp.github.io/img/u-blox/7M/larkbox-bsd-7m-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/u-blox/7M/larkbox-bsd-7m-sec.png" width="250px"></a> | 143 µs<br><a href="https://byo-ntp.github.io/img/u-blox/7M/larkbox-bsd-7m-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/u-blox/7M/larkbox-bsd-7m-ntp.png" width="250px"></a> |
-| VK-172 | 2600 µs<br><a href="https://byo-ntp.github.io/img/ublox/U7/pi5-bsd-u7-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/U7/pi5-bsd-u7-chrony.png" width="250px"></a> | 5800 µs<br><a href="https://byo-ntp.github.io/img/ublox/U7/pi5-bsd-u7-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/U7/pi5-bsd-u7-sec.png" width="250px"></a> | 6800 µs<br><a href="https://byo-ntp.github.io/img/ublox/U7/pi5-bsd-u7-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/U7/pi5-bsd-u7-ntp.png" width="250px"></a> |
-| 6M  | 4.5 µs<br><a href="https://byo-ntp.github.io/img/ublox/6M/larkbox-bsd-6m-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/6M/larkbox-bsd-6m-chrony.png" width="250px"></a> | 25 µs<br><a href="https://byo-ntp.github.io/img/ublox/6M/larkbox-bsd-6m-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/6M/larkbox-bsd-6m-sec.png" width="250px"></a> | 22 µs<br><a href="https://byo-ntp.github.io/img/ublox/6M/larkbox-bsd-6m-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/6M/larkbox-bsd-6m-ntp.png" width="250px"></a> |

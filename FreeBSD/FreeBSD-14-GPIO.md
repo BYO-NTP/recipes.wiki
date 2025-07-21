@@ -203,21 +203,10 @@ On the Pi 4 using ntp's [GPSD-NG driver](https://www.ntp.org/documentation/drive
 
 ## References
 
+- BYO-NTP: [GNSS Timing Performance](https://byo-ntp.github.io/accuracy.html), [GNSS](https://github.com/BYO-NTP/recipes/wiki/gnss), [NTP daemons](https://github.com/BYO-NTP/recipes/wiki/ntpd), [usb](https://github.com/BYO-NTP/recipes/wiki/usb)
 - FreeBSD wiki [USB/Peripheral/Serial](https://wiki.freebsd.org/USB/Peripherals/Serial)
 - ntpq, [ntp](https://www.ntp.org/documentation/4.2.8-series/ntpq/), [ntpsec](https://docs.ntpsec.org/latest/ntpq.html)
 - ntp, [Configuring NMEA Refclocks NEO-M8T](https://support.ntp.org/Support/ConfiguringNMEARefclocks#A_181BLOX_NEO_45M8T)
 - Austins Nerdy Things - [Revisiting Microsecond Accurate NTP](https://austinsnerdythings.com/2025/02/14/revisiting-microsecond-accurate-ntp-for-raspberry-pi-with-gps-pps-in-2025/)
 - Raspberry Pi [pinout](https://pinout.xyz/pinout/uart)
-- [GNSS](https://github.com/BYO-NTP/recipes/wiki/gnss)
-- [NTP daemons](https://github.com/BYO-NTP/recipes/wiki/ntpd)
 - Waveshare: [product page](https://www.waveshare.com/max-m8q-gnss-hat.htm), [wiki](https://www.waveshare.com/wiki/MAX-M8Q_GNSS_HAT)
-- [usb](https://github.com/BYO-NTP/recipes/wiki/usb)
-
-## Performance
-
-| gnss | chrony | NTPsec |  ntp  |
-| :---:| :----: | :----: | :----: |
-| M8T  | 1.4 µs<br><a href="https://byo-ntp.github.io/img/ublox/M8T/pi4-bsd-m8t-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8T/pi4-bsd-m8t-chrony.png" width="250px"></a> | 7.0 µs<br><a href="https://byo-ntp.github.io/img/ublox/M8T/pi4-bsd-m8t-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8T/pi4-bsd-m8t-sec.png" width="250px"></a> | 4.0 µs<br><a href="https://byo-ntp.github.io/img/ublox/M8T/pi4-pios-m8t-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8T/pi4-pios-m8t-ntp.png" width="250px"></a> |
-| M8Q  | 1.9 µs<br><a href="https://byo-ntp.github.io/img/ublox/M8Q/pi4-pios-m8q-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8Q/pi4-pios-m8q-chrony.png" width="250px"></a> | 11 µs<br><a href="https://byo-ntp.github.io/img/ublox/M8Q/pi4-pios-m8q-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8Q/pi4-pios-m8q-sec.png" width="250px"></a> | 11 µs<br><a href="https://byo-ntp.github.io/img/ublox/M8Q/pi4-pios-m8q-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8Q/pi4-pios-m8q-ntp.png" width="250px"></a> |
-| 7M  | ? µs<br><a href="https://byo-ntp.github.io/img/ublox/7M/pi4-bsd-7m-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/7M/pi4-bsd-7m-chrony.png" width="250px"></a> | ? µs<br><a href="https://byo-ntp.github.io/img/ublox/7M/pi4-bsd-7m-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/7M/pi4-bsd-7m-sec.png" width="250px"></a> | ? µs<br><a href="https://byo-ntp.github.io/img/ublox/7M/pi4-bsd-7m-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/7M/pi4-bsd-7m-ntp.png" width="250px"></a> |
-| 6M  | 0.5 µs<br><a href="https://byo-ntp.github.io/img/ublox/6M/pi4-bsd-6m-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/6M/pi4-bsd-6m-chrony.png" width="250px"></a> | 11 µs<br><a href="https://byo-ntp.github.io/img/ublox/6M/pi4-bsd-6m-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/6M/pi4-bsd-6m-sec.png" width="250px"></a> | 12 µs<br><a href="https://byo-ntp.github.io/img/ublox/6M/pi4-bsd-6m-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/6M/pi4-bsd-6m-ntp.png" width="250px"></a> |

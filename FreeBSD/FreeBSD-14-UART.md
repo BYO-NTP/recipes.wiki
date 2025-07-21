@@ -163,7 +163,7 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 
 ## References
 
-- BYO-NTP: [GNSS](https://github.com/BYO-NTP/recipes/wiki/gnss), [NTP daemons](https://github.com/BYO-NTP/recipes/wiki/ntpd), [usb](https://github.com/BYO-NTP/recipes/wiki/usb)
+- BYO-NTP: [GNSS Timing Performance](https://byo-ntp.github.io/accuracy.html), [GNSS](https://github.com/BYO-NTP/recipes/wiki/gnss), [NTP daemons](https://github.com/BYO-NTP/recipes/wiki/ntpd)
 - FreeBSD wiki [USB/Peripheral/Serial](https://wiki.freebsd.org/USB/Peripherals/Serial)
 - ntpq, [ntp](https://www.ntp.org/documentation/4.2.8-series/ntpq/), [ntpsec](https://docs.ntpsec.org/latest/ntpq.html)
 - ntp, [Configuring NMEA Refclocks NEO-M8T](https://support.ntp.org/Support/ConfiguringNMEARefclocks#A_181BLOX_NEO_45M8T)
@@ -171,8 +171,3 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 - Raspberry Pi [pinout](https://pinout.xyz/pinout/uart)
 - Waveshare: [product page](https://www.waveshare.com/max-m8q-gnss-hat.htm), [wiki](https://www.waveshare.com/wiki/MAX-M8Q_GNSS_HAT)
 
-## Performance
-
-| gnss | chrony | NTPsec |  ntp  |
-| :---:| :----: | :----: | :----: |
-| u-blox<br>M8Q  | 0.426 µs<br><a href="https://byo-ntp.github.io/img/ublox/M8Q/xeonE5-bsd-m8q-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8Q/xeonE5-bsd-m8q-chrony.png" width="250px"></a> | 2 µs<br><a href="https://byo-ntp.github.io/img/ublox/M8Q/xeonE5-bsd-m8q-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8Q/xeonE5-bsd-m8q-sec.png" width="250px"></a> | 5 µs<br><a href="https://byo-ntp.github.io/img/ublox/M8Q/xeonE5-bsd-m8q-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/ublox/M8Q/xeonE5-bsd-m8q-ntp.png" width="250px"></a> |

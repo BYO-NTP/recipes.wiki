@@ -133,20 +133,7 @@ curl -sS https://byo-ntp.github.io/tools/ntp/install.sh | sh
 
 ## References
 
+- [GNSS Timing Performance](https://byo-ntp.github.io/accuracy.html)
 - [GNSS](https://github.com/BYO-NTP/recipes/wiki/gnss)
 - [NTP daemons](https://github.com/BYO-NTP/recipes/wiki/ntpd)
 - Linux [CDC ACM](https://docs.kernel.org/usb/acm.html)
-
-## Performance
-
-chrony
-
-<a href="https://byo-ntp.github.io/img/VK-162/pi4-pios-u7-chrony.png" target="_blank"><img src="https://byo-ntp.github.io/img/VK-162/pi4-pios-u7-chrony.png" width="600px"></a>
-
-NTPsec
-
-<a href="https://byo-ntp.github.io/img/VK-162/pi4-pios-u7-sec.png" target="_blank"><img src="https://byo-ntp.github.io/img/VK-162/pi4-pios-u7-sec.png" width="600px"></a>
-
-ntp
-
-<a href="https://byo-ntp.github.io/img/VK-162/pi4-pios-u7-ntp.png" target="_blank"><img src="https://byo-ntp.github.io/img/VK-162/pi4-pios-u7-ntp.png" width="600px"></a>
