@@ -1,10 +1,27 @@
 ## Install chrony
 
+Install, configure, and start chrony:
+
 ```sh
 curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
 ```
 
 [source code](https://github.com/BYO-NTP/tools/blob/main/chrony/install.sh), [discussion](https://github.com/orgs/BYO-NTP/discussions/3)
+
+The chrony install script does the following:
+
+- verifies the OS is supported
+- if NTPsec is running, stop it
+- if NTPsec is installed, disable it
+- if ntp is running, stop it
+- if ntp is installed, disable it
+- gpsd: install, configure, and start
+- install chrony
+- generate a localized chrony.conf file
+- start chrony
+- if telegraf is installed
+  - enable chrony monitoring
+  - restart telegraf
 
 ## Restart
 
@@ -35,11 +52,11 @@ chronyc sources
 ```console
 MS Name/IP address         Stratum Poll Reach LastRx Last sample
 ===============================================================================
-#- NMEA                          0   4   377    10   +219us[ +219us] +/-  224us
+#? NMEA                          0   4   377    10   +219us[ +219us] +/-  224us
 #* PPS                           0   4   377     9    -23ns[  -32ns] +/-  166ns
-^- -----------------             1   6   377   661  +3304us[+3276us] +/-   44ms
-^- ----------------------        2   7   377     9  -1115us[-1115us] +/-   67ms
-^- -------------------           3   6   377    20  -1820us[-1820us] +/-   18ms
+^? -----------------             1   6   377   661  +3304us[+3276us] +/-   44ms
+^? ----------------------        2   7   377     9  -1115us[-1115us] +/-   67ms
+^? -------------------           3   6   377    20  -1820us[-1820us] +/-   18ms
 ```
 
 PPS is locked on and NMEA offset is under a µs, this is quite good!

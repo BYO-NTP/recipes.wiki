@@ -31,7 +31,7 @@ NTPsec, using the [NMEA](https://docs.ntpsec.org/latest/driver_nmea.html) driver
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC_NMEA
-refclock nmea path /dev/cu.usbmodem1101 minpoll 3 maxpoll 4 time2 0.06 mode 8 baud 115200 prefer
+refclock nmea path /dev/cu.usbmodem1101 minpoll 3 maxpoll 4 time2 0.06 baud 115200 prefer
 EO_NTPSEC_NMEA
 )
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sudo -E sh

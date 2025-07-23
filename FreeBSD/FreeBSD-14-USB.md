@@ -76,7 +76,7 @@ test -d /usr/local/etc/devd || mkdir -p /usr/local/etc/devd
 cat > /usr/local/etc/devd/gps_tty_init.conf <<EO_GPS_TTY
 notify 0 {
         match "cdev" "cuaU[0-1]";
-        action "stty -f /dev/$cdev.init cs8 clocal -cstopb -parenb -echo raw 115200";
+        action "stty -f /dev/\$cdev.init cs8 clocal -cstopb -parenb -echo raw 115200";
 };
 EO_GPS_TTY
 service devd restart
@@ -122,9 +122,9 @@ The latency of each GNSS requires a custom offset (in milliseconds), so export t
 
 | gnss|  NMEA  |  PPS  |
 | ---:| :----- | :---- |
-| M8T |  0.12  |  0.1  |
+| M8T |  0.11  |  0.1  |
 | M8Q |  0.09  |  0.1  |
-|  7M |  0.11  |  0.1  |
+|  7M |  0.1   |  0.1  |
 |  U7 |  0.05  |       |
 |  6M |  0.7   |  0.1  |
 
@@ -156,8 +156,8 @@ NTPsec nmea
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_NTPSEC_NMEA
-refclock nmea refid NMEA minpoll 4 maxpoll 5 time2 $GNSS_OFFSET_NMEA prefer mode 8 baud 115200
-refclock pps  refid PPS  minpoll 1 maxpoll 2 time1 $GNSS_OFFSET_PPS  prefer
+refclock nmea refid NMEA minpoll 4 maxpoll 5 time2 $GNSS_OFFSET_NMEA baud 115200 prefer
+refclock pps  refid PPS  minpoll 1 maxpoll 2 time1 $GNSS_OFFSET_PPS prefer
 EO_NTPSEC_NMEA
 )
 curl -sS https://byo-ntp.github.io/tools/ntpsec/install.sh | sh
