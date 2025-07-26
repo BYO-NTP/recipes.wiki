@@ -126,12 +126,12 @@ It works!
 
 ## 6. Install a NTP daemon
 
-The latency of each GNSS requires a custom offset (in milliseconds). Export the GNSS specific offset from the table that matches your GNSS:
+The latency of each GNSS requires a custom offset in milliseconds. Export the GNSS specific offset from the table that matches your GNSS:
 
 | gnss| NMEA   | gpsd |
 | ---:| :----- | :--- |
-| M10 | 0.09   |      |
-| M8T | 0.135  |      |
+| M10 | 0.09   | 0.09 |
+| M8T | 0.13   |      |
 | M8Q | 0.05   |      |
 |  7M | 0.07   | 0.07 |
 |  6M | 0.07   |      |
@@ -147,7 +147,7 @@ Each following section heading is a link with many more details about installing
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
 refclock SHM 0         refid NMEA precision 3e-2 poll 4 offset $GNSS_OFFSET_NMEA
-refclock PPS /dev/pps0 refid PPS  precision 4e-7 poll 2 lock NMEA trust
+refclock PPS /dev/pps0 refid PPS  precision 4e-8 poll 2 lock NMEA trust
 EO_CHRONY
 )
 curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh

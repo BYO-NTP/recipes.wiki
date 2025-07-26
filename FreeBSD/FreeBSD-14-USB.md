@@ -118,19 +118,19 @@ service devfs restart
 
 ### Offsets
 
-The latency of each GNSS requires a custom offset (in milliseconds), so export the GNSS specific values from the table (replace the `?`s):
+The latency of each GNSS requires a custom offset in milliseconds. Export the GNSS specific values from the table (replace the `?`s):
 
 | gnss|  NMEA  |  PPS  |
 | ---:| :----- | :---- |
-| M8T |  0.11  |  0.1  |
+| M8T |  0.12  |  0.1  |
 | M8Q |  0.09  |  0.1  |
 |  7M |  0.1   |  0.1  |
 |  U7 |  0.05  |       |
 |  6M |  0.7   |  0.1  |
 
 ```sh
-export GNSS_OFFSET_NMEA="0.??"
-export GNSS_OFFSET_PPS="0.??"
+export GNSS_OFFSET_NMEA="0.1"
+export GNSS_OFFSET_PPS="0.1"
 ```
 
 If needed, each section heading is a link with many more details about installing, configuring, and verifying that particular NTP daemon. Otherwise, choose the commands for the NTP daemon you want and the installer will do the rest.
@@ -139,8 +139,8 @@ If needed, each section heading is a link with many more details about installin
 
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
-refclock SHM 0         refid NMEA precision 3e-2 poll 4 offset $GNSS_OFFSET_NMEA prefer
-refclock PPS /dev/pps0 refid PPS  precision 5e-6 poll 2 offset $GNSS_OFFSET_PPS minsamples 32 lock NMEA trust
+refclock SHM 0         refid NMEA precision 6e-2 poll 4 offset $GNSS_OFFSET_NMEA prefer
+refclock PPS /dev/pps0 refid PPS  precision 5e-7 poll 2 offset $GNSS_OFFSET_PPS lock NMEA trust
 EO_CHRONY
 )
 curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh

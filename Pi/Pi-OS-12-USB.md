@@ -64,6 +64,8 @@ udevadm trigger
 
 ## 4. Install a NTP daemon
 
+The latency of each GNSS requires a custom offset in milliseconds. Export the GNSS specific offset from the table that matches your GNSS:
+
 | host | gnss |  nmea  | pps | gpsd |
 | ---- | ---- | ------ | --- | ---- |
 | pi5  | u7   |  0.1   |     | 0.05 |
@@ -81,7 +83,7 @@ Exports a refclock config and then installs (if needed) and configures the NTP d
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
 refclock SHM 0 refid NMEA poll 3 precision 3e-2 offset $GNSS_OFFSET_NMEA prefer
 refclock SHM 1 refid PPS  poll 2 precision 5e-6 offset 0.9 lock NMEA trust
-refclock PPS /dev/pps1 refid PPS  precision 4e-6 poll 2 lock NMEA trust
+refclock PPS /dev/pps1 refid PPS  precision 4e-7 poll 2 lock NMEA trust
 EO_CHRONY
 )
 curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh

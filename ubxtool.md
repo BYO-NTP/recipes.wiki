@@ -16,7 +16,7 @@ ubxtool -d NMEA
 Configure a u-blox 7M for ntpd NMEA compatibility:
 
 ```sh
-apt install -y python3-gps gpsd
+apt install -y gpsd python3-gps python3-serial
 ubxtool -P 14.00 -s 9600 -S 115200 -e NMEA -d BINARY -f /dev/gps0
 stty -F /dev/gps0 cs8 clocal -cstopb -parenb -echo raw 115200
 cat /dev/gps0

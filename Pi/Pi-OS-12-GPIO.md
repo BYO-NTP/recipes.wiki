@@ -124,14 +124,15 @@ Note: it can take up to 20 minutes for the GNSS to get a fix and start outputtin
 
 ### Offsets
 
-The latency of each GNSS requires a custom offset (in milliseconds). Export the GNSS specific offset from the table that matches your GNSS:
+The latency of each GNSS requires a custom offset in milliseconds. Export the GNSS specific offset from the table that matches your Pi & GNSS:
 
-| gnss| NMEA  | gpsd  |
-| ---:| :---- | :---- |
-| M8T | 0.1   | 0.12  |
-| M8Q | 0.1   | 0.06  |
-|  7M | 0.11  |       |
-|  6M | 0.07  |  .12  |
+| Pi  | GNSS | NMEA | gpsd  | PPS  |
+| --- | ----:| :--- | :---- | :--- |
+|     | M8T  | 0.1  | 0.12  |      |
+|     | M8Q  | 0.1  | 0.06  |      |
+| pi4 |  7M  | 0.11 |       |      |
+| pi5 |  7M  | 0.06 |       |      |
+|     |  6M  | 0.07 |  .12  |      |
 
 ```sh
 export GNSS_OFFSET_NMEA=""
@@ -144,7 +145,7 @@ Each section heading is a link with many more details about installing, configur
 ```sh
 export NTP_REFCLOCKS=$(cat <<EO_CHRONY
 refclock SHM 0         refid NMEA precision 4e-2 poll 2 offset $GNSS_OFFSET_NMEA
-refclock PPS /dev/pps0 refid PPS  precision 4e-6 poll 2 lock NMEA trust
+refclock PPS /dev/pps0 refid PPS  precision 4e-8 poll 2 lock NMEA trust
 EO_CHRONY
 )
 curl -sS https://byo-ntp.github.io/tools/chrony/install.sh | sh
